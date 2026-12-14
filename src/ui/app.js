@@ -7,7 +7,12 @@
 
 import { Hub75Blitter } from '../engine/hub75_blitter.js';
 import { project3DFrame } from '../engine/projector_3d.js';
-import { ensureCubeFacesLoaded, initCatalogPanel, selectCatalogSign } from './catalog_panel.js';
+import {
+  advanceCatalogCarousel,
+  ensureCubeFacesLoaded,
+  initCatalogPanel,
+  selectCatalogSign,
+} from './catalog_panel.js';
 import { initExporterAndDeviceSync } from './exporter_and_device_sync.js';
 import {
   applyFiberBrushAtLogicalPixel,
@@ -16,6 +21,7 @@ import {
 } from './fiber_and_layer_editor.js';
 import { applyDomTranslations, getLang, setLang, t } from './i18n/index.js';
 import { initPhotoVectorizer } from './photo_vectorizer_modal.js';
+import { initPhysicsAndSimModeControls } from './physics_controls.js';
 import {
   notifyState,
   rebakeAll,
@@ -100,28 +106,6 @@ function wireTopControls(blitter) {
     const cycle = { off: 'add', add: 'erase', erase: 'off' };
     studioState.brushMode = cycle[studioState.brushMode] || 'off';
     updateBrushButtonLabel();
-  });
-
-  for (const chip of document.querySelectorAll('.chip-toggle')) {
-    chip.addEventListener('click', () => {
-      const k = chip.dataset.layer;
-      if (!k || !(k in studioState.layerFlags)) return;
-      studioState.layerFlags[k] = !studioState.layerFlags[k];
-      chip.classList.toggle('is-on', studioState.layerFlags[k]);
-    });
-  }
-
-  document.getElementById('rng-neon')?.addEventListener('input', ev => {
-    studioState.neonGlow = Number(ev.target.value);
-  });
-  document.getElementById('rng-fiber')?.addEventListener('input', ev => {
-    studioState.fiberSpeed = Number(ev.target.value);
-  });
-  document.getElementById('rng-speed3d')?.addEventListener('input', ev => {
-    studioState.speed3d = Number(ev.target.value);
-  });
-  document.getElementById('sel-wheel-override')?.addEventListener('change', ev => {
-    studioState.wheelOverride = ev.target.value || 'auto';
   });
 
   for (const tabBtn of document.querySelectorAll('.studio-tab')) {
@@ -238,6 +222,7 @@ async function bootstrap() {
   });
 
   wireTopControls(blitter);
+  initPhysicsAndSimModeControls();
   wireCanvasInteractions(canvas, blitter);
   initSvgDropImporter();
   initPhotoVectorizer();
@@ -279,6 +264,8 @@ async function bootstrap() {
   let frames = 0;
   let fpsLastMs = performance.now();
   let prevFrameMs = fpsLastMs;
+  let carouselAccumSec = 0;
+  let carouselBusy = false;
   const fpsEl = document.getElementById('fps-badge');
 
   function frameLoop(nowMs) {
@@ -288,6 +275,19 @@ async function bootstrap() {
     prevFrameMs = nowMs;
     const nowSec = nowMs * 0.001;
     const { activeBake, cubeBakes, layerFlags, mode3d } = studioState;
+
+    if (studioState.carousel && !studioState.simPreempted && !studioState.isDragging3d) {
+      carouselAccumSec += dtSec;
+      if (carouselAccumSec >= 5.0 && !carouselBusy) {
+        carouselAccumSec = 0;
+        carouselBusy = true;
+        advanceCatalogCarousel().finally(() => {
+          carouselBusy = false;
+        });
+      }
+    } else {
+      carouselAccumSec = 0;
+    }
 
     if (!studioState.isDragging3d && !freezeAutoSpin && mode3d !== '2d') {
       autoPhaseSec += dtSec * studioState.speed3d;
@@ -299,6 +299,8 @@ async function bootstrap() {
           ignitionStartMs: studioState.ignitionStartMs,
           neonGlow: studioState.neonGlow,
           fiberSpeed: studioState.fiberSpeed,
+          gasFlicker: studioState.gasFlicker,
+          coreIntensity: studioState.coreIntensity,
           wheelOverride: studioState.wheelOverride,
         };
 
@@ -323,11 +325,12 @@ async function bootstrap() {
           yaw,
           pitch,
           nowMs,
+          depth3d: studioState.depth3d,
           layerFlags,
           shaderParams,
         });
 
-        blitter.blit(studioState.projectedRgb, studioState.physicalMask);
+        blitter.blit(studioState.projectedRgb, studioState.physicalMask, studioState.ledBloom);
       } catch (err) {
         console.error('Frame render error:', err);
       }

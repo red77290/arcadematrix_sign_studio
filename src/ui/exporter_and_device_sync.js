@@ -50,6 +50,38 @@ export function exportDecodedVsgAsSvg(decoded) {
   return lines.join('\n');
 }
 
+function formatVsgBytecodeDump(bytes, decoded, W, H) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength < 28) return '';
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const flags = view.getUint8(5);
+  const aspectQ8 = view.getUint16(8, true);
+  const neon565 = view.getUint16(12, true).toString(16).toUpperCase().padStart(4, '0');
+  const fill565 = view.getUint16(14, true).toString(16).toUpperCase().padStart(4, '0');
+  const lutRamKb = ((W * H * 4) / 1024).toFixed(1);
+
+  const lines = [
+    `[HEADER 24B LE] magic="VSG1"(0x31475356) ver=${view.getUint8(4)} flags=0x${flags.toString(16).toUpperCase().padStart(2, '0')}`,
+    `  layers=${decoded.layers.length} vtx=${decoded.totalVertices} fibers=${decoded.customFibers.length} (${decoded.recipe.fiberStyle}) wheel=${decoded.recipe.wheelMode}`,
+    `  aspectQ8=0x${aspectQ8.toString(16).toUpperCase().padStart(4, '0')}(${decoded.aspect.toFixed(2)}) neon565=0x${neon565} boxFill565=0x${fill565}`,
+    `  crc32=0x${decoded.crcHex} • file=${bytes.byteLength}B • ESP32 LUT(${W}×${H})=${lutRamKb}KB DRAM`,
+    '─'.repeat(58),
+  ];
+
+  const maxDump = Math.min(bytes.byteLength, 96);
+  for (let off = 0; off < maxDump; off += 16) {
+    const slice = bytes.subarray(off, Math.min(maxDump, off + 16));
+    const hex = Array.from(slice, b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+    lines.push(`${off.toString(16).toUpperCase().padStart(4, '0')}: ${hex}`);
+  }
+  if (bytes.byteLength > maxDump) {
+    const trOff = bytes.byteLength - 4;
+    const trHex = Array.from(bytes.subarray(trOff), b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+    lines.push(`...   (+${bytes.byteLength - maxDump - 4} geometry bytes)`);
+    lines.push(`${trOff.toString(16).toUpperCase().padStart(4, '0')}: ${trHex}  [CRC-32 LE]`);
+  }
+  return lines.join('\n');
+}
+
 export function updateTelemetryDom() {
   const decoded = studioState.decodedVsg;
   if (!decoded) return;
@@ -62,6 +94,7 @@ export function updateTelemetryDom() {
   const elCrc = document.getElementById('tele-crc');
   const elGeom = document.getElementById('tele-geom');
   const elEsp = document.getElementById('tele-esp32');
+  const elDump = document.getElementById('vsg-hex-dump');
 
   if (elBytes) elBytes.textContent = kbStr;
   if (elCrc) elCrc.textContent = `0x${decoded.crcHex}`;
@@ -71,6 +104,14 @@ export function updateTelemetryDom() {
   if (elEsp) {
     const pct = Math.round((decoded.byteLength / VSG_LIMITS.MAX_FILE_BYTES) * 100);
     elEsp.textContent = t('tele_esp32_ok').replace('%PCT%', String(pct));
+  }
+  if (elDump && studioState.activeVsgBytes) {
+    elDump.textContent = formatVsgBytecodeDump(
+      studioState.activeVsgBytes,
+      decoded,
+      studioState.W,
+      studioState.H
+    );
   }
 }
 
@@ -112,7 +153,7 @@ async function pollDeviceSyncProgress(baseUrl) {
 
 export function initExporterAndDeviceSync() {
   subscribeState(topic => {
-    if (topic === 'sign' || topic === 'lang') updateTelemetryDom();
+    if (topic === 'sign' || topic === 'lang' || topic === 'bake') updateTelemetryDom();
   });
 
   document.getElementById('btn-dl-vsg')?.addEventListener('click', () => {

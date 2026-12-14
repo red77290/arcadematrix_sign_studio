@@ -43,8 +43,9 @@ export const studioState = {
   brushMode: 'off', // 'off' | 'add' | 'erase'
 
   layerFlags: {
-    neon: true,
+    body: true,
     box: true,
+    neon: true,
     fiber: true,
     sweep: true,
   },
@@ -52,8 +53,14 @@ export const studioState = {
   neonGlow: 1.05,
   fiberSpeed: 1.1,
   speed3d: 1.0,
+  depth3d: 1.0,
+  gasFlicker: 0.20,
+  ledBloom: 0.65,
+  coreIntensity: 1.0,
   wheelOverride: 'auto',
   ignitionStartMs: 0,
+  carousel: false,
+  simPreempted: false,
 
   yawOffset: 0,
   pitchOffset: 0,

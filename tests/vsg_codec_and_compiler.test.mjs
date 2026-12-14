@@ -166,6 +166,53 @@ test('Real-time 3D vector renderer extrudes solid monolithic block at 0°..90°.
     const centerIdx = (Math.floor(H / 2) * W + Math.floor(W / 2)) * 3;
     assert.ok(out[centerIdx] + out[centerIdx + 1] + out[centerIdx + 2] > 20);
   }
+
+  // On 4:1 wide marquee (128x32), cube4 must span > 65% of horizontal width (never squashed into center column)
+  const widePrep = bakeDecodedVsg(dec, 128, 32);
+  const wideOut = new Float32Array(128 * 32 * 3);
+  project3DFrame(widePrep, [widePrep, widePrep, widePrep, widePrep], wideOut, 1.0, {
+    mode: 'cube4',
+    yaw: 0.68,
+    pitch: -0.22,
+  });
+  let minLitX = 128, maxLitX = -1;
+  for (let y = 0; y < 32; y++) {
+    for (let x = 0; x < 128; x++) {
+      const i3 = (y * 128 + x) * 3;
+      if (wideOut[i3] + wideOut[i3 + 1] + wideOut[i3 + 2] > 40) {
+        if (x < minLitX) minLitX = x;
+        if (x > maxLitX) maxLitX = x;
+      }
+    }
+  }
+  assert.ok(maxLitX - minLitX >= 84, `Expected wide cube4 span >= 84px on 128x32, got ${maxLitX - minLitX}px`);
+
+  // 3D Extrusion Depth slider (`depth3d: 2.0` vs `depth3d: 0.2`) scales physical side-wall thickness at 88° edge-on
+  const thinOut = new Float32Array(128 * 64 * 3);
+  const deepOut = new Float32Array(128 * 64 * 3);
+  const p64 = bakeDecodedVsg(dec, 128, 64);
+  project3DFrame(p64, [p64], thinOut, 2.0, {
+    mode: 'spin360',
+    yaw: 1.52,
+    pitch: 0.05,
+    depth3d: 0.2,
+    layerFlags: { body: true, box: true, neon: false, fiber: false, sweep: false },
+    shaderParams: { ignitionStartMs: -5000, neonGlow: 0, fiberSpeed: 1, gasFlicker: 0, coreIntensity: 1.0 },
+  });
+  project3DFrame(p64, [p64], deepOut, 2.0, {
+    mode: 'spin360',
+    yaw: 1.52,
+    pitch: 0.05,
+    depth3d: 2.0,
+    layerFlags: { body: true, box: true, neon: false, fiber: false, sweep: false },
+    shaderParams: { ignitionStartMs: -5000, neonGlow: 0, fiberSpeed: 1, gasFlicker: 0.45, coreIntensity: 1.45 },
+  });
+  let thinLit = 0, deepLit = 0;
+  for (let i = 0; i < 128 * 64 * 3; i += 3) {
+    if (thinOut[i] + thinOut[i + 1] + thinOut[i + 2] > 20) thinLit++;
+    if (deepOut[i] + deepOut[i + 1] + deepOut[i + 2] > 20) deepLit++;
+  }
+  assert.ok(deepLit > thinLit * 1.8, `Expected depth3d=2.0 (${deepLit}px) > 1.8x depth3d=0.2 (${thinLit}px)`);
 });
 
 test('All 42 compiled _catalog/signs/*.vsg assets decode cleanly within esp32dev hardware caps', () => {

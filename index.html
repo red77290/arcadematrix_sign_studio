@@ -58,6 +58,8 @@
 
           <div class="sim-toolbar-btns">
             <button type="button" id="btn-ignite" class="action-btn accent-amber" data-i18n="btn_ballast_ignite">⚡ Starter Ballast</button>
+            <button type="button" id="btn-carousel" class="action-btn" data-i18n="btn_carousel_off">🔄 Carousel: OFF</button>
+            <button type="button" id="btn-sim-preempt" class="action-btn" data-i18n="btn_sim_pin">📌 Pin (Max Preemption)</button>
             <button type="button" id="btn-led-mask" class="action-btn is-active" data-i18n="btn_led_mask_on">● SMD2121 Pitch</button>
             <button type="button" id="btn-fiber-brush" class="action-btn" data-i18n="btn_brush_off">✦ Fiber Brush: OFF</button>
           </div>
@@ -79,31 +81,73 @@
             <div id="active-sign-tech" class="sign-subtech">VSG1 vector binary • Exact EDT neon + fiber shader</div>
           </div>
           <div class="fps-readout">
+            <span id="preempt-badge" class="mono-chip mode-chip" data-i18n="badge_mode_playlist">Playlist</span>
             <span id="fps-badge" class="mono-chip">60 FPS</span>
             <span id="vsg-size-badge" class="mono-chip">1.5 KB VSG1</span>
           </div>
         </div>
 
         <div class="shader-controls">
-          <div class="layer-toggles">
-            <button type="button" class="chip-toggle is-on" data-layer="neon" data-i18n="layer_neon">Neon Halo</button>
-            <button type="button" class="chip-toggle is-on" data-layer="box" data-i18n="layer_box">Acrylic Box</button>
-            <button type="button" class="chip-toggle is-on" data-layer="fiber" data-i18n="layer_fiber">Fiber / Bulbs</button>
-            <button type="button" class="chip-toggle is-on" data-layer="sweep" data-i18n="layer_sweep">Chrome Sweep</button>
+          <div class="physics-header">
+            <span class="physics-title" data-i18n="sec_light_physics">LIGHT PHYSICS &amp; 3D DEPTH (60 FPS)</span>
+            <div class="layer-toggles">
+              <button type="button" class="chip-toggle is-on" data-layer="body" data-i18n="layer_body">Logo / Tubes</button>
+              <button type="button" class="chip-toggle is-on" data-layer="box" data-i18n="layer_box">Acrylic Lightbox</button>
+              <button type="button" class="chip-toggle is-on" data-layer="neon" data-i18n="layer_neon">Gas Neon Halo</button>
+              <button type="button" class="chip-toggle is-on" data-layer="fiber" data-i18n="layer_fiber">Optic Fibers / Bulbs</button>
+              <button type="button" class="chip-toggle is-on" data-layer="sweep" data-i18n="layer_sweep">Chrome / Spots</button>
+            </div>
           </div>
 
           <div class="sliders-row">
             <label class="slider-item">
-              <span data-i18n="lbl_neon_glow">Neon Glow</span>
-              <input type="range" id="rng-neon" min="0.2" max="2.0" step="0.05" value="1.05" />
+              <span class="slider-head">
+                <span data-i18n="lbl_fiber_speed">Fiber Wheel Speed</span>
+                <strong id="val-fiber" class="slider-val">1.1×</strong>
+              </span>
+              <input type="range" id="rng-fiber" min="0" max="3.0" step="0.05" value="1.1" />
             </label>
             <label class="slider-item">
-              <span data-i18n="lbl_fiber_speed">Color Wheel</span>
-              <input type="range" id="rng-fiber" min="0" max="2.8" step="0.1" value="1.1" />
+              <span class="slider-head">
+                <span data-i18n="lbl_neon_glow">Gas Neon Halo</span>
+                <strong id="val-neon" class="slider-val">105%</strong>
+              </span>
+              <input type="range" id="rng-neon" min="0" max="2.2" step="0.05" value="1.05" />
             </label>
             <label class="slider-item">
-              <span data-i18n="lbl_3d_speed">3D Speed</span>
+              <span class="slider-head">
+                <span data-i18n="lbl_3d_speed">3D Rotation Speed</span>
+                <strong id="val-speed3d" class="slider-val">1.0×</strong>
+              </span>
               <input type="range" id="rng-speed3d" min="0" max="2.5" step="0.05" value="1.0" />
+            </label>
+            <label class="slider-item">
+              <span class="slider-head">
+                <span data-i18n="lbl_3d_depth">3D Extrusion Depth</span>
+                <strong id="val-depth3d" class="slider-val">100%</strong>
+              </span>
+              <input type="range" id="rng-depth3d" min="0.15" max="2.2" step="0.05" value="1.0" />
+            </label>
+            <label class="slider-item">
+              <span class="slider-head">
+                <span data-i18n="lbl_gas_flicker">Gas Micro-Flicker</span>
+                <strong id="val-flicker" class="slider-val">20%</strong>
+              </span>
+              <input type="range" id="rng-flicker" min="0" max="1.0" step="0.02" value="0.20" />
+            </label>
+            <label class="slider-item">
+              <span class="slider-head">
+                <span data-i18n="lbl_led_bloom">Optical LED Bloom</span>
+                <strong id="val-bloom" class="slider-val">65%</strong>
+              </span>
+              <input type="range" id="rng-bloom" min="0" max="1.0" step="0.05" value="0.65" />
+            </label>
+            <label class="slider-item">
+              <span class="slider-head">
+                <span data-i18n="lbl_core_intensity">Tube / Spot Core</span>
+                <strong id="val-core" class="slider-val">100%</strong>
+              </span>
+              <input type="range" id="rng-core" min="0.5" max="1.6" step="0.05" value="1.0" />
             </label>
             <label class="slider-item">
               <span data-i18n="lbl_wheel_palette">Dichroic Wheel</span>
@@ -321,6 +365,9 @@
               <button type="button" id="btn-dl-recipe" class="secondary-btn" data-i18n="btn_dl_recipe">⬇ Download recipe.json</button>
             </div>
           </div>
+
+          <h4 class="section-heading" data-i18n="lbl_bytecode_dump">📦 Raw .VSG Bytecode &amp; Header Inspector</h4>
+          <pre id="vsg-hex-dump" class="hex-dump"></pre>
 
           <hr class="divider" />
 

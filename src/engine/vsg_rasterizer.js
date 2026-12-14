@@ -36,6 +36,8 @@ export function computeSignBoxTransform(decodedVsg, W, H) {
   const ox = (W - drawW) * 0.5;
   const oy = (H - drawH) * 0.5;
   const halfH = H * 0.5;
+  const signHalfW = (drawW * 0.5) / halfH;
+  const signHalfH = (drawH * 0.5) / halfH;
 
   return {
     ox,
@@ -43,10 +45,10 @@ export function computeSignBoxTransform(decodedVsg, W, H) {
     drawW,
     drawH,
     viewHalfW: panelRatio,
-    signHalfW: (drawW * 0.5) / halfH,
-    signHalfH: (drawH * 0.5) / halfH,
-    boxHalfW: panelRatio * 0.92,
-    boxHalfH: 0.86,
+    signHalfW,
+    signHalfH,
+    boxHalfW: Math.min(panelRatio * 0.93, signHalfW + Math.max(0.09, signHalfW * 0.10)),
+    boxHalfH: Math.min(0.89, signHalfH + Math.max(0.09, signHalfH * 0.14)),
     activeVariantBit,
   };
 }

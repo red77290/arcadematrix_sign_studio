@@ -419,6 +419,27 @@ input[type="color"] {
   color: var(--accent-cyan);
 }
 
+.action-btn.accent-pink {
+  border-color: var(--accent-pink);
+  background: rgba(255, 59, 141, 0.16);
+  color: var(--accent-pink);
+}
+
+.hex-dump {
+  margin: 0;
+  padding: 9px 10px;
+  max-height: 175px;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: #06080d;
+  font-family: var(--font-mono);
+  font-size: 10.8px;
+  line-height: 1.42;
+  color: #9be8ff;
+  white-space: pre;
+}
+
 .full-w {
   width: 100%;
 }

@@ -73,13 +73,14 @@ export class Hub75Blitter {
   }
 
   /**
-   * Blits `rgbBuffer` (`W * H * 3` floats `0..255`) onto the canvas with RGB565 quantization
-   * and optional SMD2121 physical diode pitch mask.
+   * Blits `rgbBuffer` (`W * H * 3` floats `0..255`) onto the canvas with RGB565 quantization,
+   * adjustable 4-neighbor optical LED bloom (`0.0 .. 1.0`), and SMD2121 physical diode pitch mask.
    *
    * @param {Float32Array} rgbBuffer
    * @param {boolean} [physicalMask=true]
+   * @param {number} [ledBloom=0.65]
    */
-  blit(rgbBuffer, physicalMask = true) {
+  blit(rgbBuffer, physicalMask = true, ledBloom = 0.65) {
     const { W, H, pitch, bloomRgb, imgData, smdWeightLut, smdCoreLut } = this;
     const cw = W * pitch;
     const out = imgData.data;
@@ -107,15 +108,17 @@ export class Hub75Blitter {
       return;
     }
 
-    const bleed = 0.065;
+    const bleed = Math.max(0, Math.min(1.0, Number(ledBloom ?? 0.65))) * 0.14;
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
         const i3 = (y * W + x) * 3;
         let sr = 0, sg = 0, sb = 0;
-        if (x > 0) { sr += rgbBuffer[i3 - 3]; sg += rgbBuffer[i3 - 2]; sb += rgbBuffer[i3 - 1]; }
-        if (x < W - 1) { sr += rgbBuffer[i3 + 3]; sg += rgbBuffer[i3 + 4]; sb += rgbBuffer[i3 + 5]; }
-        if (y > 0) { const u = i3 - W * 3; sr += rgbBuffer[u]; sg += rgbBuffer[u + 1]; sb += rgbBuffer[u + 2]; }
-        if (y < H - 1) { const d = i3 + W * 3; sr += rgbBuffer[d]; sg += rgbBuffer[d + 1]; sb += rgbBuffer[d + 2]; }
+        if (bleed > 0.002) {
+          if (x > 0) { sr += rgbBuffer[i3 - 3]; sg += rgbBuffer[i3 - 2]; sb += rgbBuffer[i3 - 1]; }
+          if (x < W - 1) { sr += rgbBuffer[i3 + 3]; sg += rgbBuffer[i3 + 4]; sb += rgbBuffer[i3 + 5]; }
+          if (y > 0) { const u = i3 - W * 3; sr += rgbBuffer[u]; sg += rgbBuffer[u + 1]; sb += rgbBuffer[u + 2]; }
+          if (y < H - 1) { const d = i3 + W * 3; sr += rgbBuffer[d]; sg += rgbBuffer[d + 1]; sb += rgbBuffer[d + 2]; }
+        }
 
         bloomRgb[i3] = (Math.min(255, Math.max(0, (rgbBuffer[i3] + sr * bleed) | 0)) >> 3) << 3;
         bloomRgb[i3 + 1] = (Math.min(255, Math.max(0, (rgbBuffer[i3 + 1] + sg * bleed) | 0)) >> 2) << 2;

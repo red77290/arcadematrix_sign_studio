@@ -61,13 +61,10 @@ export async function selectCatalogSign(slug, applyDefault3d = false) {
   ensureCubeFacesLoaded().catch(() => {});
 }
 
-export function renderCatalogGrid() {
-  const grid = document.getElementById('catalog-grid');
-  if (!grid) return;
+export function getFilteredCatalog() {
   const q = searchQuery.trim().toLowerCase();
   const lang = getLang();
-
-  const filtered = studioState.catalog.filter(item => {
+  return studioState.catalog.filter(item => {
     if (activeCategory !== 'all' && item.category !== activeCategory) return false;
     if (!q) return true;
     const titleStr = (item.title?.[lang] || item.title?.en || '').toLowerCase();
@@ -78,6 +75,23 @@ export function renderCatalogGrid() {
       (item.tags || []).some(tg => tg.toLowerCase().includes(q))
     );
   });
+}
+
+export async function advanceCatalogCarousel() {
+  const pool = getFilteredCatalog();
+  const list = pool.length ? pool : studioState.catalog;
+  if (!list.length) return;
+  const idx = Math.max(0, list.findIndex(s => s.id === studioState.selectedCatalogId));
+  const next = list[(idx + 1) % list.length];
+  if (next) {
+    await selectCatalogSign(next.id, false);
+  }
+}
+
+export function renderCatalogGrid() {
+  const grid = document.getElementById('catalog-grid');
+  if (!grid) return;
+  const filtered = getFilteredCatalog();
 
   grid.innerHTML = '';
   for (const item of filtered) {
@@ -160,7 +174,7 @@ export async function initCatalogPanel() {
     ? 'mikado_tokyo'
     : (studioState.catalog[0]?.id || '');
   if (initialId) {
-    await selectCatalogSign(initialId, true);
+    await selectCatalogSign(initialId, false);
   }
   ensureCubeFacesLoaded().catch(() => {});
 }

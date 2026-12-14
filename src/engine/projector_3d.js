@@ -56,7 +56,7 @@ function makeCamera(W, H, SS, yaw, pitch, camDist, zoom = 1.0) {
   };
 }
 
-function drawVectorFaceOnPlane(surf, cam, signPrep, mapPoint3D, gains, shadeGain, glintAdd, drawBox) {
+function drawVectorFaceOnPlane(surf, cam, signPrep, mapPoint3D, gains, shadeGain, glintAdd, drawBox, drawBody = true) {
   const { recipe, vectorLayers, box } = signPrep;
 
   if (recipe.bgBox && drawBox) {
@@ -101,6 +101,7 @@ function drawVectorFaceOnPlane(surf, cam, signPrep, mapPoint3D, gains, shadeGain
     );
   }
 
+  if (!drawBody) return;
   for (let l = 0; l < vectorLayers.length; l++) {
     const ly = vectorLayers[l];
     const gEnv = (recipe.bgBox ? 1.0 : gains[ly.group]) * shadeGain;
@@ -132,10 +133,10 @@ function drawVectorFaceOnPlane(surf, cam, signPrep, mapPoint3D, gains, shadeGain
   }
 }
 
-function renderExtrudedSolidBlock(surf, cam, activeBake, gains, drawBox) {
+function renderExtrudedSolidBlock(surf, cam, activeBake, gains, drawBox, depthScale = 1.0, drawBody = true) {
   const { recipe, vectorLayers, box } = activeBake;
   const hasBox = Boolean(recipe.bgBox) && drawBox;
-  const halfThick = hasBox ? 0.125 : 0.058;
+  const halfThick = (hasBox ? 0.125 : 0.062) * Math.max(0.15, Math.min(2.4, depthScale));
   const frontVisible = cam.Oz <= 0;
   const uFlip = frontVisible ? 1 : -1;
   const nearZ = frontVisible ? -halfThick : halfThick;
@@ -166,11 +167,12 @@ function renderExtrudedSolidBlock(surf, cam, activeBake, gains, drawBox) {
     }
 
     if (Math.abs(cam.Oz) > halfThick) {
-      drawVectorFaceOnPlane(surf, cam, activeBake, (lx, ly) => [lx * uFlip, ly, nearZ], gains, specDot, glint, true);
+      drawVectorFaceOnPlane(surf, cam, activeBake, (lx, ly) => [lx * uFlip, ly, nearZ], gains, specDot, glint, true, drawBody);
     }
     return { nearZ, uFlip, visibleCap: Math.abs(cam.Oz) > halfThick };
   }
 
+  if (!drawBody) return { nearZ, uFlip, visibleCap: true };
   // Open channel-letter / neon sign: 1) Far cap silhouette -> 2) Depth-sorted solid 3D side quads -> 3) Near vector cap!
   drawVectorFaceOnPlane(surf, cam, activeBake, (lx, ly) => [lx * uFlip, ly, farZ], gains, 0.30, 0, false);
 
@@ -248,7 +250,12 @@ export function project3DFrame(activeBake, cubeBakes, projectedRgb, nowSec, para
 
   const surf = activeBake.scanSurf;
   clearScanlineSurface(surf);
-  const gains = computeBallastGains(nowMs, nowSec, shaderParams.ignitionStartMs);
+  const gains = computeBallastGains(
+    nowMs,
+    nowSec,
+    shaderParams.ignitionStartMs,
+    Number(shaderParams.gasFlicker ?? 0.2)
+  );
   const projectedFibers = [];
 
   const yaw = mode === '2d' && !params.useManualAngle ? 0 : Number(params.yaw || 0);
@@ -257,9 +264,25 @@ export function project3DFrame(activeBake, cubeBakes, projectedRgb, nowSec, para
   if (mode === 'cube4') {
     const faces = cubeBakes && cubeBakes.length ? cubeBakes : [activeBake];
     const panelRatio = W / H;
-    const S = Math.min(0.76, Math.max(0.58, panelRatio * 0.37));
-    const Sy = 0.58;
-    const cam = makeCamera(W, H, surf.SS, yaw, pitch, Math.max(3.15, S * 4.1), 1.0);
+    const Sy = 0.70;
+    const S = Math.min(2.85, Math.max(0.56, panelRatio * 0.68));
+    const camDist = 2.8 + S * 3.4;
+
+    // Adapt rooftop pitch to face aspect so wide 4:1 panels (128x32, 256x64) maximize vertical sign face height
+    const effPitch = params.rawPitchOverride
+      ? pitch
+      : pitch * Math.min(1.0, 1.05 / (S / Sy));
+
+    const diag = S * Math.SQRT2;
+    const pAbs = Math.min(0.65, Math.max(0.06, Math.abs(effPitch)));
+    const cpFit = Math.cos(pAbs), spFit = Math.sin(pAbs);
+    const wyFront = Sy * cpFit + diag * spFit;
+    const wzFront = -diag * cpFit + Sy * spFit;
+    const rawMaxY = (camDist / Math.max(0.8, camDist + wzFront)) * wyFront;
+    const rawMaxX = (camDist / Math.max(0.8, camDist - S * 0.65)) * diag;
+    const zoom = Math.min(0.91 / rawMaxY, (panelRatio * 0.90) / rawMaxX);
+
+    const cam = makeCamera(W, H, surf.SS, yaw, effPitch, camDist, zoom);
 
     // Rooftop top cap (`y = -Sy`)
     if (cam.Oy < -Sy) {
@@ -267,7 +290,7 @@ export function project3DFrame(activeBake, cubeBakes, projectedRgb, nowSec, para
         cam.project(-S, -Sy, -S), cam.project(S, -Sy, -S),
         cam.project(S, -Sy, S),   cam.project(-S, -Sy, S),
       ];
-      const sIn = S * 0.91;
+      const sIn = S * 0.92;
       const capInner = [
         cam.project(-sIn, -Sy, -sIn), cam.project(sIn, -Sy, -sIn),
         cam.project(sIn, -Sy, sIn),   cam.project(-sIn, -Sy, sIn),
@@ -286,35 +309,68 @@ export function project3DFrame(activeBake, cubeBakes, projectedRgb, nowSec, para
     for (const fd of faceDefs) {
       if (!fd.vis) continue;
       const fb = faces[fd.idx % faces.length] || activeBake;
-      const uScale = S / Math.max(0.25, fb.box.viewHalfW);
-      const vScale = Sy / 0.94;
 
       // Dark tower backing + glowing cyan Akihabara tower frame on every face
       const fOuter = [
         cam.project(...fd.map(-S, -Sy)), cam.project(...fd.map(S, -Sy)),
         cam.project(...fd.map(S, Sy)),   cam.project(...fd.map(-S, Sy)),
       ];
+      const fInnerW = S * 0.95, fInnerH = Sy * 0.92;
       const fInner = [
-        cam.project(...fd.map(-S * 0.95, -Sy * 0.94)), cam.project(...fd.map(S * 0.95, -Sy * 0.94)),
-        cam.project(...fd.map(S * 0.95, Sy * 0.94)),   cam.project(...fd.map(-S * 0.95, Sy * 0.94)),
+        cam.project(...fd.map(-fInnerW, -fInnerH)), cam.project(...fd.map(fInnerW, -fInnerH)),
+        cam.project(...fd.map(fInnerW, fInnerH)),   cam.project(...fd.map(-fInnerW, fInnerH)),
       ];
       fillCompoundRings(surf, [{ closed: true, pts: fOuter }], false, 24 * fd.shade, 95 * fd.shade, 155 * fd.shade);
-      fillCompoundRings(surf, [{ closed: true, pts: fInner }], false, 8, 11, 18);
 
-      drawVectorFaceOnPlane(
-        surf,
-        cam,
-        fb,
-        (lx, ly) => fd.map(lx * uScale, ly * vScale),
-        gains,
-        fd.shade,
-        0,
-        flags.box
+      if (fb.recipe.bgBox && flags.box) {
+        const borderRgb = parseHexRgb(fb.recipe.bgBox.border, [255, 255, 255]);
+        const fillRgb = parseHexRgb(fb.recipe.bgBox.fill, [230, 0, 18]);
+        const edgeRgb = parseHexRgb(fb.recipe.bgBox.edge, [120, 0, 10]);
+        const bEnv = (0.3 + 0.7 * gains[0]) * fd.shade;
+        fillCompoundRings(surf, [{ closed: true, pts: fInner }], false, borderRgb[0] * bEnv, borderRgb[1] * bEnv, borderRgb[2] * bEnv);
+
+        const acW = fInnerW * 0.95, acH = fInnerH * 0.91;
+        const acQuad = [
+          cam.project(...fd.map(-acW, -acH)), cam.project(...fd.map(acW, -acH)),
+          cam.project(...fd.map(acW, acH)),   cam.project(...fd.map(-acW, acH)),
+        ];
+        const cProj = cam.project(...fd.map(0, 0));
+        const rPx = Math.hypot(acQuad[1][0] - acQuad[0][0], acQuad[2][1] - acQuad[1][1]) * 0.58;
+        fillRadialAcrylicQuad(
+          surf,
+          acQuad,
+          cProj,
+          rPx,
+          [fillRgb[0] * bEnv, fillRgb[1] * bEnv, fillRgb[2] * bEnv],
+          [edgeRgb[0] * bEnv, edgeRgb[1] * bEnv, edgeRgb[2] * bEnv]
+        );
+      } else {
+        fillCompoundRings(surf, [{ closed: true, pts: fInner }], false, 8, 11, 18);
+      }
+
+      // Uniform isotropic scale (`logoScale` identical on X and Y) so logos are NEVER squashed!
+      const padRatio = fb.recipe.bgBox ? 0.82 : 0.87;
+      const logoScale = Math.min(
+        (S * padRatio) / Math.max(1e-3, fb.box.signHalfW),
+        (Sy * padRatio) / Math.max(1e-3, fb.box.signHalfH)
       );
+
+      if (flags.body !== false) {
+        drawVectorFaceOnPlane(surf, cam, fb, (lx, ly) => fd.map(lx * logoScale, ly * logoScale), gains, fd.shade, 0, false, true);
+      }
 
       for (let i = 0; i < fb.vectorFibers.length; i++) {
         const vf = fb.vectorFibers[i];
-        const [px, py] = cam.projectLogical(...fd.map(vf.lx * uScale, vf.ly * vScale));
+        let fu, fv;
+        if (vf.kind === 'star' || vf.kind === 'burst' || vf.kind === 'bulb') {
+          fu = (vf.lx / Math.max(0.25, fb.box.viewHalfW)) * fInnerW * 0.92;
+          fv = (vf.ly / 0.94) * fInnerH * 0.90;
+        } else {
+          fu = vf.lx * logoScale;
+          fv = vf.ly * logoScale;
+        }
+        if (Math.abs(fu) > fInnerW || Math.abs(fv) > fInnerH) continue;
+        const [px, py] = cam.projectLogical(...fd.map(fu, fv));
         if (px >= 0 && px < W && py >= 0 && py < H) {
           projectedFibers.push({ px, py, phase: vf.phase, kind: vf.kind, wheelMode: fb.recipe.wheelMode });
         }
@@ -322,7 +378,7 @@ export function project3DFrame(activeBake, cubeBakes, projectedRgb, nowSec, para
     }
   } else if (mode === '2d' && !params.useManualAngle) {
     const cam = makeCamera(W, H, surf.SS, 0, 0, 3.2, 1.0);
-    drawVectorFaceOnPlane(surf, cam, activeBake, (lx, ly) => [lx, ly, 0], gains, 1.0, 0, flags.box);
+    drawVectorFaceOnPlane(surf, cam, activeBake, (lx, ly) => [lx, ly, 0], gains, 1.0, 0, flags.box, flags.body !== false);
     for (let i = 0; i < activeBake.vectorFibers.length; i++) {
       const vf = activeBake.vectorFibers[i];
       const [px, py] = cam.projectLogical(vf.lx, vf.ly, 0);
@@ -333,7 +389,10 @@ export function project3DFrame(activeBake, cubeBakes, projectedRgb, nowSec, para
   } else {
     const camDist = Math.max(3.1, activeBake.box.viewHalfW * 2.05);
     const cam = makeCamera(W, H, surf.SS, yaw, pitch, camDist, 0.96);
-    const { nearZ, uFlip, visibleCap } = renderExtrudedSolidBlock(surf, cam, activeBake, gains, flags.box);
+    const depthScale = Number(params.depth3d ?? 1.0);
+    const { nearZ, uFlip, visibleCap } = renderExtrudedSolidBlock(
+      surf, cam, activeBake, gains, flags.box, depthScale, flags.body !== false
+    );
 
     if (visibleCap) {
       for (let i = 0; i < activeBake.vectorFibers.length; i++) {
