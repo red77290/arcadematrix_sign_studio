@@ -1,0 +1,25 @@
+{
+  "id": "megadrive_jp",
+  "category": "consoles",
+  "tab": "MEGA DRIVE JP",
+  "title": {
+    "en": "SEGA MEGA DRIVE (16-BIT JP) — GOLD & CHROME MD MONOGRAM",
+    "fr": "SEGA MEGA DRIVE (16-BIT JP) — MONOGRAMME MD OR & CHROME",
+    "es": "SEGA MEGA DRIVE (16-BIT JP) — MONOGRAMA MD ORO Y CROMO"
+  },
+  "tech": {
+    "en": "Official Japanese 16-Bit MD monogram + chrome MEGA DRIVE wordmark",
+    "fr": "Monogramme japonais Mega Drive officiel + lettrage MEGA DRIVE chromé",
+    "es": "Monograma japonés oficial Mega Drive 16-Bit + letras MEGA DRIVE cromadas"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FFB81C",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "megadrive"
+  ]
+}

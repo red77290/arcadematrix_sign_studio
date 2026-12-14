@@ -1,0 +1,25 @@
+{
+  "id": "data_east",
+  "category": "publishers",
+  "tab": "DATA EAST",
+  "title": {
+    "en": "DATA EAST — OFFICIAL DE MONOGRAM & RED ARCADE NEON",
+    "fr": "DATA EAST — MONOGRAMME OFFICIEL DE & NÉON ROUGE",
+    "es": "DATA EAST — MONOGRAMA OFICIAL DE Y NEÓN ROJO"
+  },
+  "tech": {
+    "en": "Official Data East DE split-circle monogram (#FF222C) + red arcade neon",
+    "fr": "Vecteur officiel Data East Corporation (#FF222C) + tube néon rouge arcade",
+    "es": "Monograma oficial DE de Data East (#FF222C) + neón rojo arcade"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FF222C",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "data"
+  ]
+}

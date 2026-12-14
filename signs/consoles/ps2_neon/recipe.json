@@ -1,0 +1,25 @@
+{
+  "id": "ps2_neon",
+  "category": "consoles",
+  "tab": "PlayStation 2",
+  "title": {
+    "en": "SONY PLAYSTATION 2 (2000) — COBALT BLUE WIREFRAME NEON",
+    "fr": "SONY PLAYSTATION 2 (2000) — NÉON FILAIRE BLEU COBALT",
+    "es": "SONY PLAYSTATION 2 (2000) — NEÓN LINEAL AZUL COBALTO"
+  },
+  "tech": {
+    "en": "Official PS2 cobalt wireframe geometry (#18C8FF) + contour fiber-optic pulses",
+    "fr": "Géométrie filaire officielle PS2 (#18C8FF / #2878FF) + impulsions fibre optique sur le tracé",
+    "es": "Geometría lineal azul cobalto oficial de PS2 (#18C8FF) + pulsos de fibra óptica"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#0099FF",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "ps2"
+  ]
+}

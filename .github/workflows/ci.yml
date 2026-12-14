@@ -1,0 +1,29 @@
+name: CI — Architecture Fitness, i18n Parity & VSG1 Catalog Guard
+
+on:
+  push:
+    branches: ["main", "feat/**", "fix/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Node 22 Zero-Dep Test & VSG1 Catalog Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify _catalog/ is 100% up-to-date with signs/
+        run: npm run validate:catalog
+
+      - name: Run codec, architecture fitness, and EN/FR/ES parity tests
+        run: npm test

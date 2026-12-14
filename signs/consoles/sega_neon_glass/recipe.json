@@ -1,0 +1,25 @@
+{
+  "id": "sega_neon_glass",
+  "category": "consoles",
+  "tab": "SEGA Néon Vitrine",
+  "title": {
+    "en": "SEGA — 16-BIT DEALER EXPOSED GLASS NEON TUBE SIGN (1990)",
+    "fr": "SEGA — ENSEIGNE TUBE NÉON VERRE REVENDEUR 16-BIT (1990)",
+    "es": "SEGA — RÓTULO DE TUBO DE NEÓN DISTRIBUIDOR 16-BIT (1990)"
+  },
+  "tech": {
+    "en": "Cobalt & cyan glass neon gas tube with starter ballast",
+    "fr": "Tube néon gaz bleu cobalt & cyan à ballast + sous-titre SERVICE GAMES",
+    "es": "Tubo de neón de gas azul cobalto y cian con balasto"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#00A2FF",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "sega"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "psikyo_shmup",
+  "category": "publishers",
+  "tab": "彩京 PSIKYO",
+  "title": {
+    "en": "彩京 PSIKYO — KANJI CALLIGRAPHY & SHMUP SIGN (STRIKERS 1945)",
+    "fr": "彩京 PSIKYO — CALLIGRAPHIE KANJI & SHMUP ARCADE (STRIKERS 1945)",
+    "es": "彩京 PSIKYO — CALIGRAFÍA KANJI Y SHMUP ARCADE (STRIKERS 1945)"
+  },
+  "tech": {
+    "en": "Official red 彩京 kanji calligraphy (#FF222C) + glowing white PSiKYO logotype",
+    "fr": "Calligraphie rouge officielle 彩京 (#FF222C) + logotype PSiKYO blanc incandescent",
+    "es": "Caligrafía roja oficial 彩京 (#FF222C) + logotipo PSiKYO blanco brillante"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FF222C",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "psikyo"
+  ]
+}

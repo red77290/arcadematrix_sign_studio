@@ -1,0 +1,25 @@
+{
+  "id": "midway_arcade",
+  "category": "publishers",
+  "tab": "MIDWAY Arcade",
+  "title": {
+    "en": "MIDWAY — 90s ARCADE ARCH NEON (MORTAL KOMBAT / NBA JAM)",
+    "fr": "MIDWAY — ENSEIGNE NÉON ARCADE 90s (MORTAL KOMBAT / NBA JAM)",
+    "es": "MIDWAY — RÓTULO NEÓN ARCADE 90s (MORTAL KOMBAT / NBA JAM)"
+  },
+  "tech": {
+    "en": "90s Midway orbital M arch (#FF1E38) + glowing white italic MIDWAY",
+    "fr": "Arche orbitale officielle Midway #FF1E38 + lettrage italique blanc incandescent",
+    "es": "Arco orbital Midway años 90 (#FF1E38) + letras MIDWAY blancas en cursiva"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#FF1E38",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "midway"
+  ]
+}

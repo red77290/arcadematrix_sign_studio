@@ -1,0 +1,25 @@
+{
+  "id": "irem_arcade",
+  "category": "publishers",
+  "tab": "IREM (R-Type)",
+  "title": {
+    "en": "IREM — CLASSIC R-TYPE ARCADE LOGOTYPE (1988)",
+    "fr": "IREM — LOGOTYPE ARCADE CLASSIQUE R-TYPE (1988)",
+    "es": "IREM — LOGOTIPO ARCADE CLÁSICO R-TYPE (1988)"
+  },
+  "tech": {
+    "en": "1988 R-Type era two-tone cyan/green 'i' + heavy geometric chrome 'rem'",
+    "fr": "Point cyan #00C2FF + fût vert #7EE038 du 'i' + lettrage géométrique lourd 'rem' chromé",
+    "es": "Logotipo clásico Irem 1988 (era R-Type) con 'i' bicolor y 'rem' cromado"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#00C2FF",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "irem"
+  ]
+}

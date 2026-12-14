@@ -1,0 +1,25 @@
+{
+  "id": "snk_arcade",
+  "category": "publishers",
+  "tab": "SNK Future Is Now",
+  "title": {
+    "en": "SNK — THE FUTURE IS NOW OFFICIAL ARCADE NEON",
+    "fr": "SNK — NÉON ARCADE OFFICIEL THE FUTURE IS NOW",
+    "es": "SNK — NEÓN ARCADE OFICIAL THE FUTURE IS NOW"
+  },
+  "tech": {
+    "en": "Official SNK electric-blue vector (#00A6FF) + high-voltage contour fiber-optics",
+    "fr": "Logo vectoriel officiel SNK (#00A6FF) + éclairs de fibre optique haute tension",
+    "es": "Logotipo vectorial oficial SNK (#00A6FF) + fibra óptica de alta tensión"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#00A6FF",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "snk"
+  ]
+}

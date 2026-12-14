@@ -1,0 +1,47 @@
+/**
+ * @file css/responsive.css
+ * @brief Exclusive stylesheet for all `@media` responsive breakpoints (Desktop / Tablet / Mobile).
+ */
+
+@media (max-width: 1180px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sliders-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 14px;
+  }
+
+  .workspace-grid {
+    padding: 10px 10px 20px;
+  }
+
+  .form-grid,
+  .btn-split,
+  .sliders-row,
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.span-2,
+  .tele-box.span-2 {
+    grid-column: span 1;
+  }
+
+  .sign-meta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}

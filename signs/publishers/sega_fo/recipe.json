@@ -1,0 +1,25 @@
+{
+  "id": "sega_fo",
+  "category": "publishers",
+  "tab": "SEGA Fiber Optic",
+  "title": {
+    "en": "SEGA — OFFICIAL TWIN-STRIPE FIBER-OPTIC RETAILER SIGN (1992)",
+    "fr": "SEGA — ENSEIGNE OFFICIELLE FIBRE OPTIQUE DOUBLE-RAIL (1992)",
+    "es": "SEGA — RÓTULO OFICIAL DE FIBRA ÓPTICA DOBLE CARRIL (1992)"
+  },
+  "tech": {
+    "en": "Official SEGA Bezier curves + continuous cyan/white fiber-optic stream along rails",
+    "fr": "Courbes Bézier officielles SEGA + flux continu de fibres optiques cyan/blanc le long des rails",
+    "es": "Curvas Bézier oficiales de SEGA + flujo continuo de fibra óptica cian/blanco"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#0088FF",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "sega"
+  ]
+}

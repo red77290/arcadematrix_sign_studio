@@ -1,0 +1,25 @@
+{
+  "id": "nintendo_dual_neon",
+  "category": "consoles",
+  "tab": "Nintendo Néon 80s",
+  "title": {
+    "en": "NINTENDO OFFICIAL DEALER — DUAL BLUE & RUBY NEON (1987)",
+    "fr": "NINTENDO OFFICIAL DEALER — DOUBLE NÉON BLEU & RUBIS (1987)",
+    "es": "NINTENDO OFFICIAL DEALER — DOBLE NEÓN AZUL Y RUBÍ (1987)"
+  },
+  "tech": {
+    "en": "1987 US dealer dual-circuit neon: #0095FF blue racetrack ring + #FF1A28 ruby Nintendo letters",
+    "fr": "Double circuit néon vitrine US : anneau racetrack bleu #0095FF + lettres Nintendo rubis #FF1A28",
+    "es": "Doble circuito de neón 1987: anillo azul #0095FF + letras Nintendo rubí #FF1A28"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#0095FF",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "nintendo"
+  ]
+}

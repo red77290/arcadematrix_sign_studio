@@ -1,0 +1,25 @@
+{
+  "id": "namco_classic",
+  "category": "publishers",
+  "tab": "NAMCO Classic",
+  "title": {
+    "en": "NAMCO — OFFICIAL RUBY NEON LOGOTYPE (1978)",
+    "fr": "NAMCO — ENSEIGNE NÉON RUBIS OFFICIELLE (1978)",
+    "es": "NAMCO — RÓTULO NEÓN RUBÍ OFICIAL (1978)"
+  },
+  "tech": {
+    "en": "Official 1978 Namco crimson vector wordmark (#FF1E26) + ruby glass neon glow",
+    "fr": "Typographie vectorielle officielle Namco (#FF1E26) + tube néon gaz rubis incandescent",
+    "es": "Tipografía vectorial oficial Namco 1978 (#FF1E26) + neón rubí"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FF1E26",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "namco"
+  ]
+}

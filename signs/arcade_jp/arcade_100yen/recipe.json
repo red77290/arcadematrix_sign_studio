@@ -1,0 +1,25 @@
+{
+  "id": "arcade_100yen",
+  "category": "arcade_jp",
+  "tab": "100¥ INSERT COIN",
+  "title": {
+    "en": "GAME CENTER 100¥ 1PLAY — INSERT COIN NEON TOPPER",
+    "fr": "GAME CENTER 100¥ 1PLAY — ENSEIGNE NÉON INSERT COIN",
+    "es": "GAME CENTER 100¥ 1PLAY — RÓTULO NEÓN INSERT COIN"
+  },
+  "tech": {
+    "en": "Japanese 100¥ arcade window neon in Gold + Cyan/Magenta & Space Invader",
+    "fr": "Néon vitrine salle d'arcade japonaise 100¥ Or + Cyan/Magenta & Space Invader",
+    "es": "Neón de salón recreativo japonés 100¥ Oro + Cian/Magenta y Space Invader"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#00b4ff",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "arcade_jp",
+    "arcade"
+  ]
+}

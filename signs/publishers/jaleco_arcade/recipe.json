@@ -1,0 +1,25 @@
+{
+  "id": "jaleco_arcade",
+  "category": "publishers",
+  "tab": "JALECO",
+  "title": {
+    "en": "JALECO — BLUE WAVE GLOBE & ARCADE WORDMARK",
+    "fr": "JALECO — GLOBE ONDES BLEU & LOGOTYPE ARCADE",
+    "es": "JALECO — GLOBO AZUL Y LOGOTIPO ARCADE"
+  },
+  "tech": {
+    "en": "Classic 80s Jaleco blue wave globe (#00A6FF) + pure white JALECO neon",
+    "fr": "Vecteur officiel Jaleco (#00A6FF & blanc pur) + halo néon bleu",
+    "es": "Globo de ondas azul clásico de Jaleco (#00A6FF) + letras blancas JALECO"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#00A6FF",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "jaleco"
+  ]
+}

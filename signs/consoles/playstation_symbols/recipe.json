@@ -1,0 +1,25 @@
+{
+  "id": "playstation_symbols",
+  "category": "consoles",
+  "tab": "PS Néon △○×□",
+  "title": {
+    "en": "PLAYSTATION DEALER WINDOW — 4 GAS NEON TUBES (△ ○ × □)",
+    "fr": "PLAYSTATION VITRINE REVENDEUR — 4 TUBES NÉON GAZ (△ ○ × □)",
+    "es": "PLAYSTATION ESCAPARATE — 4 TUBOS DE NEÓN (△ ○ × □)"
+  },
+  "tech": {
+    "en": "4 independent glass neon circuits (△ ○ × □) with sequential ballast strike",
+    "fr": "4 circuits néon verre indépendants (#00F0A8, #FF3328, #3388FF, #FF55C8) à starter ballast séquentiel",
+    "es": "4 circuitos independientes de neón (△ ○ × □) con encendido secuencial"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#3388FF",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "playstation"
+  ]
+}

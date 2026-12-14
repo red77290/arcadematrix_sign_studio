@@ -1,0 +1,30 @@
+{
+  "id": "club_sega",
+  "category": "arcade_jp",
+  "tab": "CLUB SEGA Akihabara",
+  "title": {
+    "en": "CLUB SEGA / GiGO AKIHABARA — GAME CENTER FACADE & BULBS",
+    "fr": "CLUB SEGA / GiGO AKIHABARA — FAÇADE GAME CENTER & AMPOULES",
+    "es": "CLUB SEGA / GiGO AKIHABARA — FACHADA GAME CENTER Y BOMBILLAS"
+  },
+  "tech": {
+    "en": "Akihabara blue/gold Game Center lightbox + official SEGA vector + Broadway chasing bulbs",
+    "fr": "Caisson enseigne rouge/bleu Akihabara + logo vectoriel officiel SEGA + ampoules foraines",
+    "es": "Letrero azul/oro de Akihabara + vector oficial SEGA + bombillas de marquesina"
+  },
+  "fiberStyle": "bulbs",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#00b4ff",
+  "chrome": false,
+  "bgBox": {
+    "fill": "#003B8E",
+    "edge": "#001B48",
+    "border": "#FFCC00",
+    "neonRim": "#00A2FF"
+  },
+  "tags": [
+    "arcade_jp",
+    "club"
+  ]
+}

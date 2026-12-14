@@ -1,0 +1,25 @@
+{
+  "id": "pc_engine",
+  "category": "consoles",
+  "tab": "PC Engine",
+  "title": {
+    "en": "NEC / HUDSON PC ENGINE — OFFICIAL RED ORBIT NEON",
+    "fr": "NEC / HUDSON PC ENGINE — ORBITE NÉON ROUGE OFFICIELLE",
+    "es": "NEC / HUDSON PC ENGINE — ÓRBITA NEÓN ROJA OFICIAL"
+  },
+  "tech": {
+    "en": "Official NEC/Hudson PC Engine red orbital curves (#FF2230) + contour fiber-optics",
+    "fr": "Courbes orbitales officielles PC Engine (#FF2230) + impulsions fibre optique",
+    "es": "Curvas orbitales rojas oficiales de PC Engine (#FF2230) + fibra óptica"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FF2230",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "pc"
+  ]
+}

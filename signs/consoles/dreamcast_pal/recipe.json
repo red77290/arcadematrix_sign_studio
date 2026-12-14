@@ -1,0 +1,25 @@
+{
+  "id": "dreamcast_pal",
+  "category": "consoles",
+  "tab": "Dreamcast PAL Bleu",
+  "title": {
+    "en": "SEGA DREAMCAST EUROPE — OFFICIAL COBALT BLUE SWIRL (1999)",
+    "fr": "SEGA DREAMCAST EUROPE — SPIRALE BLEU COBALT OFFICIELLE (1999)",
+    "es": "SEGA DREAMCAST EUROPA — ESPIRAL AZUL COBALTO OFICIAL (1999)"
+  },
+  "tech": {
+    "en": "Official PAL European #0078FF cobalt-blue swirl + cyan vortex fiber-optics",
+    "fr": "Variante européenne officielle spirale bleue #0078FF + vortex fibre optique cyan",
+    "es": "Variante europea PAL espiral azul #0078FF + vórtice de fibra óptica cian"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#0078FF",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "dreamcast"
+  ]
+}

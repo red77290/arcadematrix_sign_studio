@@ -1,0 +1,30 @@
+{
+  "id": "mikado_tokyo",
+  "category": "arcade_jp",
+  "tab": "ゲーセン ミカド (Mikado)",
+  "title": {
+    "en": "高田馬場ゲーセン ミカド — TAKADANOBABA GAME CENTER MIKADO LIGHTBOX",
+    "fr": "高田馬場ゲーセン ミカド — CAISSON LUMINEUX GAME CENTER MIKADO (TOKYO)",
+    "es": "高田馬場ゲーセン ミカド — CAJA LUMINOSA GAME CENTER MIKADO (TOKIO)"
+  },
+  "tech": {
+    "en": "Warm ivory acrylic lightbox & wood frame + authentic Takadanobaba sumi-e calligraphy",
+    "fr": "Caisson acrylique ivoire chaud & cadre bois + vraie calligraphie sumi-e de Takadanobaba",
+    "es": "Caja de luz acrílica marfil y madera + caligrafía sumi-e auténtica de Takadanobaba"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#00b4ff",
+  "chrome": false,
+  "bgBox": {
+    "fill": "#FFF3D1",
+    "edge": "#B89058",
+    "border": "#4A2812",
+    "neonRim": "#FFB84D"
+  },
+  "tags": [
+    "arcade_jp",
+    "mikado"
+  ]
+}

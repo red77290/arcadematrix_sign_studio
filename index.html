@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArcadeMatrix Sign Studio — 2D SVG → VSG1 &amp; 3D HUB75 Simulator</title>
+  <link rel="stylesheet" href="./css/studio.css" />
+  <link rel="stylesheet" href="./css/hub75.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-dot" aria-hidden="true"></div>
+      <div>
+        <h1 class="brand-title" data-i18n="app_title">ArcadeMatrix Sign Studio</h1>
+        <p class="brand-sub" data-i18n="app_subtitle">2D SVG → VSG1 Compiler • Neon, Fiber-Optic &amp; 3D HUB75 LED Simulator</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="catalog-badge" class="pill-badge" data-i18n="badge_catalog">42 Signs • VSG1 Binary</span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace-grid">
+    <!-- LEFT COLUMN: 60 FPS HUB75 LED SIMULATOR & CATALOG BROWSER -->
+    <section class="simulator-column">
+      <div class="panel-card bezel-card">
+        <div class="sim-toolbar">
+          <div class="ctrl-inline">
+            <label for="sel-resolution" data-i18n="lbl_resolution">HUB75 Panel</label>
+            <select id="sel-resolution">
+              <option value="64x32" data-i18n="res_64x32">64×32 (P4 Standard)</option>
+              <option value="128x32" data-i18n="res_128x32">128×32 (Wide Marquee)</option>
+              <option value="128x64" selected data-i18n="res_128x64">128×64 (HD Arcade)</option>
+              <option value="256x64" data-i18n="res_256x64">256×64 (Super Marquee)</option>
+              <option value="64x64" data-i18n="res_64x64">64×64 (Square Cube)</option>
+              <option value="64x128" data-i18n="res_64x128">64×128 (Vertical TATE)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-inline">
+            <label for="sel-mode3d" data-i18n="lbl_projection">3D Mode</label>
+            <select id="sel-mode3d">
+              <option value="2d" data-i18n="mode_2d">2D Front</option>
+              <option value="spin360" data-i18n="mode_spin360">3D 360° Spin</option>
+              <option value="gimbal" data-i18n="mode_gimbal">3D Gimbal</option>
+              <option value="cube4" data-i18n="mode_cube4">3D Akihabara Cube</option>
+            </select>
+          </div>
+
+          <div class="sim-toolbar-btns">
+            <button type="button" id="btn-ignite" class="action-btn accent-amber" data-i18n="btn_ballast_ignite">⚡ Starter Ballast</button>
+            <button type="button" id="btn-led-mask" class="action-btn is-active" data-i18n="btn_led_mask_on">● SMD2121 Pitch</button>
+            <button type="button" id="btn-fiber-brush" class="action-btn" data-i18n="btn_brush_off">✦ Fiber Brush: OFF</button>
+          </div>
+        </div>
+
+        <div class="hub75-frame">
+          <span class="screw tl" aria-hidden="true"></span>
+          <span class="screw tr" aria-hidden="true"></span>
+          <span class="screw bl" aria-hidden="true"></span>
+          <span class="screw br" aria-hidden="true"></span>
+          <div class="canvas-stage">
+            <canvas id="hub75-canvas" width="896" height="448"></canvas>
+          </div>
+        </div>
+
+        <div class="sign-meta-bar">
+          <div>
+            <div id="active-sign-title" class="sign-headline">TAKADANOBABA GAME CENTER MIKADO</div>
+            <div id="active-sign-tech" class="sign-subtech">VSG1 vector binary • Exact EDT neon + fiber shader</div>
+          </div>
+          <div class="fps-readout">
+            <span id="fps-badge" class="mono-chip">60 FPS</span>
+            <span id="vsg-size-badge" class="mono-chip">1.5 KB VSG1</span>
+          </div>
+        </div>
+
+        <div class="shader-controls">
+          <div class="layer-toggles">
+            <button type="button" class="chip-toggle is-on" data-layer="neon" data-i18n="layer_neon">Neon Halo</button>
+            <button type="button" class="chip-toggle is-on" data-layer="box" data-i18n="layer_box">Acrylic Box</button>
+            <button type="button" class="chip-toggle is-on" data-layer="fiber" data-i18n="layer_fiber">Fiber / Bulbs</button>
+            <button type="button" class="chip-toggle is-on" data-layer="sweep" data-i18n="layer_sweep">Chrome Sweep</button>
+          </div>
+
+          <div class="sliders-row">
+            <label class="slider-item">
+              <span data-i18n="lbl_neon_glow">Neon Glow</span>
+              <input type="range" id="rng-neon" min="0.2" max="2.0" step="0.05" value="1.05" />
+            </label>
+            <label class="slider-item">
+              <span data-i18n="lbl_fiber_speed">Color Wheel</span>
+              <input type="range" id="rng-fiber" min="0" max="2.8" step="0.1" value="1.1" />
+            </label>
+            <label class="slider-item">
+              <span data-i18n="lbl_3d_speed">3D Speed</span>
+              <input type="range" id="rng-speed3d" min="0" max="2.5" step="0.05" value="1.0" />
+            </label>
+            <label class="slider-item">
+              <span data-i18n="lbl_wheel_palette">Dichroic Wheel</span>
+              <select id="sel-wheel-override">
+                <option value="auto" data-i18n="wheel_auto">Auto (Sign Recipe)</option>
+                <option value="rainbow" data-i18n="wheel_rainbow">Halogen Rainbow</option>
+                <option value="sega" data-i18n="wheel_sega">SEGA Cyan / Blue</option>
+                <option value="gold_cyan" data-i18n="wheel_gold_cyan">Arcade Gold / Cyan</option>
+                <option value="danmaku" data-i18n="wheel_danmaku">Cave Danmaku Pink</option>
+                <option value="xbox" data-i18n="wheel_xbox">Xbox Neon Green</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATALOG BROWSER CARD -->
+      <div class="panel-card catalog-card">
+        <div class="catalog-filter-row">
+          <div class="category-pills" id="category-pills">
+            <button type="button" class="cat-pill is-active" data-cat="all" data-i18n="cat_all">All (42)</button>
+            <button type="button" class="cat-pill" data-cat="arcade_jp" data-i18n="cat_arcade_jp">Tokyo Game Centers</button>
+            <button type="button" class="cat-pill" data-cat="publishers" data-i18n="cat_publishers">Arcade &amp; Publishers</button>
+            <button type="button" class="cat-pill" data-cat="consoles" data-i18n="cat_consoles">Consoles</button>
+          </div>
+          <input
+            type="search"
+            id="catalog-search"
+            class="search-input"
+            data-i18n-placeholder="search_placeholder"
+            placeholder="Filter Mikado, SEGA, Cave, Nintendo…"
+          />
+        </div>
+        <div id="catalog-grid" class="catalog-grid" role="listbox" aria-label="Vector Sign Catalog"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: CREATOR STUDIO (2D SVG / PHOTO VECTORIZER / LAYERS & FIBERS / EXPORT & ESP32 SYNC) -->
+    <aside class="studio-column">
+      <div class="panel-card studio-card">
+        <nav class="studio-tabs" role="tablist">
+          <button type="button" class="studio-tab is-active" data-tab="tab-svg" data-i18n="tab_svg">1. 2D SVG &amp; Recipe</button>
+          <button type="button" class="studio-tab" data-tab="tab-photo" data-i18n="tab_photo">2. Photo Vectorizer</button>
+          <button type="button" class="studio-tab" data-tab="tab-layers" data-i18n="tab_layers">3. Layers &amp; Fibers</button>
+          <button type="button" class="studio-tab" data-tab="tab-export" data-i18n="tab_export">4. Export &amp; ESP32 Sync</button>
+        </nav>
+
+        <!-- TAB 1: 2D SVG & RECIPE COMPILER -->
+        <section id="tab-svg" class="tab-pane is-active">
+          <label id="svg-dropzone" class="dropzone" for="file-svg-input">
+            <input type="file" id="file-svg-input" accept=".svg,.vsg,image/svg+xml,application/octet-stream" hidden />
+            <strong data-i18n="svg_drop_title">Drop any 2D .svg or .vsg file here (or click to browse)</strong>
+            <span data-i18n="svg_drop_hint">Only a flat 2D SVG is needed! 3D extrusion, EDT neon &amp; fiber optics are computed by the engine.</span>
+          </label>
+
+          <button type="button" id="btn-load-selected-svg" class="secondary-btn full-w" data-i18n="btn_remix_current">
+            Load Selected Catalog SVG into Editor
+          </button>
+
+          <div class="form-grid">
+            <label class="field">
+              <span data-i18n="lbl_sign_slug">Sign Slug (ID)</span>
+              <input type="text" id="inp-slug" value="custom_arcade_sign" maxlength="48" />
+            </label>
+            <label class="field">
+              <span data-i18n="lbl_sign_category">Category</span>
+              <select id="inp-category">
+                <option value="arcade_jp" data-i18n="cat_arcade_jp">Tokyo Game Centers</option>
+                <option value="publishers" selected data-i18n="cat_publishers">Arcade &amp; Publishers</option>
+                <option value="consoles" data-i18n="cat_consoles">Consoles</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span data-i18n="lbl_sign_title">Display Title</span>
+              <input type="text" id="inp-title" value="CUSTOM ARCADE NEON SIGN" maxlength="96" />
+            </label>
+            <label class="field">
+              <span data-i18n="lbl_fiber_style">Fiber-Optic Mode</span>
+              <select id="inp-fiber-style">
+                <option value="none" data-i18n="fstyle_none">None (Pure Neon / Box)</option>
+                <option value="contour" selected data-i18n="fstyle_contour">Contour Optic Fibers</option>
+                <option value="starburst" data-i18n="fstyle_starburst">Radial Starburst Fibers</option>
+                <option value="stars" data-i18n="fstyle_stars">Twinkling Starfield</option>
+                <option value="bulbs" data-i18n="fstyle_bulbs">Broadway Chasing Bulbs</option>
+                <option value="custom" data-i18n="fstyle_custom">Custom Painted Fibers Only</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="lbl_neon_color">Primary Neon</span>
+              <input type="color" id="inp-neon-color" value="#00b4ff" />
+            </label>
+          </div>
+
+          <div class="check-row">
+            <label class="check-label">
+              <input type="checkbox" id="chk-chrome" />
+              <span data-i18n="lbl_chrome_flag">CPS Chrome Sweep</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="chk-auto-invert" checked />
+              <span data-i18n="lbl_auto_invert">Invert Black SVG Paths to White</span>
+            </label>
+          </div>
+
+          <div class="lightbox-box">
+            <label class="check-label">
+              <input type="checkbox" id="chk-has-box" />
+              <span data-i18n="lbl_has_lightbox">Thermoformed Lightbox Background</span>
+            </label>
+            <div id="lightbox-colors" class="color-trio">
+              <label><span data-i18n="lbl_box_fill">Box Center</span><input type="color" id="inp-box-fill" value="#e60012" /></label>
+              <label><span data-i18n="lbl_box_edge">Box Edge</span><input type="color" id="inp-box-edge" value="#82000a" /></label>
+              <label><span data-i18n="lbl_box_border">Box Frame</span><input type="color" id="inp-box-border" value="#ffffff" /></label>
+            </div>
+          </div>
+
+          <textarea id="txt-svg-source" class="code-area" rows="6" spellcheck="false" aria-label="2D SVG XML Source"></textarea>
+
+          <button type="button" id="btn-compile-svg" class="primary-btn full-w" data-i18n="btn_compile_live">
+            Compile SVG → Live HUB75 Preview
+          </button>
+        </section>
+
+        <!-- TAB 2: PHOTO / BITMAP PERSPECTIVE VECTORIZER -->
+        <section id="tab-photo" class="tab-pane">
+          <label class="dropzone compact" for="file-photo-input">
+            <input type="file" id="file-photo-input" accept="image/png,image/jpeg,image/webp" hidden />
+            <strong data-i18n="photo_drop_title">Load Storefront Photo / PNG Logo to Trace Clean 2D SVG</strong>
+            <span data-i18n="photo_corners_hint">Drag the 4 cyan corner handles on the photo preview to rectify perspective before tracing.</span>
+          </label>
+
+          <div class="photo-canvas-wrap">
+            <canvas id="photo-quad-canvas" width="384" height="216"></canvas>
+          </div>
+
+          <div class="form-grid">
+            <label class="field span-2">
+              <select id="sel-photo-mode">
+                <option value="dark_bg" data-i18n="photo_mode_dark">Bright Neon / Colored Logo on Dark Background</option>
+                <option value="light_lightbox" data-i18n="photo_mode_light">Dark Ink / Calligraphy on Light Lightbox (Mikado style)</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span data-i18n="lbl_photo_thresh">Threshold</span>
+              <input type="range" id="rng-photo-thresh" min="35" max="225" step="5" value="115" />
+            </label>
+          </div>
+
+          <div class="btn-split">
+            <button type="button" id="btn-reset-quad" class="secondary-btn" data-i18n="btn_reset_quad">Reset 4-Corner Perspective</button>
+            <button type="button" id="btn-trace-photo" class="primary-btn" data-i18n="btn_trace_photo">Vectorize Photo → 2D SVG &amp; Preview</button>
+          </div>
+        </section>
+
+        <!-- TAB 3: VECTOR LAYERS & INTERACTIVE FIBER-OPTIC BRUSH -->
+        <section id="tab-layers" class="tab-pane">
+          <p class="help-note" data-i18n="layers_intro">
+            Recolor individual vector layers, assign magnetic ballast circuits (G0..G3), or paint custom fiber-optic points directly on the HUB75 LED matrix.
+          </p>
+
+          <div class="fiber-bar">
+            <div>
+              <span data-i18n="lbl_custom_fiber_count">Custom Fiber Points:</span>
+              <strong id="custom-fiber-count">0</strong>
+            </div>
+            <button type="button" id="btn-clear-fibers" class="secondary-btn" data-i18n="btn_clear_custom_fibers">Clear Custom Fibers</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="layer-table">
+              <thead>
+                <tr>
+                  <th data-i18n="col_layer">Layer</th>
+                  <th data-i18n="col_color">Color</th>
+                  <th data-i18n="col_ballast">Ballast</th>
+                  <th data-i18n="col_vertices">Vertices</th>
+                </tr>
+              </thead>
+              <tbody id="layer-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 4: VSG1 EXPORT & ARCADEMATRIX ESP32 / RPI PANEL SYNC -->
+        <section id="tab-export" class="tab-pane">
+          <h3 class="section-heading" data-i18n="export_title">Binary VSG1 &amp; Source Bundle Export</h3>
+
+          <div class="telemetry-grid">
+            <div class="tele-box">
+              <span data-i18n="telemetry_format">Format</span>
+              <strong id="tele-format">VSG1 (LE)</strong>
+            </div>
+            <div class="tele-box">
+              <span data-i18n="telemetry_bytes">VSG1 Size</span>
+              <strong id="tele-bytes">0 B</strong>
+            </div>
+            <div class="tele-box">
+              <span data-i18n="telemetry_crc">CRC-32</span>
+              <strong id="tele-crc">0x00000000</strong>
+            </div>
+            <div class="tele-box">
+              <span data-i18n="telemetry_geom">Geometry</span>
+              <strong id="tele-geom">0 layers / 0 pts</strong>
+            </div>
+            <div class="tele-box span-2">
+              <span data-i18n="telemetry_esp32">ESP32-Dev Fit</span>
+              <strong id="tele-esp32">100% Sandbox-Safe (No PSRAM required)</strong>
+            </div>
+          </div>
+
+          <div class="export-btns">
+            <button type="button" id="btn-dl-vsg" class="primary-btn full-w" data-i18n="btn_dl_vsg">⬇ Download .vsg (ESP32 / RPi)</button>
+            <div class="btn-split">
+              <button type="button" id="btn-dl-svg" class="secondary-btn" data-i18n="btn_dl_svg">⬇ Download logo.svg</button>
+              <button type="button" id="btn-dl-recipe" class="secondary-btn" data-i18n="btn_dl_recipe">⬇ Download recipe.json</button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <h3 class="section-heading" data-i18n="device_title">ArcadeMatrix LAN Panel Test &amp; GitHub Sync</h3>
+          <p class="help-note" data-i18n="device_desc">
+            Dual-mode architecture: pin a sign in Max-Priority Preemption (like FrontendEngine) or sync _catalog/ to microSD /signs/ for multi-instance Engine Rotation. On esp32dev, remote sync blanks the DMD LEDs and reports progress below.
+          </p>
+
+          <label class="field">
+            <span data-i18n="lbl_device_host">Panel IP / Host</span>
+            <input type="text" id="inp-device-host" data-i18n-placeholder="device_host_placeholder" placeholder="arcadematrix.local or 192.168.1.50" />
+          </label>
+
+          <div class="btn-split">
+            <button type="button" id="btn-device-pin" class="action-btn accent-cyan" data-i18n="btn_preempt_pin">📌 Pin Sign (Max Priority)</button>
+            <button type="button" id="btn-device-release" class="secondary-btn" data-i18n="btn_preempt_release">▶ Resume Rotation</button>
+          </div>
+
+          <div class="btn-split">
+            <button type="button" id="btn-device-upload" class="secondary-btn" data-i18n="btn_upload_vsg">⬆ Upload .vsg to Panel</button>
+            <button type="button" id="btn-device-sync" class="secondary-btn" data-i18n="btn_trigger_sync">🔄 Sync GitHub Catalog on Panel</button>
+          </div>
+
+          <div id="sync-progress-wrap" class="progress-wrap" hidden>
+            <div class="progress-bar-track">
+              <div id="sync-progress-fill" class="progress-bar-fill"></div>
+            </div>
+            <div id="sync-progress-label" class="progress-label">0 / 42 (.vsg)</div>
+          </div>
+        </section>
+
+        <footer class="status-footer">
+          <span id="studio-status" data-i18n="status_idle">Ready — drag the LED panel to rotate in 3D.</span>
+        </footer>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

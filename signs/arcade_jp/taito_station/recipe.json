@@ -1,0 +1,30 @@
+{
+  "id": "taito_station",
+  "category": "arcade_jp",
+  "tab": "TAITO STATION",
+  "title": {
+    "en": "TAITO STATION (タイトーステーション) — AKIHABARA RED LIGHTBOX",
+    "fr": "TAITO STATION (タイトーステーション) — CAISSON ROUGE AKIHABARA",
+    "es": "TAITO STATION (タイトーステーション) — CAJA ROJA DE AKIHABARA"
+  },
+  "tech": {
+    "en": "Thermoformed Taito #E60012 red lightbox + pure white 11×8 Space Invader & Eurostile",
+    "fr": "Caisson rouge Taito #E60012 thermoformé + Space Invader 11×8 blanc pur & Eurostile",
+    "es": "Caja de luz roja Taito #E60012 + Space Invader 11×8 blanco puro y Eurostile"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#00b4ff",
+  "chrome": false,
+  "bgBox": {
+    "fill": "#EA0014",
+    "edge": "#8E000A",
+    "border": "#FF3B4E",
+    "neonRim": "#FF2A3C"
+  },
+  "tags": [
+    "arcade_jp",
+    "taito"
+  ]
+}

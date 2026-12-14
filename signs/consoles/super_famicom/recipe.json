@@ -1,0 +1,25 @@
+{
+  "id": "super_famicom",
+  "category": "consoles",
+  "tab": "SUPER FAMICOM",
+  "title": {
+    "en": "SUPER FAMICOM (スーパーファミコン) — 4-COLOR EMBLEM & LOGOTYPE",
+    "fr": "SUPER FAMICOM (スーパーファミコン) — EMBLÈME 4 COULEURS & LOGOTYPE",
+    "es": "SUPER FAMICOM (スーパーファミコン) — EMBLEMA 4 COLORES Y LOGOTIPO"
+  },
+  "tech": {
+    "en": "Official 4-color isometric capsules (Blue/Green/Red/Yellow) + Super Famicom wordmark",
+    "fr": "4 capsules isométriques officielles (Bleu/Vert/Rouge/Jaune) + typographie Super Famicom",
+    "es": "4 cápsulas isométricas oficiales (Azul/Verde/Rojo/Amarillo) + logotipo Super Famicom"
+  },
+  "fiberStyle": "starburst",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#00A2FF",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "super"
+  ]
+}

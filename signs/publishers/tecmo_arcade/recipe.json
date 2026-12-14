@@ -1,0 +1,25 @@
+{
+  "id": "tecmo_arcade",
+  "category": "publishers",
+  "tab": "TECMO",
+  "title": {
+    "en": "TECMO — OFFICIAL RUBY ARCADE NEON (NINJA GAIDEN / DOA)",
+    "fr": "TECMO — ENSEIGNE NÉON OFFICIELLE (NINJA GAIDEN / DOA)",
+    "es": "TECMO — RÓTULO NEÓN OFICIAL (NINJA GAIDEN / DOA)"
+  },
+  "tech": {
+    "en": "Official Tecmo crimson vector curves (#FF2A36) + scarlet neon halo",
+    "fr": "Courbes vectorielles officielles Tecmo (#FF2A36) + halo néon écarlate",
+    "es": "Curvas vectoriales oficiales de Tecmo (#FF2A36) + halo de neón escarlata"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FF2A36",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "tecmo"
+  ]
+}

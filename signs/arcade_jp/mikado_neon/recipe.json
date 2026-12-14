@@ -1,0 +1,25 @@
+{
+  "id": "mikado_neon",
+  "category": "arcade_jp",
+  "tab": "MIKADO Official",
+  "title": {
+    "en": "ゲーセン ミカド — GAME CENTER MIKADO OFFICIAL NEON (TAKADANOBABA / IKEBUKURO)",
+    "fr": "ゲーセン ミカド — NÉON OFFICIEL GAME CENTER MIKADO (TAKADANOBABA / IKEBUKURO)",
+    "es": "ゲーセン ミカド — NEÓN OFICIAL GAME CENTER MIKADO (TAKADANOBABA / IKEBUKURO)"
+  },
+  "tech": {
+    "en": "Official angular katakana logotype mi-ka-do.net (#FF9900) + néon ambre & éclairs arcade",
+    "fr": "Logotype katakana angulaire officiel mi-ka-do.net (#FF9900) + néon ambre & éclairs arcade",
+    "es": "Logotipo katakana angular oficial mi-ka-do.net (#FF9900) + néon ambre & éclairs arcade"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FF9500",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "arcade_jp",
+    "mikado"
+  ]
+}

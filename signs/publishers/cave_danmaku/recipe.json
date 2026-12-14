@@ -1,0 +1,25 @@
+{
+  "id": "cave_danmaku",
+  "category": "publishers",
+  "tab": "CAVE Danmaku",
+  "title": {
+    "en": "CAVE (株式会社ケイブ) — DANMAKU BULLET-HELL ARCADE SIGN",
+    "fr": "CAVE (株式会社ケイブ) — ENSEIGNE ARCADE DANMAKU BULLET-HELL",
+    "es": "CAVE (株式会社ケイブ) — RÓTULO ARCADE DANMAKU BULLET-HELL"
+  },
+  "tech": {
+    "en": "Official CAVE curves (#FF1C2E emblem + #00E868 lowercase) + pink/cyan Danmaku fiber crown",
+    "fr": "Courbes officielles CAVE (emblème #FF1C2E + lettrage #00E868) + couronne fibre optique Danmaku rose/cyan",
+    "es": "Curvas oficiales CAVE (emblema #FF1C2E + letras #00E868) + corona óptica Danmaku"
+  },
+  "fiberStyle": "starburst",
+  "wheelMode": "danmaku",
+  "default3d": "2d",
+  "neonColor": "#00E868",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "cave"
+  ]
+}

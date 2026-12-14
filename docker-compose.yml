@@ -1,0 +1,13 @@
+services:
+  arcadematrix-sign-studio:
+    image: ghcr.io/red77290/arcadematrix_sign_studio:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: arcadematrix_sign_studio
+    restart: unless-stopped
+    ports:
+      - "8896:8896"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8896

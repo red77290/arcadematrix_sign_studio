@@ -1,0 +1,25 @@
+{
+  "id": "snes_neon",
+  "category": "consoles",
+  "tab": "SUPER NINTENDO",
+  "title": {
+    "en": "SUPER NINTENDO ENTERTAINMENT SYSTEM — RED WINDOW NEON",
+    "fr": "SUPER NINTENDO ENTERTAINMENT SYSTEM — VITRINE NÉON ROUGE",
+    "es": "SUPER NINTENDO ENTERTAINMENT SYSTEM — NEÓN ROJO DE ESCAPARATE"
+  },
+  "tech": {
+    "en": "Official slanted stencil Super Nintendo logotype (#FF1E26) + neon halo & fiber stars",
+    "fr": "Logotype stencil incliné officiel Super Nintendo (#FF1E26) + halo néon & fibres optiques",
+    "es": "Logotipo inclinado oficial de Super Nintendo (#FF1E26) + halo de neón y fibras"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#FF1E26",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "snes"
+  ]
+}

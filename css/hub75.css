@@ -1,0 +1,181 @@
+/**
+ * @file css/hub75.css
+ * @brief Physical arcade marquee aluminum bezel, mounting screws, HUB75 canvas stage,
+ *        and shader control bar styles. Zero `@media` rules here (`css/responsive.css` only).
+ */
+
+.bezel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ctrl-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ctrl-inline select {
+  width: auto;
+}
+
+.sim-toolbar-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hub75-frame {
+  position: relative;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #161b26 0%, #090c12 100%);
+  border: 2px solid #263044;
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.85),
+    0 10px 28px rgba(0, 0, 0, 0.6);
+}
+
+.screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #56637a, #1b2230);
+  border: 1px solid #0b0e14;
+}
+
+.screw.tl { top: 6px; left: 6px; }
+.screw.tr { top: 6px; right: 6px; }
+.screw.bl { bottom: 6px; left: 6px; }
+.screw.br { bottom: 6px; right: 6px; }
+
+.canvas-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  background: #030407;
+  border-radius: 6px;
+  border: 1px solid #151c28;
+  overflow: hidden;
+  padding: 6px;
+}
+
+#hub75-canvas {
+  max-width: 100%;
+  max-height: 440px;
+  height: auto;
+  display: block;
+  border-radius: 3px;
+  cursor: grab;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+
+#hub75-canvas:active {
+  cursor: grabbing;
+}
+
+#hub75-canvas.is-brush-mode {
+  cursor: crosshair;
+}
+
+.sign-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+.sign-headline {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.sign-subtech {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.fps-readout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mono-chip {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-green);
+}
+
+.shader-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.layer-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip-toggle {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-toggle.is-on {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 200, 255, 0.14);
+  color: var(--text-primary);
+}
+
+.sliders-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.slider-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.slider-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-cyan);
+}

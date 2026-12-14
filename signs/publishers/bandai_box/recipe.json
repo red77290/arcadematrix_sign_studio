@@ -1,0 +1,25 @@
+{
+  "id": "bandai_box",
+  "category": "publishers",
+  "tab": "BANDAI",
+  "title": {
+    "en": "BANDAI — OFFICIAL RED & WHITE SQUARE LIGHTBOX",
+    "fr": "BANDAI — CAISSON LUMINEUX CARRÉ ROUGE & BLANC",
+    "es": "BANDAI — CAJA LUMINOSA CUADRADA ROJA Y BLANCA"
+  },
+  "tech": {
+    "en": "Official red Bandai square badge (#E60012) + backlit white BAN-DAI lettering",
+    "fr": "Caisson carré officiel Bandai (#E60012) + lettrage BAN-DAI blanc rétroéclairé",
+    "es": "Emblema cuadrado rojo oficial de Bandai (#E60012) + letras blancas BAN-DAI"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FF1E26",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "bandai"
+  ]
+}

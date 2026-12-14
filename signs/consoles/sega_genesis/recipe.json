@@ -1,0 +1,25 @@
+{
+  "id": "sega_genesis",
+  "category": "consoles",
+  "tab": "SEGA GENESIS",
+  "title": {
+    "en": "SEGA GENESIS (1989) — CHROME WINGED CREST & NEON",
+    "fr": "SEGA GENESIS (1989) — BLASON AILÉ CHROME & NÉON",
+    "es": "SEGA GENESIS (1989) — ESCUDO ALADO CROMO Y NEÓN"
+  },
+  "tech": {
+    "en": "Official winged Sega Genesis crest + metallic chrome sweep & fiber stars",
+    "fr": "Blason ailé officiel Sega Genesis + balayage chrome & étoiles fibre optique",
+    "es": "Emblema alado oficial de Sega Genesis + barrido cromado y estrellas ópticas"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#38BDF8",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "sega"
+  ]
+}

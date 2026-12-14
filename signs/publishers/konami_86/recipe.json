@@ -1,0 +1,25 @@
+{
+  "id": "konami_86",
+  "category": "publishers",
+  "tab": "KONAMI 80s Wave",
+  "title": {
+    "en": "KONAMI — 1986 TWIN-WAVE EMBLEM & OFFICIAL ARCADE WORDMARK",
+    "fr": "KONAMI — DOUBLE VAGUE ARCADE 1986 & LOGOTYPE OFFICIEL",
+    "es": "KONAMI — DOBLE OLA ARCADE 1986 Y LOGOTIPO OFICIAL"
+  },
+  "tech": {
+    "en": "1986 twin diagonal orange/red waves + official KONAMI vector wordmark",
+    "fr": "Doubles vagues diagonales 1986 (#FF8C00 & #FF1E26) + typographie vectorielle officielle KONAMI",
+    "es": "Dobles olas diagonales 1986 naranja/rojo + logotipo oficial KONAMI"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FF4500",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "konami"
+  ]
+}

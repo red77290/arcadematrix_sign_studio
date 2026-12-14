@@ -1,0 +1,25 @@
+{
+  "id": "nintendo_fo",
+  "category": "consoles",
+  "tab": "World of Nintendo",
+  "title": {
+    "en": "WORLD OF NINTENDO — FIBER-OPTIC RETAILER SIGN (1989)",
+    "fr": "WORLD OF NINTENDO — ENSEIGNE REVENDEUR FIBRE OPTIQUE (1989)",
+    "es": "WORLD OF NINTENDO — RÓTULO DISTRIBUIDOR FIBRA ÓPTICA (1989)"
+  },
+  "tech": {
+    "en": "Official Nintendo racetrack & typography (#FF1824) + radial fiber-optic starbursts",
+    "fr": "Ovale racetrack & police officielle Nintendo.svg (#FF1824) + gerbes radiales fibre optique",
+    "es": "Óvalo y tipografía oficial de Nintendo (#FF1824) + haces radiales de fibra óptica"
+  },
+  "fiberStyle": "starburst",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#FF1824",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "nintendo"
+  ]
+}

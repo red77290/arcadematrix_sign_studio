@@ -1,0 +1,25 @@
+{
+  "id": "taito_corp",
+  "category": "publishers",
+  "tab": "TAITO Official",
+  "title": {
+    "en": "TAITO — OFFICIAL ARCHETYPE BOOMERANG & BLUE NEON (1988)",
+    "fr": "TAITO — ARCHETYPE BOOMERANG OFFICIEL & NÉON BLEU (1988)",
+    "es": "TAITO — BOOMERANG OFICIAL Y NEÓN AZUL (1988)"
+  },
+  "tech": {
+    "en": "Official 1988 Taito Corporation boomerang arch (#0088FF) + silver stencil wordmark",
+    "fr": "Logo vectoriel officiel Taito Corporation (arche boomerang #0088FF + lettrage argent)",
+    "es": "Arco bumerán oficial Taito 1988 (#0088FF) + tipografía plateada"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#0088FF",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "taito"
+  ]
+}

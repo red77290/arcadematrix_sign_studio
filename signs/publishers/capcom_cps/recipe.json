@@ -1,0 +1,25 @@
+{
+  "id": "capcom_cps",
+  "category": "publishers",
+  "tab": "CAPCOM CPS Chrome",
+  "title": {
+    "en": "CAPCOM — OFFICIAL CPS-1 / CPS-2 CHROME & BLUE BEVEL SIGN",
+    "fr": "CAPCOM — ENSEIGNE OFFICIELLE CPS-1 / CPS-2 CHROME & BISEAU BLEU",
+    "es": "CAPCOM — RÓTULO OFICIAL CPS-1 / CPS-2 CROMO Y BISEL AZUL"
+  },
+  "tech": {
+    "en": "Official Capcom logotype (#FFD000 & #0D55D9 royal-blue bevel) + CPS metallic chrome sweep",
+    "fr": "Typographie officielle Capcom (#FFD000 & biseau #0D55D9) + balayage spéculaire chrome CPS",
+    "es": "Tipografía oficial Capcom (#FFD000 y bisel azul #0D55D9) + brillo cromado CPS"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#1E6BFF",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "capcom"
+  ]
+}

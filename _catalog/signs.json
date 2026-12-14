@@ -1,0 +1,1310 @@
+{
+  "schemaVersion": 1,
+  "format": "VSG1",
+  "count": 42,
+  "totalBytes": 67390,
+  "signs": [
+    {
+      "id": "arcade_100yen",
+      "category": "arcade_jp",
+      "tab": "100¥ INSERT COIN",
+      "title": {
+        "en": "GAME CENTER 100¥ 1PLAY — INSERT COIN NEON TOPPER",
+        "fr": "GAME CENTER 100¥ 1PLAY — ENSEIGNE NÉON INSERT COIN",
+        "es": "GAME CENTER 100¥ 1PLAY — RÓTULO NEÓN INSERT COIN"
+      },
+      "tech": {
+        "en": "Japanese 100¥ arcade window neon in Gold + Cyan/Magenta & Space Invader",
+        "fr": "Néon vitrine salle d'arcade japonaise 100¥ Or + Cyan/Magenta & Space Invader",
+        "es": "Neón de salón recreativo japonés 100¥ Oro + Cian/Magenta y Space Invader"
+      },
+      "crc": "ac2799d9",
+      "bytes": 1472,
+      "vertices": 337,
+      "layers": 3,
+      "aspect": 2.984,
+      "fiberStyle": "stars",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/arcade_jp/arcade_100yen/logo.svg",
+      "vsgPath": "_catalog/signs/arcade_100yen.vsg",
+      "tags": [
+        "arcade_jp",
+        "arcade"
+      ]
+    },
+    {
+      "id": "club_sega",
+      "category": "arcade_jp",
+      "tab": "CLUB SEGA Akihabara",
+      "title": {
+        "en": "CLUB SEGA / GiGO AKIHABARA — GAME CENTER FACADE & BULBS",
+        "fr": "CLUB SEGA / GiGO AKIHABARA — FAÇADE GAME CENTER & AMPOULES",
+        "es": "CLUB SEGA / GiGO AKIHABARA — FACHADA GAME CENTER Y BOMBILLAS"
+      },
+      "tech": {
+        "en": "Akihabara blue/gold Game Center lightbox + official SEGA vector + Broadway chasing bulbs",
+        "fr": "Caisson enseigne rouge/bleu Akihabara + logo vectoriel officiel SEGA + ampoules foraines",
+        "es": "Letrero azul/oro de Akihabara + vector oficial SEGA + bombillas de marquesina"
+      },
+      "crc": "2538cd52",
+      "bytes": 2272,
+      "vertices": 525,
+      "layers": 13,
+      "aspect": 2.281,
+      "fiberStyle": "bulbs",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": true,
+      "svgPath": "signs/arcade_jp/club_sega/logo.svg",
+      "vsgPath": "_catalog/signs/club_sega.vsg",
+      "tags": [
+        "arcade_jp",
+        "club"
+      ]
+    },
+    {
+      "id": "hey_akihabara",
+      "category": "arcade_jp",
+      "tab": "HEY Akihabara",
+      "title": {
+        "en": "HEY (HIROSE ENTERTAINMENT YARD) — AKIHABARA SHMUP MECCA",
+        "fr": "HEY (HIROSE ENTERTAINMENT YARD) — LA MECQUE DU SHMUP AKIHABARA",
+        "es": "HEY (HIROSE ENTERTAINMENT YARD) — LA MECA DEL SHMUP EN AKIHABARA"
+      },
+      "tech": {
+        "en": "Iconic yellow & black HEY Akihabara shmup arcade sign + Taito Space Invader",
+        "fr": "Enseigne jaune & noire mythique d'Akihabara HEY + Space Invader Taito néon",
+        "es": "Mítico letrero amarillo y negro HEY Akihabara + Space Invader Taito"
+      },
+      "crc": "3c7f154d",
+      "bytes": 506,
+      "vertices": 105,
+      "layers": 2,
+      "aspect": 4.488,
+      "fiberStyle": "bulbs",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": true,
+      "svgPath": "signs/arcade_jp/hey_akihabara/logo.svg",
+      "vsgPath": "_catalog/signs/hey_akihabara.vsg",
+      "tags": [
+        "arcade_jp",
+        "hey"
+      ]
+    },
+    {
+      "id": "mikado_neon",
+      "category": "arcade_jp",
+      "tab": "MIKADO Official",
+      "title": {
+        "en": "ゲーセン ミカド — GAME CENTER MIKADO OFFICIAL NEON (TAKADANOBABA / IKEBUKURO)",
+        "fr": "ゲーセン ミカド — NÉON OFFICIEL GAME CENTER MIKADO (TAKADANOBABA / IKEBUKURO)",
+        "es": "ゲーセン ミカド — NEÓN OFICIAL GAME CENTER MIKADO (TAKADANOBABA / IKEBUKURO)"
+      },
+      "tech": {
+        "en": "Official angular katakana logotype mi-ka-do.net (#FF9900) + néon ambre & éclairs arcade",
+        "fr": "Logotype katakana angulaire officiel mi-ka-do.net (#FF9900) + néon ambre & éclairs arcade",
+        "es": "Logotipo katakana angular oficial mi-ka-do.net (#FF9900) + néon ambre & éclairs arcade"
+      },
+      "crc": "fce112e2",
+      "bytes": 1624,
+      "vertices": 389,
+      "layers": 2,
+      "aspect": 8.98,
+      "fiberStyle": "stars",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/arcade_jp/mikado_neon/logo.svg",
+      "vsgPath": "_catalog/signs/mikado_neon.vsg",
+      "tags": [
+        "arcade_jp",
+        "mikado"
+      ]
+    },
+    {
+      "id": "mikado_tokyo",
+      "category": "arcade_jp",
+      "tab": "ゲーセン ミカド (Mikado)",
+      "title": {
+        "en": "高田馬場ゲーセン ミカド — TAKADANOBABA GAME CENTER MIKADO LIGHTBOX",
+        "fr": "高田馬場ゲーセン ミカド — CAISSON LUMINEUX GAME CENTER MIKADO (TOKYO)",
+        "es": "高田馬場ゲーセン ミカド — CAJA LUMINOSA GAME CENTER MIKADO (TOKIO)"
+      },
+      "tech": {
+        "en": "Warm ivory acrylic lightbox & wood frame + authentic Takadanobaba sumi-e calligraphy",
+        "fr": "Caisson acrylique ivoire chaud & cadre bois + vraie calligraphie sumi-e de Takadanobaba",
+        "es": "Caja de luz acrílica marfil y madera + caligrafía sumi-e auténtica de Takadanobaba"
+      },
+      "crc": "1a24cd70",
+      "bytes": 3224,
+      "vertices": 772,
+      "layers": 3,
+      "aspect": 1.316,
+      "fiberStyle": "none",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": true,
+      "svgPath": "signs/arcade_jp/mikado_tokyo/logo.svg",
+      "vsgPath": "_catalog/signs/mikado_tokyo.vsg",
+      "tags": [
+        "arcade_jp",
+        "mikado"
+      ]
+    },
+    {
+      "id": "sega_akihabara_red",
+      "category": "arcade_jp",
+      "tab": "SEGA Akihabara Red",
+      "title": {
+        "en": "SEGA AKIHABARA BUILDING — TOKYO RED FACADE LIGHTBOX",
+        "fr": "SEGA AKIHABARA BUILDING — CAISSON ROUGE FAÇADE TOKYO",
+        "es": "SEGA AKIHABARA BUILDING — CAJA LUMINOSA ROJA DE TOKIO"
+      },
+      "tech": {
+        "en": "Glowing #E60012 red Akihabara SEGA tower lightbox + pure white double-rail SEGA",
+        "fr": "Caisson rouge incandescent des tours SEGA d'Akihabara (#E60012) + double-rail SEGA blanc pur",
+        "es": "Caja de luz roja #E60012 de las torres SEGA de Akihabara + doble riel SEGA blanco"
+      },
+      "crc": "7e492c10",
+      "bytes": 1992,
+      "vertices": 460,
+      "layers": 12,
+      "aspect": 3.012,
+      "fiberStyle": "none",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": true,
+      "svgPath": "signs/arcade_jp/sega_akihabara_red/logo.svg",
+      "vsgPath": "_catalog/signs/sega_akihabara_red.vsg",
+      "tags": [
+        "arcade_jp",
+        "sega"
+      ]
+    },
+    {
+      "id": "taito_station",
+      "category": "arcade_jp",
+      "tab": "TAITO STATION",
+      "title": {
+        "en": "TAITO STATION (タイトーステーション) — AKIHABARA RED LIGHTBOX",
+        "fr": "TAITO STATION (タイトーステーション) — CAISSON ROUGE AKIHABARA",
+        "es": "TAITO STATION (タイトーステーション) — CAJA ROJA DE AKIHABARA"
+      },
+      "tech": {
+        "en": "Thermoformed Taito #E60012 red lightbox + pure white 11×8 Space Invader & Eurostile",
+        "fr": "Caisson rouge Taito #E60012 thermoformé + Space Invader 11×8 blanc pur & Eurostile",
+        "es": "Caja de luz roja Taito #E60012 + Space Invader 11×8 blanco puro y Eurostile"
+      },
+      "crc": "aa793432",
+      "bytes": 1112,
+      "vertices": 248,
+      "layers": 3,
+      "aspect": 1.367,
+      "fiberStyle": "none",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": true,
+      "svgPath": "signs/arcade_jp/taito_station/logo.svg",
+      "vsgPath": "_catalog/signs/taito_station.vsg",
+      "tags": [
+        "arcade_jp",
+        "taito"
+      ]
+    },
+    {
+      "id": "dreamcast_fo",
+      "category": "consoles",
+      "tab": "Dreamcast Swirl",
+      "title": {
+        "en": "SEGA DREAMCAST — FIBER-OPTIC SWIRL & OFFICIAL WORDMARK",
+        "fr": "SEGA DREAMCAST — VORTEX FIBRE OPTIQUE & TYPOGRAPHIE OFFICIELLE",
+        "es": "SEGA DREAMCAST — ESPIRAL DE FIBRA ÓPTICA Y LOGOTIPO OFICIAL"
+      },
+      "tech": {
+        "en": "Official #FF6600 Dreamcast swirl with vortex fiber-optics + crisp white wordmark",
+        "fr": "Spirale officielle Dreamcast #FF6600 animée en vortex fibre optique + lettrage blanc pur",
+        "es": "Espiral oficial Dreamcast #FF6600 con vórtice de fibra óptica + letras blancas"
+      },
+      "crc": "024fdcfe",
+      "bytes": 2748,
+      "vertices": 655,
+      "layers": 9,
+      "aspect": 1.324,
+      "fiberStyle": "contour",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/dreamcast_fo/logo.svg",
+      "vsgPath": "_catalog/signs/dreamcast_fo.vsg",
+      "tags": [
+        "consoles",
+        "dreamcast"
+      ]
+    },
+    {
+      "id": "dreamcast_pal",
+      "category": "consoles",
+      "tab": "Dreamcast PAL Bleu",
+      "title": {
+        "en": "SEGA DREAMCAST EUROPE — OFFICIAL COBALT BLUE SWIRL (1999)",
+        "fr": "SEGA DREAMCAST EUROPE — SPIRALE BLEU COBALT OFFICIELLE (1999)",
+        "es": "SEGA DREAMCAST EUROPA — ESPIRAL AZUL COBALTO OFICIAL (1999)"
+      },
+      "tech": {
+        "en": "Official PAL European #0078FF cobalt-blue swirl + cyan vortex fiber-optics",
+        "fr": "Variante européenne officielle spirale bleue #0078FF + vortex fibre optique cyan",
+        "es": "Variante europea PAL espiral azul #0078FF + vórtice de fibra óptica cian"
+      },
+      "crc": "f0d94ba7",
+      "bytes": 2748,
+      "vertices": 655,
+      "layers": 9,
+      "aspect": 1.324,
+      "fiberStyle": "contour",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/dreamcast_pal/logo.svg",
+      "vsgPath": "_catalog/signs/dreamcast_pal.vsg",
+      "tags": [
+        "consoles",
+        "dreamcast"
+      ]
+    },
+    {
+      "id": "gamecube_3d",
+      "category": "consoles",
+      "tab": "GameCube 3D",
+      "title": {
+        "en": "NINTENDO GAMECUBE — ISOMETRIC 3D ROTATING G-CUBE",
+        "fr": "NINTENDO GAMECUBE — CUBE ISOMÉTRIQUE G EN ROTATION 3D",
+        "es": "NINTENDO GAMECUBE — CUBO ISOMÉTRICO G EN ROTACIÓN 3D"
+      },
+      "tech": {
+        "en": "Official isometric 3D GameCube G-Cube (#8B7CFF / #6352E8) — built for 3D spin!",
+        "fr": "Cube 3D officiel GameCube (#8B7CFF / #6352E8) — spectaculaire en mode Rotation 3D !",
+        "es": "Cubo isométrico 3D oficial de GameCube (#8B7CFF / #6352E8) — ideal para giro 3D"
+      },
+      "crc": "1fe88df8",
+      "bytes": 656,
+      "vertices": 107,
+      "layers": 20,
+      "aspect": 0.867,
+      "fiberStyle": "contour",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/gamecube_3d/logo.svg",
+      "vsgPath": "_catalog/signs/gamecube_3d.vsg",
+      "tags": [
+        "consoles",
+        "gamecube"
+      ]
+    },
+    {
+      "id": "megadrive_jp",
+      "category": "consoles",
+      "tab": "MEGA DRIVE JP",
+      "title": {
+        "en": "SEGA MEGA DRIVE (16-BIT JP) — GOLD & CHROME MD MONOGRAM",
+        "fr": "SEGA MEGA DRIVE (16-BIT JP) — MONOGRAMME MD OR & CHROME",
+        "es": "SEGA MEGA DRIVE (16-BIT JP) — MONOGRAMA MD ORO Y CROMO"
+      },
+      "tech": {
+        "en": "Official Japanese 16-Bit MD monogram + chrome MEGA DRIVE wordmark",
+        "fr": "Monogramme japonais Mega Drive officiel + lettrage MEGA DRIVE chromé",
+        "es": "Monograma japonés oficial Mega Drive 16-Bit + letras MEGA DRIVE cromadas"
+      },
+      "crc": "22effdc2",
+      "bytes": 2394,
+      "vertices": 510,
+      "layers": 18,
+      "aspect": 1.633,
+      "fiberStyle": "stars",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/megadrive_jp/logo.svg",
+      "vsgPath": "_catalog/signs/megadrive_jp.vsg",
+      "tags": [
+        "consoles",
+        "megadrive"
+      ]
+    },
+    {
+      "id": "nintendo_dual_neon",
+      "category": "consoles",
+      "tab": "Nintendo Néon 80s",
+      "title": {
+        "en": "NINTENDO OFFICIAL DEALER — DUAL BLUE & RUBY NEON (1987)",
+        "fr": "NINTENDO OFFICIAL DEALER — DOUBLE NÉON BLEU & RUBIS (1987)",
+        "es": "NINTENDO OFFICIAL DEALER — DOBLE NEÓN AZUL Y RUBÍ (1987)"
+      },
+      "tech": {
+        "en": "1987 US dealer dual-circuit neon: #0095FF blue racetrack ring + #FF1A28 ruby Nintendo letters",
+        "fr": "Double circuit néon vitrine US : anneau racetrack bleu #0095FF + lettres Nintendo rubis #FF1A28",
+        "es": "Doble circuito de neón 1987: anillo azul #0095FF + letras Nintendo rubí #FF1A28"
+      },
+      "crc": "56d9d7a5",
+      "bytes": 1816,
+      "vertices": 433,
+      "layers": 2,
+      "aspect": 4.059,
+      "fiberStyle": "none",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/nintendo_dual_neon/logo.svg",
+      "vsgPath": "_catalog/signs/nintendo_dual_neon.vsg",
+      "tags": [
+        "consoles",
+        "nintendo"
+      ]
+    },
+    {
+      "id": "nintendo_fo",
+      "category": "consoles",
+      "tab": "World of Nintendo",
+      "title": {
+        "en": "WORLD OF NINTENDO — FIBER-OPTIC RETAILER SIGN (1989)",
+        "fr": "WORLD OF NINTENDO — ENSEIGNE REVENDEUR FIBRE OPTIQUE (1989)",
+        "es": "WORLD OF NINTENDO — RÓTULO DISTRIBUIDOR FIBRA ÓPTICA (1989)"
+      },
+      "tech": {
+        "en": "Official Nintendo racetrack & typography (#FF1824) + radial fiber-optic starbursts",
+        "fr": "Ovale racetrack & police officielle Nintendo.svg (#FF1824) + gerbes radiales fibre optique",
+        "es": "Óvalo y tipografía oficial de Nintendo (#FF1824) + haces radiales de fibra óptica"
+      },
+      "crc": "a7851a8d",
+      "bytes": 2042,
+      "vertices": 485,
+      "layers": 2,
+      "aspect": 2.773,
+      "fiberStyle": "starburst",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/nintendo_fo/logo.svg",
+      "vsgPath": "_catalog/signs/nintendo_fo.vsg",
+      "tags": [
+        "consoles",
+        "nintendo"
+      ]
+    },
+    {
+      "id": "nintendo_redbox",
+      "category": "consoles",
+      "tab": "Nintendo Caisson Rouge",
+      "title": {
+        "en": "NINTENDO — OFFICIAL THERMOFORMED RED LIGHTBOX (#E60012)",
+        "fr": "NINTENDO — CAISSON THERMOFORMÉ ROUGE OFFICIEL (#E60012)",
+        "es": "NINTENDO — CAJA LUMINOSA TERMOFORMADA ROJA OFICIAL (#E60012)"
+      },
+      "tech": {
+        "en": "Fluorescent-backlit Nintendo red acrylic lightbox + pure white official logotype",
+        "fr": "Caisson plexiglas rouge Nintendo rétroéclairé par tube fluorescent + logo blanc pur",
+        "es": "Caja de luz acrílica roja oficial de Nintendo + logotipo blanco puro"
+      },
+      "crc": "f18d0f0b",
+      "bytes": 1532,
+      "vertices": 365,
+      "layers": 1,
+      "aspect": 4.059,
+      "fiberStyle": "none",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": true,
+      "svgPath": "signs/consoles/nintendo_redbox/logo.svg",
+      "vsgPath": "_catalog/signs/nintendo_redbox.vsg",
+      "tags": [
+        "consoles",
+        "nintendo"
+      ]
+    },
+    {
+      "id": "pc_engine",
+      "category": "consoles",
+      "tab": "PC Engine",
+      "title": {
+        "en": "NEC / HUDSON PC ENGINE — OFFICIAL RED ORBIT NEON",
+        "fr": "NEC / HUDSON PC ENGINE — ORBITE NÉON ROUGE OFFICIELLE",
+        "es": "NEC / HUDSON PC ENGINE — ÓRBITA NEÓN ROJA OFICIAL"
+      },
+      "tech": {
+        "en": "Official NEC/Hudson PC Engine red orbital curves (#FF2230) + contour fiber-optics",
+        "fr": "Courbes orbitales officielles PC Engine (#FF2230) + impulsions fibre optique",
+        "es": "Curvas orbitales rojas oficiales de PC Engine (#FF2230) + fibra óptica"
+      },
+      "crc": "41b39619",
+      "bytes": 1568,
+      "vertices": 363,
+      "layers": 7,
+      "aspect": 2.07,
+      "fiberStyle": "contour",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/pc_engine/logo.svg",
+      "vsgPath": "_catalog/signs/pc_engine.vsg",
+      "tags": [
+        "consoles",
+        "pc"
+      ]
+    },
+    {
+      "id": "playstation_3d",
+      "category": "consoles",
+      "tab": "PlayStation 1994",
+      "title": {
+        "en": "SONY PLAYSTATION (1994) — 4-COLOR 3D P-S EMBLEM & SAKAMOTO TYPE",
+        "fr": "SONY PLAYSTATION (1994) — LOGO 3D P-S 4 COULEURS & POLICE SAKAMOTO",
+        "es": "SONY PLAYSTATION (1994) — EMBLEMA 3D P-S 4 COLORES Y TIPO SAKAMOTO"
+      },
+      "tech": {
+        "en": "Official 1994 Sony 4-color 3D P-S mark + Manabu Sakamoto PlayStation logotype",
+        "fr": "Courbes officielles Sony 1994 (P Rouge #FF1428 + S Or/Turquoise/Bleu) + typographie Manabu Sakamoto",
+        "es": "Marca 3D oficial Sony 1994 de 4 colores + tipografía PlayStation de Manabu Sakamoto"
+      },
+      "crc": "2a4405d4",
+      "bytes": 2036,
+      "vertices": 456,
+      "layers": 17,
+      "aspect": 5.516,
+      "fiberStyle": "stars",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/playstation_3d/logo.svg",
+      "vsgPath": "_catalog/signs/playstation_3d.vsg",
+      "tags": [
+        "consoles",
+        "playstation"
+      ]
+    },
+    {
+      "id": "playstation_symbols",
+      "category": "consoles",
+      "tab": "PS Néon △○×□",
+      "title": {
+        "en": "PLAYSTATION DEALER WINDOW — 4 GAS NEON TUBES (△ ○ × □)",
+        "fr": "PLAYSTATION VITRINE REVENDEUR — 4 TUBES NÉON GAZ (△ ○ × □)",
+        "es": "PLAYSTATION ESCAPARATE — 4 TUBOS DE NEÓN (△ ○ × □)"
+      },
+      "tech": {
+        "en": "4 independent glass neon circuits (△ ○ × □) with sequential ballast strike",
+        "fr": "4 circuits néon verre indépendants (#00F0A8, #FF3328, #3388FF, #FF55C8) à starter ballast séquentiel",
+        "es": "4 circuitos independientes de neón (△ ○ × □) con encendido secuencial"
+      },
+      "crc": "eabb76e5",
+      "bytes": 214,
+      "vertices": 36,
+      "layers": 4,
+      "aspect": 5.238,
+      "fiberStyle": "none",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/playstation_symbols/logo.svg",
+      "vsgPath": "_catalog/signs/playstation_symbols.vsg",
+      "tags": [
+        "consoles",
+        "playstation"
+      ]
+    },
+    {
+      "id": "ps2_neon",
+      "category": "consoles",
+      "tab": "PlayStation 2",
+      "title": {
+        "en": "SONY PLAYSTATION 2 (2000) — COBALT BLUE WIREFRAME NEON",
+        "fr": "SONY PLAYSTATION 2 (2000) — NÉON FILAIRE BLEU COBALT",
+        "es": "SONY PLAYSTATION 2 (2000) — NEÓN LINEAL AZUL COBALTO"
+      },
+      "tech": {
+        "en": "Official PS2 cobalt wireframe geometry (#18C8FF) + contour fiber-optic pulses",
+        "fr": "Géométrie filaire officielle PS2 (#18C8FF / #2878FF) + impulsions fibre optique sur le tracé",
+        "es": "Geometría lineal azul cobalto oficial de PS2 (#18C8FF) + pulsos de fibra óptica"
+      },
+      "crc": "09e9087b",
+      "bytes": 1606,
+      "vertices": 343,
+      "layers": 20,
+      "aspect": 3.352,
+      "fiberStyle": "contour",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/ps2_neon/logo.svg",
+      "vsgPath": "_catalog/signs/ps2_neon.vsg",
+      "tags": [
+        "consoles",
+        "ps2"
+      ]
+    },
+    {
+      "id": "sega_genesis",
+      "category": "consoles",
+      "tab": "SEGA GENESIS",
+      "title": {
+        "en": "SEGA GENESIS (1989) — CHROME WINGED CREST & NEON",
+        "fr": "SEGA GENESIS (1989) — BLASON AILÉ CHROME & NÉON",
+        "es": "SEGA GENESIS (1989) — ESCUDO ALADO CROMO Y NEÓN"
+      },
+      "tech": {
+        "en": "Official winged Sega Genesis crest + metallic chrome sweep & fiber stars",
+        "fr": "Blason ailé officiel Sega Genesis + balayage chrome & étoiles fibre optique",
+        "es": "Emblema alado oficial de Sega Genesis + barrido cromado y estrellas ópticas"
+      },
+      "crc": "d502cdee",
+      "bytes": 1326,
+      "vertices": 282,
+      "layers": 17,
+      "aspect": 4.191,
+      "fiberStyle": "stars",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/sega_genesis/logo.svg",
+      "vsgPath": "_catalog/signs/sega_genesis.vsg",
+      "tags": [
+        "consoles",
+        "sega"
+      ]
+    },
+    {
+      "id": "sega_neon_glass",
+      "category": "consoles",
+      "tab": "SEGA Néon Vitrine",
+      "title": {
+        "en": "SEGA — 16-BIT DEALER EXPOSED GLASS NEON TUBE SIGN (1990)",
+        "fr": "SEGA — ENSEIGNE TUBE NÉON VERRE REVENDEUR 16-BIT (1990)",
+        "es": "SEGA — RÓTULO DE TUBO DE NEÓN DISTRIBUIDOR 16-BIT (1990)"
+      },
+      "tech": {
+        "en": "Cobalt & cyan glass neon gas tube with starter ballast",
+        "fr": "Tube néon gaz bleu cobalt & cyan à ballast + sous-titre SERVICE GAMES",
+        "es": "Tubo de neón de gas azul cobalto y cian con balasto"
+      },
+      "crc": "137198c5",
+      "bytes": 1692,
+      "vertices": 391,
+      "layers": 10,
+      "aspect": 3.012,
+      "fiberStyle": "none",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/sega_neon_glass/logo.svg",
+      "vsgPath": "_catalog/signs/sega_neon_glass.vsg",
+      "tags": [
+        "consoles",
+        "sega"
+      ]
+    },
+    {
+      "id": "snes_neon",
+      "category": "consoles",
+      "tab": "SUPER NINTENDO",
+      "title": {
+        "en": "SUPER NINTENDO ENTERTAINMENT SYSTEM — RED WINDOW NEON",
+        "fr": "SUPER NINTENDO ENTERTAINMENT SYSTEM — VITRINE NÉON ROUGE",
+        "es": "SUPER NINTENDO ENTERTAINMENT SYSTEM — NEÓN ROJO DE ESCAPARATE"
+      },
+      "tech": {
+        "en": "Official slanted stencil Super Nintendo logotype (#FF1E26) + neon halo & fiber stars",
+        "fr": "Logotype stencil incliné officiel Super Nintendo (#FF1E26) + halo néon & fibres optiques",
+        "es": "Logotipo inclinado oficial de Super Nintendo (#FF1E26) + halo de neón y fibras"
+      },
+      "crc": "ae47bb01",
+      "bytes": 3620,
+      "vertices": 811,
+      "layers": 27,
+      "aspect": 3.945,
+      "fiberStyle": "stars",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/snes_neon/logo.svg",
+      "vsgPath": "_catalog/signs/snes_neon.vsg",
+      "tags": [
+        "consoles",
+        "snes"
+      ]
+    },
+    {
+      "id": "super_famicom",
+      "category": "consoles",
+      "tab": "SUPER FAMICOM",
+      "title": {
+        "en": "SUPER FAMICOM (スーパーファミコン) — 4-COLOR EMBLEM & LOGOTYPE",
+        "fr": "SUPER FAMICOM (スーパーファミコン) — EMBLÈME 4 COULEURS & LOGOTYPE",
+        "es": "SUPER FAMICOM (スーパーファミコン) — EMBLEMA 4 COLORES Y LOGOTIPO"
+      },
+      "tech": {
+        "en": "Official 4-color isometric capsules (Blue/Green/Red/Yellow) + Super Famicom wordmark",
+        "fr": "4 capsules isométriques officielles (Bleu/Vert/Rouge/Jaune) + typographie Super Famicom",
+        "es": "4 cápsulas isométricas oficiales (Azul/Verde/Rojo/Amarillo) + logotipo Super Famicom"
+      },
+      "crc": "3dcd7c04",
+      "bytes": 1572,
+      "vertices": 358,
+      "layers": 6,
+      "aspect": 5.625,
+      "fiberStyle": "starburst",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/super_famicom/logo.svg",
+      "vsgPath": "_catalog/signs/super_famicom.vsg",
+      "tags": [
+        "consoles",
+        "super"
+      ]
+    },
+    {
+      "id": "xbox_neon",
+      "category": "consoles",
+      "tab": "XBOX Neon",
+      "title": {
+        "en": "XBOX — OFFICIAL X-SLASH SPHERE & GREEN PLASMA WORDMARK",
+        "fr": "XBOX — SPHÈRE OFFICIELLE X-SLASH & LOGOTYPE PLASMA VERT",
+        "es": "XBOX — ESFERA OFICIAL X-SLASH Y LOGOTIPO PLASMA VERDE"
+      },
+      "tech": {
+        "en": "Official Xbox X-slash vector sphere + #68E82C plasma-green XBOX wordmark",
+        "fr": "Sphère vectorielle officielle Xbox + lettrage géométrique XBOX vert plasma #68E82C",
+        "es": "Esfera vectorial oficial de Xbox + logotipo XBOX verde plasma #68E82C"
+      },
+      "crc": "81d5326d",
+      "bytes": 1710,
+      "vertices": 411,
+      "layers": 2,
+      "aspect": 4.184,
+      "fiberStyle": "contour",
+      "wheelMode": "xbox",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/consoles/xbox_neon/logo.svg",
+      "vsgPath": "_catalog/signs/xbox_neon.vsg",
+      "tags": [
+        "consoles",
+        "xbox"
+      ]
+    },
+    {
+      "id": "atari_fuji",
+      "category": "publishers",
+      "tab": "ATARI Fuji Fiber",
+      "title": {
+        "en": "ATARI — OFFICIAL MOUNT FUJI & RAINBOW FIBER OPTICS",
+        "fr": "ATARI — MONT FUJI OFFICIEL & FIBRE OPTIQUE ARC-EN-CIEL",
+        "es": "ATARI — MONTE FUJI OFICIAL Y FIBRA ÓPTICA ARCOÍRIS"
+      },
+      "tech": {
+        "en": "Official 3-pillar Atari Fuji + rainbow fiber-optic waves climbing each pillar",
+        "fr": "Courbes officielles Atari Fuji + brins de fibre optique arc-en-ciel grimpant les 3 piliers",
+        "es": "Monte Fuji oficial de Atari + ondas de fibra óptica arcoíris subiendo los 3 pilares"
+      },
+      "crc": "953c5054",
+      "bytes": 1052,
+      "vertices": 229,
+      "layers": 10,
+      "aspect": 0.895,
+      "fiberStyle": "contour",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/atari_fuji/logo.svg",
+      "vsgPath": "_catalog/signs/atari_fuji.vsg",
+      "tags": [
+        "publishers",
+        "atari"
+      ]
+    },
+    {
+      "id": "bandai_box",
+      "category": "publishers",
+      "tab": "BANDAI",
+      "title": {
+        "en": "BANDAI — OFFICIAL RED & WHITE SQUARE LIGHTBOX",
+        "fr": "BANDAI — CAISSON LUMINEUX CARRÉ ROUGE & BLANC",
+        "es": "BANDAI — CAJA LUMINOSA CUADRADA ROJA Y BLANCA"
+      },
+      "tech": {
+        "en": "Official red Bandai square badge (#E60012) + backlit white BAN-DAI lettering",
+        "fr": "Caisson carré officiel Bandai (#E60012) + lettrage BAN-DAI blanc rétroéclairé",
+        "es": "Emblema cuadrado rojo oficial de Bandai (#E60012) + letras blancas BAN-DAI"
+      },
+      "crc": "45607c36",
+      "bytes": 770,
+      "vertices": 167,
+      "layers": 7,
+      "aspect": 1.027,
+      "fiberStyle": "none",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/bandai_box/logo.svg",
+      "vsgPath": "_catalog/signs/bandai_box.vsg",
+      "tags": [
+        "publishers",
+        "bandai"
+      ]
+    },
+    {
+      "id": "capcom_cps",
+      "category": "publishers",
+      "tab": "CAPCOM CPS Chrome",
+      "title": {
+        "en": "CAPCOM — OFFICIAL CPS-1 / CPS-2 CHROME & BLUE BEVEL SIGN",
+        "fr": "CAPCOM — ENSEIGNE OFFICIELLE CPS-1 / CPS-2 CHROME & BISEAU BLEU",
+        "es": "CAPCOM — RÓTULO OFICIAL CPS-1 / CPS-2 CROMO Y BISEL AZUL"
+      },
+      "tech": {
+        "en": "Official Capcom logotype (#FFD000 & #0D55D9 royal-blue bevel) + CPS metallic chrome sweep",
+        "fr": "Typographie officielle Capcom (#FFD000 & biseau #0D55D9) + balayage spéculaire chrome CPS",
+        "es": "Tipografía oficial Capcom (#FFD000 y bisel azul #0D55D9) + brillo cromado CPS"
+      },
+      "crc": "1ef640a3",
+      "bytes": 2154,
+      "vertices": 506,
+      "layers": 9,
+      "aspect": 5.621,
+      "fiberStyle": "stars",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/capcom_cps/logo.svg",
+      "vsgPath": "_catalog/signs/capcom_cps.vsg",
+      "tags": [
+        "publishers",
+        "capcom"
+      ]
+    },
+    {
+      "id": "capcom_cps2",
+      "category": "publishers",
+      "tab": "CAPCOM CPS-II Box",
+      "title": {
+        "en": "CAPCOM PLAY SYSTEM II — GREEN & GOLD CPS-2 ARCADE LIGHTBOX",
+        "fr": "CAPCOM PLAY SYSTEM II — CAISSON ARCADE VERT & OR CPS-2",
+        "es": "CAPCOM PLAY SYSTEM II — CAJA LUMINOSA ARCADE VERDE Y ORO CPS-2"
+      },
+      "tech": {
+        "en": "Emerald/black CPS-II arcade cabinet header lightbox + official Capcom chrome logo",
+        "fr": "Caisson borne arcade CPS-II émeraude/noir + logo officiel Capcom & chrome",
+        "es": "Marquesina arcade CPS-II verde esmeralda/negro + logotipo Capcom cromado"
+      },
+      "crc": "4b83a9b2",
+      "bytes": 2154,
+      "vertices": 506,
+      "layers": 9,
+      "aspect": 5.621,
+      "fiberStyle": "stars",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": true,
+      "svgPath": "signs/publishers/capcom_cps2/logo.svg",
+      "vsgPath": "_catalog/signs/capcom_cps2.vsg",
+      "tags": [
+        "publishers",
+        "capcom"
+      ]
+    },
+    {
+      "id": "cave_danmaku",
+      "category": "publishers",
+      "tab": "CAVE Danmaku",
+      "title": {
+        "en": "CAVE (株式会社ケイブ) — DANMAKU BULLET-HELL ARCADE SIGN",
+        "fr": "CAVE (株式会社ケイブ) — ENSEIGNE ARCADE DANMAKU BULLET-HELL",
+        "es": "CAVE (株式会社ケイブ) — RÓTULO ARCADE DANMAKU BULLET-HELL"
+      },
+      "tech": {
+        "en": "Official CAVE curves (#FF1C2E emblem + #00E868 lowercase) + pink/cyan Danmaku fiber crown",
+        "fr": "Courbes officielles CAVE (emblème #FF1C2E + lettrage #00E868) + couronne fibre optique Danmaku rose/cyan",
+        "es": "Curvas oficiales CAVE (emblema #FF1C2E + letras #00E868) + corona óptica Danmaku"
+      },
+      "crc": "9d5eadc8",
+      "bytes": 2296,
+      "vertices": 549,
+      "layers": 5,
+      "aspect": 0.91,
+      "fiberStyle": "starburst",
+      "wheelMode": "danmaku",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/cave_danmaku/logo.svg",
+      "vsgPath": "_catalog/signs/cave_danmaku.vsg",
+      "tags": [
+        "publishers",
+        "cave"
+      ]
+    },
+    {
+      "id": "data_east",
+      "category": "publishers",
+      "tab": "DATA EAST",
+      "title": {
+        "en": "DATA EAST — OFFICIAL DE MONOGRAM & RED ARCADE NEON",
+        "fr": "DATA EAST — MONOGRAMME OFFICIEL DE & NÉON ROUGE",
+        "es": "DATA EAST — MONOGRAMA OFICIAL DE Y NEÓN ROJO"
+      },
+      "tech": {
+        "en": "Official Data East DE split-circle monogram (#FF222C) + red arcade neon",
+        "fr": "Vecteur officiel Data East Corporation (#FF222C) + tube néon rouge arcade",
+        "es": "Monograma oficial DE de Data East (#FF222C) + neón rojo arcade"
+      },
+      "crc": "ad85e68e",
+      "bytes": 1308,
+      "vertices": 310,
+      "layers": 1,
+      "aspect": 2.914,
+      "fiberStyle": "none",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/data_east/logo.svg",
+      "vsgPath": "_catalog/signs/data_east.vsg",
+      "tags": [
+        "publishers",
+        "data"
+      ]
+    },
+    {
+      "id": "irem_arcade",
+      "category": "publishers",
+      "tab": "IREM (R-Type)",
+      "title": {
+        "en": "IREM — CLASSIC R-TYPE ARCADE LOGOTYPE (1988)",
+        "fr": "IREM — LOGOTYPE ARCADE CLASSIQUE R-TYPE (1988)",
+        "es": "IREM — LOGOTIPO ARCADE CLÁSICO R-TYPE (1988)"
+      },
+      "tech": {
+        "en": "1988 R-Type era two-tone cyan/green 'i' + heavy geometric chrome 'rem'",
+        "fr": "Point cyan #00C2FF + fût vert #7EE038 du 'i' + lettrage géométrique lourd 'rem' chromé",
+        "es": "Logotipo clásico Irem 1988 (era R-Type) con 'i' bicolor y 'rem' cromado"
+      },
+      "crc": "836f98a2",
+      "bytes": 244,
+      "vertices": 45,
+      "layers": 3,
+      "aspect": 2.82,
+      "fiberStyle": "stars",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/irem_arcade/logo.svg",
+      "vsgPath": "_catalog/signs/irem_arcade.vsg",
+      "tags": [
+        "publishers",
+        "irem"
+      ]
+    },
+    {
+      "id": "jaleco_arcade",
+      "category": "publishers",
+      "tab": "JALECO",
+      "title": {
+        "en": "JALECO — BLUE WAVE GLOBE & ARCADE WORDMARK",
+        "fr": "JALECO — GLOBE ONDES BLEU & LOGOTYPE ARCADE",
+        "es": "JALECO — GLOBO AZUL Y LOGOTIPO ARCADE"
+      },
+      "tech": {
+        "en": "Classic 80s Jaleco blue wave globe (#00A6FF) + pure white JALECO neon",
+        "fr": "Vecteur officiel Jaleco (#00A6FF & blanc pur) + halo néon bleu",
+        "es": "Globo de ondas azul clásico de Jaleco (#00A6FF) + letras blancas JALECO"
+      },
+      "crc": "ff7a7c7d",
+      "bytes": 2110,
+      "vertices": 510,
+      "layers": 2,
+      "aspect": 3.844,
+      "fiberStyle": "none",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": false,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/jaleco_arcade/logo.svg",
+      "vsgPath": "_catalog/signs/jaleco_arcade.vsg",
+      "tags": [
+        "publishers",
+        "jaleco"
+      ]
+    },
+    {
+      "id": "konami_86",
+      "category": "publishers",
+      "tab": "KONAMI 80s Wave",
+      "title": {
+        "en": "KONAMI — 1986 TWIN-WAVE EMBLEM & OFFICIAL ARCADE WORDMARK",
+        "fr": "KONAMI — DOUBLE VAGUE ARCADE 1986 & LOGOTYPE OFFICIEL",
+        "es": "KONAMI — DOBLE OLA ARCADE 1986 Y LOGOTIPO OFICIAL"
+      },
+      "tech": {
+        "en": "1986 twin diagonal orange/red waves + official KONAMI vector wordmark",
+        "fr": "Doubles vagues diagonales 1986 (#FF8C00 & #FF1E26) + typographie vectorielle officielle KONAMI",
+        "es": "Dobles olas diagonales 1986 naranja/rojo + logotipo oficial KONAMI"
+      },
+      "crc": "8f89cbf2",
+      "bytes": 1116,
+      "vertices": 251,
+      "layers": 8,
+      "aspect": 3.293,
+      "fiberStyle": "stars",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/konami_86/logo.svg",
+      "vsgPath": "_catalog/signs/konami_86.vsg",
+      "tags": [
+        "publishers",
+        "konami"
+      ]
+    },
+    {
+      "id": "midway_arcade",
+      "category": "publishers",
+      "tab": "MIDWAY Arcade",
+      "title": {
+        "en": "MIDWAY — 90s ARCADE ARCH NEON (MORTAL KOMBAT / NBA JAM)",
+        "fr": "MIDWAY — ENSEIGNE NÉON ARCADE 90s (MORTAL KOMBAT / NBA JAM)",
+        "es": "MIDWAY — RÓTULO NEÓN ARCADE 90s (MORTAL KOMBAT / NBA JAM)"
+      },
+      "tech": {
+        "en": "90s Midway orbital M arch (#FF1E38) + glowing white italic MIDWAY",
+        "fr": "Arche orbitale officielle Midway #FF1E38 + lettrage italique blanc incandescent",
+        "es": "Arco orbital Midway años 90 (#FF1E38) + letras MIDWAY blancas en cursiva"
+      },
+      "crc": "839c7434",
+      "bytes": 1098,
+      "vertices": 240,
+      "layers": 9,
+      "aspect": 3.926,
+      "fiberStyle": "stars",
+      "wheelMode": "rainbow",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/midway_arcade/logo.svg",
+      "vsgPath": "_catalog/signs/midway_arcade.vsg",
+      "tags": [
+        "publishers",
+        "midway"
+      ]
+    },
+    {
+      "id": "namco_classic",
+      "category": "publishers",
+      "tab": "NAMCO Classic",
+      "title": {
+        "en": "NAMCO — OFFICIAL RUBY NEON LOGOTYPE (1978)",
+        "fr": "NAMCO — ENSEIGNE NÉON RUBIS OFFICIELLE (1978)",
+        "es": "NAMCO — RÓTULO NEÓN RUBÍ OFICIAL (1978)"
+      },
+      "tech": {
+        "en": "Official 1978 Namco crimson vector wordmark (#FF1E26) + ruby glass neon glow",
+        "fr": "Typographie vectorielle officielle Namco (#FF1E26) + tube néon gaz rubis incandescent",
+        "es": "Tipografía vectorial oficial Namco 1978 (#FF1E26) + neón rubí"
+      },
+      "crc": "5481d5f6",
+      "bytes": 822,
+      "vertices": 181,
+      "layers": 6,
+      "aspect": 7.832,
+      "fiberStyle": "none",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/namco_classic/logo.svg",
+      "vsgPath": "_catalog/signs/namco_classic.vsg",
+      "tags": [
+        "publishers",
+        "namco"
+      ]
+    },
+    {
+      "id": "neogeo_gold",
+      "category": "publishers",
+      "tab": "NEO·GEO AES Gold",
+      "title": {
+        "en": "SNK NEO·GEO AES — GOLD NEON & 100 MEGA SHOCK FIBER SIGN",
+        "fr": "SNK NEO·GEO AES — ENSEIGNE NÉON OR & FIBRE 100 MEGA SHOCK",
+        "es": "SNK NEO·GEO AES — RÓTULO NEÓN ORO Y FIBRA 100 MEGA SHOCK"
+      },
+      "tech": {
+        "en": "Official serif NEO·GEO in #FFC800 gold neon on pitch-black + 100 Mega Shock fiber crown",
+        "fr": "Typographie serif officielle NEO·GEO en néon Or #FFC800 sur fond noir + couronne optique",
+        "es": "Tipografía serif oficial NEO·GEO en neón dorado #FFC800 + corona óptica"
+      },
+      "crc": "85910069",
+      "bytes": 1658,
+      "vertices": 389,
+      "layers": 7,
+      "aspect": 5.723,
+      "fiberStyle": "starburst",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/neogeo_gold/logo.svg",
+      "vsgPath": "_catalog/signs/neogeo_gold.vsg",
+      "tags": [
+        "publishers",
+        "neogeo"
+      ]
+    },
+    {
+      "id": "neogeo_mvs",
+      "category": "publishers",
+      "tab": "NEO·GEO MVS",
+      "title": {
+        "en": "SNK NEO·GEO MVS — MAX 330 MEGA PRO-GEAR SPEC LIGHTBOX",
+        "fr": "SNK NEO·GEO MVS — CAISSON MVS MAX 330 MEGA PRO-GEAR SPEC",
+        "es": "SNK NEO·GEO MVS — CAJA MVS MAX 330 MEGA PRO-GEAR SPEC"
+      },
+      "tech": {
+        "en": "Red #D6001C gold-bordered MVS arcade header lightbox + official serif NEO·GEO",
+        "fr": "Caisson header borne MVS rouge #D6001C bordé d'or + typographie serif officielle NEO·GEO",
+        "es": "Marquesina roja MVS #D6001C con borde dorado + tipografía serif oficial NEO·GEO"
+      },
+      "crc": "ff0f4831",
+      "bytes": 1658,
+      "vertices": 389,
+      "layers": 7,
+      "aspect": 5.723,
+      "fiberStyle": "none",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": true,
+      "svgPath": "signs/publishers/neogeo_mvs/logo.svg",
+      "vsgPath": "_catalog/signs/neogeo_mvs.vsg",
+      "tags": [
+        "publishers",
+        "neogeo"
+      ]
+    },
+    {
+      "id": "psikyo_shmup",
+      "category": "publishers",
+      "tab": "彩京 PSIKYO",
+      "title": {
+        "en": "彩京 PSIKYO — KANJI CALLIGRAPHY & SHMUP SIGN (STRIKERS 1945)",
+        "fr": "彩京 PSIKYO — CALLIGRAPHIE KANJI & SHMUP ARCADE (STRIKERS 1945)",
+        "es": "彩京 PSIKYO — CALIGRAFÍA KANJI Y SHMUP ARCADE (STRIKERS 1945)"
+      },
+      "tech": {
+        "en": "Official red 彩京 kanji calligraphy (#FF222C) + glowing white PSiKYO logotype",
+        "fr": "Calligraphie rouge officielle 彩京 (#FF222C) + logotype PSiKYO blanc incandescent",
+        "es": "Caligrafía roja oficial 彩京 (#FF222C) + logotipo PSiKYO blanco brillante"
+      },
+      "crc": "577d33a4",
+      "bytes": 1530,
+      "vertices": 362,
+      "layers": 2,
+      "aspect": 2.996,
+      "fiberStyle": "stars",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/psikyo_shmup/logo.svg",
+      "vsgPath": "_catalog/signs/psikyo_shmup.vsg",
+      "tags": [
+        "publishers",
+        "psikyo"
+      ]
+    },
+    {
+      "id": "sega_fo",
+      "category": "publishers",
+      "tab": "SEGA Fiber Optic",
+      "title": {
+        "en": "SEGA — OFFICIAL TWIN-STRIPE FIBER-OPTIC RETAILER SIGN (1992)",
+        "fr": "SEGA — ENSEIGNE OFFICIELLE FIBRE OPTIQUE DOUBLE-RAIL (1992)",
+        "es": "SEGA — RÓTULO OFICIAL DE FIBRA ÓPTICA DOBLE CARRIL (1992)"
+      },
+      "tech": {
+        "en": "Official SEGA Bezier curves + continuous cyan/white fiber-optic stream along rails",
+        "fr": "Courbes Bézier officielles SEGA + flux continu de fibres optiques cyan/blanc le long des rails",
+        "es": "Curvas Bézier oficiales de SEGA + flujo continuo de fibra óptica cian/blanco"
+      },
+      "crc": "9bbc8989",
+      "bytes": 1992,
+      "vertices": 460,
+      "layers": 12,
+      "aspect": 3.012,
+      "fiberStyle": "contour",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/sega_fo/logo.svg",
+      "vsgPath": "_catalog/signs/sega_fo.vsg",
+      "tags": [
+        "publishers",
+        "sega"
+      ]
+    },
+    {
+      "id": "snk_arcade",
+      "category": "publishers",
+      "tab": "SNK Future Is Now",
+      "title": {
+        "en": "SNK — THE FUTURE IS NOW OFFICIAL ARCADE NEON",
+        "fr": "SNK — NÉON ARCADE OFFICIEL THE FUTURE IS NOW",
+        "es": "SNK — NEÓN ARCADE OFICIAL THE FUTURE IS NOW"
+      },
+      "tech": {
+        "en": "Official SNK electric-blue vector (#00A6FF) + high-voltage contour fiber-optics",
+        "fr": "Logo vectoriel officiel SNK (#00A6FF) + éclairs de fibre optique haute tension",
+        "es": "Logotipo vectorial oficial SNK (#00A6FF) + fibra óptica de alta tensión"
+      },
+      "crc": "eec9f0ad",
+      "bytes": 626,
+      "vertices": 136,
+      "layers": 5,
+      "aspect": 4.5,
+      "fiberStyle": "contour",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/snk_arcade/logo.svg",
+      "vsgPath": "_catalog/signs/snk_arcade.vsg",
+      "tags": [
+        "publishers",
+        "snk"
+      ]
+    },
+    {
+      "id": "taito_corp",
+      "category": "publishers",
+      "tab": "TAITO Official",
+      "title": {
+        "en": "TAITO — OFFICIAL ARCHETYPE BOOMERANG & BLUE NEON (1988)",
+        "fr": "TAITO — ARCHETYPE BOOMERANG OFFICIEL & NÉON BLEU (1988)",
+        "es": "TAITO — BOOMERANG OFICIAL Y NEÓN AZUL (1988)"
+      },
+      "tech": {
+        "en": "Official 1988 Taito Corporation boomerang arch (#0088FF) + silver stencil wordmark",
+        "fr": "Logo vectoriel officiel Taito Corporation (arche boomerang #0088FF + lettrage argent)",
+        "es": "Arco bumerán oficial Taito 1988 (#0088FF) + tipografía plateada"
+      },
+      "crc": "4d0d6dd2",
+      "bytes": 678,
+      "vertices": 144,
+      "layers": 7,
+      "aspect": 0.801,
+      "fiberStyle": "contour",
+      "wheelMode": "sega",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/taito_corp/logo.svg",
+      "vsgPath": "_catalog/signs/taito_corp.vsg",
+      "tags": [
+        "publishers",
+        "taito"
+      ]
+    },
+    {
+      "id": "tecmo_arcade",
+      "category": "publishers",
+      "tab": "TECMO",
+      "title": {
+        "en": "TECMO — OFFICIAL RUBY ARCADE NEON (NINJA GAIDEN / DOA)",
+        "fr": "TECMO — ENSEIGNE NÉON OFFICIELLE (NINJA GAIDEN / DOA)",
+        "es": "TECMO — RÓTULO NEÓN OFICIAL (NINJA GAIDEN / DOA)"
+      },
+      "tech": {
+        "en": "Official Tecmo crimson vector curves (#FF2A36) + scarlet neon halo",
+        "fr": "Courbes vectorielles officielles Tecmo (#FF2A36) + halo néon écarlate",
+        "es": "Curvas vectoriales oficiales de Tecmo (#FF2A36) + halo de neón escarlata"
+      },
+      "crc": "e795a29b",
+      "bytes": 980,
+      "vertices": 225,
+      "layers": 5,
+      "aspect": 5.148,
+      "fiberStyle": "none",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/tecmo_arcade/logo.svg",
+      "vsgPath": "_catalog/signs/tecmo_arcade.vsg",
+      "tags": [
+        "publishers",
+        "tecmo"
+      ]
+    },
+    {
+      "id": "toaplan_shmup",
+      "category": "publishers",
+      "tab": "TOAPLAN Shmup",
+      "title": {
+        "en": "TOAPLAN — 4×4 MATRIX GRID & SHMUP WORDMARK (BATSUGUN / TRUXTON)",
+        "fr": "TOAPLAN — GRILLE MATRICIELLE 4×4 & LOGOTYPE SHMUP (BATSUGUN / TRUXTON)",
+        "es": "TOAPLAN — MATRIZ 4×4 Y LOGOTIPO SHMUP (BATSUGUN / TRUXTON)"
+      },
+      "tech": {
+        "en": "Official Toaplan 4×4 C-cutout matrix grid + cyan/gold shmup laser fiber-optics",
+        "fr": "Matrice 4×4 en C officielle Toaplan + fibre optique laser cyan/or",
+        "es": "Cuadrícula oficial 4×4 de Toaplan + fibra óptica láser cian/oro"
+      },
+      "crc": "4f615ce2",
+      "bytes": 1662,
+      "vertices": 388,
+      "layers": 2,
+      "aspect": 4.742,
+      "fiberStyle": "contour",
+      "wheelMode": "gold_cyan",
+      "default3d": "2d",
+      "chrome": true,
+      "hasLightbox": false,
+      "svgPath": "signs/publishers/toaplan_shmup/logo.svg",
+      "vsgPath": "_catalog/signs/toaplan_shmup.vsg",
+      "tags": [
+        "publishers",
+        "toaplan"
+      ]
+    }
+  ]
+}

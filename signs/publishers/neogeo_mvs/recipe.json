@@ -1,0 +1,30 @@
+{
+  "id": "neogeo_mvs",
+  "category": "publishers",
+  "tab": "NEO·GEO MVS",
+  "title": {
+    "en": "SNK NEO·GEO MVS — MAX 330 MEGA PRO-GEAR SPEC LIGHTBOX",
+    "fr": "SNK NEO·GEO MVS — CAISSON MVS MAX 330 MEGA PRO-GEAR SPEC",
+    "es": "SNK NEO·GEO MVS — CAJA MVS MAX 330 MEGA PRO-GEAR SPEC"
+  },
+  "tech": {
+    "en": "Red #D6001C gold-bordered MVS arcade header lightbox + official serif NEO·GEO",
+    "fr": "Caisson header borne MVS rouge #D6001C bordé d'or + typographie serif officielle NEO·GEO",
+    "es": "Marquesina roja MVS #D6001C con borde dorado + tipografía serif oficial NEO·GEO"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#00b4ff",
+  "chrome": true,
+  "bgBox": {
+    "fill": "#CC0018",
+    "edge": "#74000C",
+    "border": "#FFB800",
+    "neonRim": "#FF2438"
+  },
+  "tags": [
+    "publishers",
+    "neogeo"
+  ]
+}

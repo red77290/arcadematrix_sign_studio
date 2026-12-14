@@ -1,0 +1,21 @@
+{
+  "name": "arcadematrix-sign-studio",
+  "version": "1.0.0",
+  "description": "Zero-dependency Pure ES Module Vector Sign Studio (.svg -> .vsg), 3D HUB75 LED Simulator & Live Sign Catalog for ArcadeMatrix (ESP32, ESP32-S3 & Raspberry Pi)",
+  "license": "MIT",
+  "author": "red77290",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/red77290/arcadematrix_sign_studio.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:catalog": "node cli/build_catalog.mjs",
+    "validate:catalog": "node cli/build_catalog.mjs --check",
+    "start": "node cli/server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

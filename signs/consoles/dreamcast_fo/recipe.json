@@ -1,0 +1,25 @@
+{
+  "id": "dreamcast_fo",
+  "category": "consoles",
+  "tab": "Dreamcast Swirl",
+  "title": {
+    "en": "SEGA DREAMCAST — FIBER-OPTIC SWIRL & OFFICIAL WORDMARK",
+    "fr": "SEGA DREAMCAST — VORTEX FIBRE OPTIQUE & TYPOGRAPHIE OFFICIELLE",
+    "es": "SEGA DREAMCAST — ESPIRAL DE FIBRA ÓPTICA Y LOGOTIPO OFICIAL"
+  },
+  "tech": {
+    "en": "Official #FF6600 Dreamcast swirl with vortex fiber-optics + crisp white wordmark",
+    "fr": "Spirale officielle Dreamcast #FF6600 animée en vortex fibre optique + lettrage blanc pur",
+    "es": "Espiral oficial Dreamcast #FF6600 con vórtice de fibra óptica + letras blancas"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FF6600",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "dreamcast"
+  ]
+}

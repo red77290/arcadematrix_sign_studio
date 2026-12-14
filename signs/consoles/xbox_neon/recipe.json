@@ -1,0 +1,25 @@
+{
+  "id": "xbox_neon",
+  "category": "consoles",
+  "tab": "XBOX Neon",
+  "title": {
+    "en": "XBOX — OFFICIAL X-SLASH SPHERE & GREEN PLASMA WORDMARK",
+    "fr": "XBOX — SPHÈRE OFFICIELLE X-SLASH & LOGOTYPE PLASMA VERT",
+    "es": "XBOX — ESFERA OFICIAL X-SLASH Y LOGOTIPO PLASMA VERDE"
+  },
+  "tech": {
+    "en": "Official Xbox X-slash vector sphere + #68E82C plasma-green XBOX wordmark",
+    "fr": "Sphère vectorielle officielle Xbox + lettrage géométrique XBOX vert plasma #68E82C",
+    "es": "Esfera vectorial oficial de Xbox + logotipo XBOX verde plasma #68E82C"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "xbox",
+  "default3d": "2d",
+  "neonColor": "#52D020",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "xbox"
+  ]
+}

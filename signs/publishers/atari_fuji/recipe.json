@@ -1,0 +1,25 @@
+{
+  "id": "atari_fuji",
+  "category": "publishers",
+  "tab": "ATARI Fuji Fiber",
+  "title": {
+    "en": "ATARI — OFFICIAL MOUNT FUJI & RAINBOW FIBER OPTICS",
+    "fr": "ATARI — MONT FUJI OFFICIEL & FIBRE OPTIQUE ARC-EN-CIEL",
+    "es": "ATARI — MONTE FUJI OFICIAL Y FIBRA ÓPTICA ARCOÍRIS"
+  },
+  "tech": {
+    "en": "Official 3-pillar Atari Fuji + rainbow fiber-optic waves climbing each pillar",
+    "fr": "Courbes officielles Atari Fuji + brins de fibre optique arc-en-ciel grimpant les 3 piliers",
+    "es": "Monte Fuji oficial de Atari + ondas de fibra óptica arcoíris subiendo los 3 pilares"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#FF222A",
+  "chrome": false,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "atari"
+  ]
+}

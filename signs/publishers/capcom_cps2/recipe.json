@@ -1,0 +1,30 @@
+{
+  "id": "capcom_cps2",
+  "category": "publishers",
+  "tab": "CAPCOM CPS-II Box",
+  "title": {
+    "en": "CAPCOM PLAY SYSTEM II — GREEN & GOLD CPS-2 ARCADE LIGHTBOX",
+    "fr": "CAPCOM PLAY SYSTEM II — CAISSON ARCADE VERT & OR CPS-2",
+    "es": "CAPCOM PLAY SYSTEM II — CAJA LUMINOSA ARCADE VERDE Y ORO CPS-2"
+  },
+  "tech": {
+    "en": "Emerald/black CPS-II arcade cabinet header lightbox + official Capcom chrome logo",
+    "fr": "Caisson borne arcade CPS-II émeraude/noir + logo officiel Capcom & chrome",
+    "es": "Marquesina arcade CPS-II verde esmeralda/negro + logotipo Capcom cromado"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#1E6BFF",
+  "chrome": true,
+  "bgBox": {
+    "fill": "#063B28",
+    "edge": "#021810",
+    "border": "#00E878",
+    "neonRim": "#00FF88"
+  },
+  "tags": [
+    "publishers",
+    "capcom"
+  ]
+}

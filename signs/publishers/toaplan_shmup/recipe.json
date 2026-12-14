@@ -1,0 +1,25 @@
+{
+  "id": "toaplan_shmup",
+  "category": "publishers",
+  "tab": "TOAPLAN Shmup",
+  "title": {
+    "en": "TOAPLAN — 4×4 MATRIX GRID & SHMUP WORDMARK (BATSUGUN / TRUXTON)",
+    "fr": "TOAPLAN — GRILLE MATRICIELLE 4×4 & LOGOTYPE SHMUP (BATSUGUN / TRUXTON)",
+    "es": "TOAPLAN — MATRIZ 4×4 Y LOGOTIPO SHMUP (BATSUGUN / TRUXTON)"
+  },
+  "tech": {
+    "en": "Official Toaplan 4×4 C-cutout matrix grid + cyan/gold shmup laser fiber-optics",
+    "fr": "Matrice 4×4 en C officielle Toaplan + fibre optique laser cyan/or",
+    "es": "Cuadrícula oficial 4×4 de Toaplan + fibra óptica láser cian/oro"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#00D8FF",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "toaplan"
+  ]
+}

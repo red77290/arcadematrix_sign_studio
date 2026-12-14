@@ -1,0 +1,30 @@
+{
+  "id": "hey_akihabara",
+  "category": "arcade_jp",
+  "tab": "HEY Akihabara",
+  "title": {
+    "en": "HEY (HIROSE ENTERTAINMENT YARD) — AKIHABARA SHMUP MECCA",
+    "fr": "HEY (HIROSE ENTERTAINMENT YARD) — LA MECQUE DU SHMUP AKIHABARA",
+    "es": "HEY (HIROSE ENTERTAINMENT YARD) — LA MECA DEL SHMUP EN AKIHABARA"
+  },
+  "tech": {
+    "en": "Iconic yellow & black HEY Akihabara shmup arcade sign + Taito Space Invader",
+    "fr": "Enseigne jaune & noire mythique d'Akihabara HEY + Space Invader Taito néon",
+    "es": "Mítico letrero amarillo y negro HEY Akihabara + Space Invader Taito"
+  },
+  "fiberStyle": "bulbs",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#00b4ff",
+  "chrome": false,
+  "bgBox": {
+    "fill": "#FFB800",
+    "edge": "#B87400",
+    "border": "#1A1200",
+    "neonRim": "#FFE040"
+  },
+  "tags": [
+    "arcade_jp",
+    "hey"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "playstation_3d",
+  "category": "consoles",
+  "tab": "PlayStation 1994",
+  "title": {
+    "en": "SONY PLAYSTATION (1994) — 4-COLOR 3D P-S EMBLEM & SAKAMOTO TYPE",
+    "fr": "SONY PLAYSTATION (1994) — LOGO 3D P-S 4 COULEURS & POLICE SAKAMOTO",
+    "es": "SONY PLAYSTATION (1994) — EMBLEMA 3D P-S 4 COLORES Y TIPO SAKAMOTO"
+  },
+  "tech": {
+    "en": "Official 1994 Sony 4-color 3D P-S mark + Manabu Sakamoto PlayStation logotype",
+    "fr": "Courbes officielles Sony 1994 (P Rouge #FF1428 + S Or/Turquoise/Bleu) + typographie Manabu Sakamoto",
+    "es": "Marca 3D oficial Sony 1994 de 4 colores + tipografía PlayStation de Manabu Sakamoto"
+  },
+  "fiberStyle": "stars",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#0088FF",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "playstation"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "neogeo_gold",
+  "category": "publishers",
+  "tab": "NEO·GEO AES Gold",
+  "title": {
+    "en": "SNK NEO·GEO AES — GOLD NEON & 100 MEGA SHOCK FIBER SIGN",
+    "fr": "SNK NEO·GEO AES — ENSEIGNE NÉON OR & FIBRE 100 MEGA SHOCK",
+    "es": "SNK NEO·GEO AES — RÓTULO NEÓN ORO Y FIBRA 100 MEGA SHOCK"
+  },
+  "tech": {
+    "en": "Official serif NEO·GEO in #FFC800 gold neon on pitch-black + 100 Mega Shock fiber crown",
+    "fr": "Typographie serif officielle NEO·GEO en néon Or #FFC800 sur fond noir + couronne optique",
+    "es": "Tipografía serif oficial NEO·GEO en neón dorado #FFC800 + corona óptica"
+  },
+  "fiberStyle": "starburst",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#FFB800",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "publishers",
+    "neogeo"
+  ]
+}

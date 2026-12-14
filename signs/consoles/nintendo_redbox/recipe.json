@@ -1,0 +1,30 @@
+{
+  "id": "nintendo_redbox",
+  "category": "consoles",
+  "tab": "Nintendo Caisson Rouge",
+  "title": {
+    "en": "NINTENDO — OFFICIAL THERMOFORMED RED LIGHTBOX (#E60012)",
+    "fr": "NINTENDO — CAISSON THERMOFORMÉ ROUGE OFFICIEL (#E60012)",
+    "es": "NINTENDO — CAJA LUMINOSA TERMOFORMADA ROJA OFICIAL (#E60012)"
+  },
+  "tech": {
+    "en": "Fluorescent-backlit Nintendo red acrylic lightbox + pure white official logotype",
+    "fr": "Caisson plexiglas rouge Nintendo rétroéclairé par tube fluorescent + logo blanc pur",
+    "es": "Caja de luz acrílica roja oficial de Nintendo + logotipo blanco puro"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "rainbow",
+  "default3d": "2d",
+  "neonColor": "#00b4ff",
+  "chrome": false,
+  "bgBox": {
+    "fill": "#E60012",
+    "edge": "#8C000A",
+    "border": "#FFFFFF",
+    "neonRim": "#FF2434"
+  },
+  "tags": [
+    "consoles",
+    "nintendo"
+  ]
+}

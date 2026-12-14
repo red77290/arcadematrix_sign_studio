@@ -1,0 +1,30 @@
+{
+  "id": "sega_akihabara_red",
+  "category": "arcade_jp",
+  "tab": "SEGA Akihabara Red",
+  "title": {
+    "en": "SEGA AKIHABARA BUILDING — TOKYO RED FACADE LIGHTBOX",
+    "fr": "SEGA AKIHABARA BUILDING — CAISSON ROUGE FAÇADE TOKYO",
+    "es": "SEGA AKIHABARA BUILDING — CAJA LUMINOSA ROJA DE TOKIO"
+  },
+  "tech": {
+    "en": "Glowing #E60012 red Akihabara SEGA tower lightbox + pure white double-rail SEGA",
+    "fr": "Caisson rouge incandescent des tours SEGA d'Akihabara (#E60012) + double-rail SEGA blanc pur",
+    "es": "Caja de luz roja #E60012 de las torres SEGA de Akihabara + doble riel SEGA blanco"
+  },
+  "fiberStyle": "none",
+  "wheelMode": "gold_cyan",
+  "default3d": "2d",
+  "neonColor": "#00b4ff",
+  "chrome": false,
+  "bgBox": {
+    "fill": "#E60012",
+    "edge": "#8A000A",
+    "border": "#FFFFFF",
+    "neonRim": "#FF2A3A"
+  },
+  "tags": [
+    "arcade_jp",
+    "sega"
+  ]
+}

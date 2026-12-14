@@ -1,0 +1,25 @@
+{
+  "id": "gamecube_3d",
+  "category": "consoles",
+  "tab": "GameCube 3D",
+  "title": {
+    "en": "NINTENDO GAMECUBE — ISOMETRIC 3D ROTATING G-CUBE",
+    "fr": "NINTENDO GAMECUBE — CUBE ISOMÉTRIQUE G EN ROTATION 3D",
+    "es": "NINTENDO GAMECUBE — CUBO ISOMÉTRICO G EN ROTACIÓN 3D"
+  },
+  "tech": {
+    "en": "Official isometric 3D GameCube G-Cube (#8B7CFF / #6352E8) — built for 3D spin!",
+    "fr": "Cube 3D officiel GameCube (#8B7CFF / #6352E8) — spectaculaire en mode Rotation 3D !",
+    "es": "Cubo isométrico 3D oficial de GameCube (#8B7CFF / #6352E8) — ideal para giro 3D"
+  },
+  "fiberStyle": "contour",
+  "wheelMode": "sega",
+  "default3d": "2d",
+  "neonColor": "#7B68EE",
+  "chrome": true,
+  "bgBox": null,
+  "tags": [
+    "consoles",
+    "gamecube"
+  ]
+}
