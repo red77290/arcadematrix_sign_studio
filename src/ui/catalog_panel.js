@@ -14,8 +14,6 @@ import {
   subscribeState,
 } from './state.js';
 
-const CUBE_FACE_SLUGS = ['mikado_tokyo', 'sega_classic', 'taito_station', 'nintendo_racetrack'];
-
 let activeCategory = 'all';
 let searchQuery = '';
 
@@ -33,15 +31,23 @@ async function fetchVsgBinary(vsgPath) {
 }
 
 export async function ensureCubeFacesLoaded() {
-  if (studioState.cubeDecoded.length === 4) return;
-  const decodedFaces = [];
-  for (const slug of CUBE_FACE_SLUGS) {
-    const item = studioState.catalog.find(s => s.id === slug) || studioState.catalog[0];
-    if (!item) continue;
-    const bytes = await fetchVsgBinary(item.vsgPath);
-    decodedFaces.push(decodeVsg(bytes));
+  if (!studioState.catalog.length) return;
+  const currentItem = studioState.catalog.find(s => s.id === studioState.selectedCatalogId);
+  const targetCat = activeCategory !== 'all' ? activeCategory : (currentItem?.category || 'all');
+  const catPool = targetCat !== 'all'
+    ? studioState.catalog.filter(s => s.category === targetCat)
+    : studioState.catalog;
+  const pool = catPool.length >= 4 ? catPool : studioState.catalog;
+  const startIdx = Math.max(0, pool.findIndex(s => s.id === studioState.selectedCatalogId));
+
+  const extraDecoded = [];
+  for (let f = 1; f <= 3; f++) {
+    const neighbor = pool[(startIdx + f) % pool.length];
+    if (!neighbor) continue;
+    const bytes = await fetchVsgBinary(neighbor.vsgPath);
+    extraDecoded.push(decodeVsg(bytes));
   }
-  studioState.cubeDecoded = decodedFaces;
+  studioState.cubeDecoded = extraDecoded;
   rebakeAll();
 }
 
@@ -52,6 +58,7 @@ export async function selectCatalogSign(slug, applyDefault3d = true) {
   const bytes = await fetchVsgBinary(item.vsgPath);
   loadActiveVsgBytes(bytes, item, applyDefault3d);
   renderCatalogGrid();
+  ensureCubeFacesLoaded().catch(() => {});
 }
 
 export function renderCatalogGrid() {

@@ -79,6 +79,7 @@ function wireTopControls(blitter) {
 
   document.getElementById('sel-mode3d')?.addEventListener('change', ev => {
     studioState.mode3d = ev.target.value || '2d';
+    studioState.useManualAngle = false;
     studioState.manualYaw = 0;
     studioState.manualPitch = 0;
     if (studioState.mode3d === 'cube4') {
@@ -156,6 +157,7 @@ function wireCanvasInteractions(canvas, blitter) {
       if (sel) sel.value = 'spin360';
     }
     studioState.isDragging3d = true;
+    studioState.useManualAngle = true;
     lastX = ev.clientX;
     lastY = ev.clientY;
   });
@@ -171,8 +173,8 @@ function wireCanvasInteractions(canvas, blitter) {
     const dy = ev.clientY - lastY;
     lastX = ev.clientX;
     lastY = ev.clientY;
-    studioState.manualYaw += dx * 0.012;
-    studioState.manualPitch = Math.max(-0.85, Math.min(0.85, studioState.manualPitch + dy * 0.01));
+    studioState.manualYaw += dx * 0.014;
+    studioState.manualPitch = Math.max(-0.75, Math.min(0.75, studioState.manualPitch + dy * 0.012));
   });
 
   const endDrag = () => {
@@ -181,6 +183,11 @@ function wireCanvasInteractions(canvas, blitter) {
   };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('dblclick', () => {
+    studioState.useManualAngle = false;
+    studioState.manualYaw = 0;
+    studioState.manualPitch = 0;
+  });
 }
 
 async function bootstrap() {
@@ -202,6 +209,24 @@ async function bootstrap() {
 
   try {
     await initCatalogPanel();
+    const q = new URLSearchParams(window.location.search);
+    const qSign = q.get('sign');
+    if (qSign && studioState.catalog.some(s => s.id === qSign)) {
+      const { selectCatalogSign } = await import('./catalog_panel.js');
+      await selectCatalogSign(qSign, false);
+    }
+    const qMode = q.get('mode3d');
+    if (qMode && ['2d', 'spin360', 'gimbal', 'cube4'].includes(qMode)) {
+      studioState.mode3d = qMode;
+      const sel = document.getElementById('sel-mode3d');
+      if (sel) sel.value = qMode;
+      if (qMode === 'cube4') await ensureCubeFacesLoaded();
+    }
+    if (q.has('yaw') || q.has('pitch')) {
+      studioState.useManualAngle = true;
+      studioState.manualYaw = Number(q.get('yaw') || 0);
+      studioState.manualPitch = Number(q.get('pitch') || 0);
+    }
   } catch (err) {
     setStatusMessage(`Catalog load error: ${err.message}`);
   }
@@ -222,32 +247,33 @@ async function bootstrap() {
         wheelOverride: studioState.wheelOverride,
       };
 
-      shadeFlatSign(activeBake, nowMs, nowSec, layerFlags, shaderParams);
-      if (mode3d === 'cube4') {
-        for (const cb of cubeBakes) {
-          shadeFlatSign(cb, nowMs, nowSec, layerFlags, shaderParams);
-        }
+      const uniqueBakes = new Set(mode3d === 'cube4' && cubeBakes.length ? cubeBakes : [activeBake]);
+      for (const bk of uniqueBakes) {
+        shadeFlatSign(bk, nowMs, nowSec, layerFlags, shaderParams);
       }
 
-      let yaw = studioState.manualYaw;
-      let pitch = studioState.manualPitch;
-      if (!studioState.isDragging3d) {
-        if (mode3d === 'spin360') {
-          yaw += nowSec * 1.15 * studioState.speed3d;
-          pitch += Math.sin(nowSec * 0.7) * 0.1;
-        } else if (mode3d === 'gimbal') {
-          yaw += Math.sin(nowSec * 0.95 * studioState.speed3d) * 0.72;
-          pitch += Math.cos(nowSec * 0.75 * studioState.speed3d) * 0.36;
-        } else if (mode3d === 'cube4') {
-          yaw += nowSec * 0.78 * studioState.speed3d;
-          pitch += 0.2 + Math.sin(nowSec * 0.5) * 0.08;
-        }
+      let yaw = 0;
+      let pitch = 0;
+      if (studioState.useManualAngle || studioState.isDragging3d) {
+        yaw = studioState.manualYaw;
+        pitch = studioState.manualPitch;
+      } else if (mode3d === 'spin360') {
+        yaw = nowSec * 1.05 * studioState.speed3d;
+        pitch = Math.sin(nowSec * 0.7 * studioState.speed3d) * 0.13;
+      } else if (mode3d === 'gimbal') {
+        yaw = Math.sin(nowSec * 1.25 * studioState.speed3d) * 0.58;
+        pitch = Math.cos(nowSec * 0.88 * studioState.speed3d) * 0.27;
+      } else if (mode3d === 'cube4') {
+        yaw = nowSec * 0.78 * studioState.speed3d;
+        pitch = -0.22;
       }
 
       project3DFrame(activeBake, cubeBakes, studioState.projectedRgb, nowSec, {
         mode: mode3d,
         yaw,
         pitch,
+        useManualAngle: studioState.useManualAngle,
+        depth3d: 1.25,
       });
 
       blitter.blit(studioState.projectedRgb, studioState.physicalMask);

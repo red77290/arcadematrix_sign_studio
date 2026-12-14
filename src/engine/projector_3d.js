@@ -1,23 +1,22 @@
 /**
  * @file src/engine/projector_3d.js
- * @brief Perspective 3D volumetric sign projector (`2d`, `spin360`, `gimbal`, `cube4`).
- *        Projects pre-shaded HUB75 sign buffers in 3D space with double-sided thickness
- *        extrusion, Lambert/Fresnel glints, and 4-face Akihabara rooftop cube rotation.
+ * @brief Exact ray-plane 3D Extruded Double-Sided Sign & 4-Face Akihabara Rooftop Cube Projector.
+ *        Uses full camera-to-local rotation transpose `R^T` (`R = Rx(pitch) * Ry(yaw)`)
+ *        matching the reference HUB75 physical sign simulator.
  */
 
 import { parseHexRgb } from '../domain/sign_recipe.js';
 
-function sampleBilinear(flat, W, H, u, v, out) {
-  const fx = u * (W - 1);
-  const fy = v * (H - 1);
-  if (fx < 0 || fx > W - 1 || fy < 0 || fy > H - 1) {
-    out[0] = 0; out[1] = 0; out[2] = 0;
-    return false;
-  }
-  const x0 = fx | 0;
-  const y0 = fy | 0;
-  const x1 = x0 < W - 1 ? x0 + 1 : x0;
-  const y1 = y0 < H - 1 ? y0 + 1 : y0;
+/**
+ * Bilinearly samples `buf` (`W * H * 3` RGB floats) at normalized coordinates `uNorm, vNorm` in `[-1..+1]`.
+ */
+function sampleBilinearNorm(buf, W, H, uNorm, vNorm, outRgb) {
+  const fx = (uNorm * 0.5 + 0.5) * (W - 1);
+  const fy = (vNorm * 0.5 + 0.5) * (H - 1);
+  const x0 = Math.max(0, Math.min(W - 1, Math.floor(fx)));
+  const y0 = Math.max(0, Math.min(H - 1, Math.floor(fy)));
+  const x1 = Math.min(W - 1, x0 + 1);
+  const y1 = Math.min(H - 1, y0 + 1);
   const tx = fx - x0;
   const ty = fy - y0;
 
@@ -31,127 +30,168 @@ function sampleBilinear(flat, W, H, u, v, out) {
   const w01 = (1 - tx) * ty;
   const w11 = tx * ty;
 
-  out[0] = flat[i00] * w00 + flat[i10] * w10 + flat[i01] * w01 + flat[i11] * w11;
-  out[1] = flat[i00 + 1] * w00 + flat[i10 + 1] * w10 + flat[i01 + 1] * w01 + flat[i11 + 1] * w11;
-  out[2] = flat[i00 + 2] * w00 + flat[i10 + 2] * w10 + flat[i01 + 2] * w01 + flat[i11 + 2] * w11;
-  return true;
-}
-
-function intersectRotatedQuad(rx, ry, rz, cY, sY, cX, sX, zOffset, halfW, halfH) {
-  const dx1 = rx * cY - rz * sY;
-  const dy1 = ry * cX - (rx * sY + rz * cY) * sX;
-  const dz1 = ry * sX + (rx * sY + rz * cY) * cX;
-
-  const oz1 = -2.85 * cY * cX;
-  const oy1 = 2.85 * cY * sX;
-
-  if (Math.abs(dz1) < 1e-5) return null;
-  const t = (zOffset - oz1) / dz1;
-  if (t <= 0.1) return null;
-
-  const hx = t * dx1;
-  const hy = oy1 + t * dy1;
-  if (Math.abs(hx) > halfW || Math.abs(hy) > halfH) return null;
-
-  return {
-    t,
-    u: (hx / halfW) * 0.5 + 0.5,
-    v: (hy / halfH) * 0.5 + 0.5,
-    nz: dz1 < 0 ? 1 : -1,
-  };
+  outRgb[0] = buf[i00] * w00 + buf[i10] * w10 + buf[i01] * w01 + buf[i11] * w11;
+  outRgb[1] = buf[i00 + 1] * w00 + buf[i10 + 1] * w10 + buf[i01 + 1] * w01 + buf[i11 + 1] * w11;
+  outRgb[2] = buf[i00 + 2] * w00 + buf[i10 + 2] * w10 + buf[i01 + 2] * w01 + buf[i11 + 2] * w11;
 }
 
 /**
  * Projects one 60 FPS frame into `projectedRgb` (`Float32Array` of `W * H * 3`).
  *
  * @param {object} activeBake Pre-shaded primary sign (`activeBake.flatRgb`)
- * @param {object[]} cubeBakes Array of 4 pre-shaded signs for `cube4` mode
+ * @param {object[]} cubeBakes Array of 4 pre-shaded signs `[face0, face1, face2, face3]` for `cube4`
  * @param {Float32Array} projectedRgb Destination RGB buffer (`W * H * 3`)
- * @param {number} nowSec Current time in seconds
- * @param {object} params `{ mode, yaw, pitch }`
+ * @param {number} _nowSec Unused directly (angles resolved by caller)
+ * @param {object} params `{ mode, yaw, pitch, useManualAngle, depth3d }`
  */
-export function project3DFrame(activeBake, cubeBakes, projectedRgb, nowSec, params) {
+export function project3DFrame(activeBake, cubeBakes, projectedRgb, _nowSec, params) {
   const { W, H } = activeBake;
+  const N = W * H;
   const mode = params.mode || '2d';
-  if (mode === '2d') {
-    projectedRgb.set(activeBake.flatRgb);
+
+  if (mode === '2d' && !params.useManualAngle) {
+    projectedRgb.set(activeBake.flatRgb.subarray(0, N * 3));
     return;
   }
 
-  projectedRgb.fill(0);
-  const aspect = W / H;
-  const fovScale = 0.76;
-  const tmp = [0, 0, 0];
-
   const yaw = Number(params.yaw || 0);
   const pitch = Number(params.pitch || 0);
-  const cY = Math.cos(yaw), sY = Math.sin(yaw);
-  const cX = Math.cos(pitch), sX = Math.sin(pitch);
 
-  if (mode === 'spin360' || mode === 'gimbal') {
-    const halfW = aspect * 0.96;
-    const halfH = 0.96;
-    const thickness = activeBake.recipe.bgBox ? 0.24 : 0.16;
-    const numSlices = 7;
-    const sideCol = parseHexRgb(
-      activeBake.recipe.bgBox ? activeBake.recipe.bgBox.edge : activeBake.recipe.neonColor,
-      [30, 80, 160]
-    );
+  // Rotation matrix R = Rx(pitch) * Ry(yaw): maps local point P_loc to world P_w = R * P_loc.
+  // R^T maps world camera origin O_w and world ray D_w into local sign/cube coordinates.
+  const cy = Math.cos(yaw);
+  const sy = Math.sin(yaw);
+  const cp = Math.cos(pitch);
+  const sp = Math.sin(pitch);
 
-    const faceDot = Math.abs(cY * cX);
-    const fresnel = Math.pow(1.0 - faceDot, 2.2);
-    const specFlash = Math.exp(-Math.pow((faceDot - 0.94) / 0.08, 2)) * 42;
-    const hasBox = Boolean(activeBake.recipe.bgBox);
+  const Ex0 = cy,  Ex1 = sp * sy, Ex2 = cp * sy;
+  const Ey0 = 0,   Ey1 = cp,      Ey2 = -sp;
+  const Ez0 = -sy, Ez1 = sp * cy, Ez2 = cp * cy;
+
+  const aspect = W / H;
+  const camDist = mode === 'cube4' ? 2.85 : 2.45;
+
+  // Camera at world (0, 0, -camDist) looking toward +Z -> local camera origin O_loc = R^T * O_w
+  const Ox = -camDist * Ex2;
+  const Oy = -camDist * Ey2;
+  const Oz = -camDist * Ez2;
+
+  const samp = [0, 0, 0];
+  projectedRgb.fill(0);
+
+  // -------------------------------------------------------------------------
+  // MODE: 4-FACE AKIHABARA ROOFTOP CUBE (`cube4`)
+  // -------------------------------------------------------------------------
+  if (mode === 'cube4') {
+    const S = 0.68;
+    const yScale = aspect >= 1.8 ? 0.74 : 0.82;
+    const zoom = 1.08;
+    const faces = cubeBakes && cubeBakes.length > 0 ? cubeBakes : [activeBake];
 
     for (let py = 0; py < H; py++) {
-      const sy = ((py + 0.5) / H - 0.5) * 2.0 * fovScale;
+      const syScreen = (((py + 0.5) / H) * 2 - 1) * zoom;
       for (let px = 0; px < W; px++) {
-        const sx = ((px + 0.5) / W - 0.5) * 2.0 * aspect * fovScale;
-        const invLen = 1.0 / Math.hypot(sx, sy, 2.65);
-        const rx = sx * invLen, ry = sy * invLen, rz = 2.65 * invLen;
-        const p3 = (py * W + px) * 3;
+        const sxScreen =
+          (((px + 0.5) / W) * 2 - 1) *
+          zoom *
+          (aspect > 1 ? Math.min(1.45, aspect * 0.55) : 1.0);
 
-        const frontZ = cY >= 0 ? -thickness * 0.5 : thickness * 0.5;
-        const backZ = -frontZ;
+        const Dx = sxScreen * Ex0 + syScreen * Ex1 + camDist * Ex2;
+        const Dy = sxScreen * Ey0 + syScreen * Ey1 + camDist * Ey2;
+        const Dz = sxScreen * Ez0 + syScreen * Ez1 + camDist * Ez2;
 
-        const frontHit = intersectRotatedQuad(rx, ry, rz, cY, sY, cX, sX, frontZ, halfW, halfH);
-        let drewFront = false;
+        let bestT = 1e9;
+        let hitFace = -1;
+        let hitU = 0;
+        let hitV = 0;
+        let shade = 1.0;
 
-        if (frontHit) {
-          const u = cY >= 0 ? frontHit.u : 1.0 - frontHit.u;
-          if (sampleBilinear(activeBake.flatRgb, W, H, u, frontHit.v, tmp)) {
-            const lumSum = tmp[0] + tmp[1] + tmp[2];
-            if (hasBox || lumSum > 165) {
-              const shade = 0.72 + 0.28 * faceDot;
-              projectedRgb[p3] = Math.min(255, tmp[0] * shade + specFlash + sideCol[0] * fresnel * 0.18);
-              projectedRgb[p3 + 1] = Math.min(255, tmp[1] * shade + specFlash + sideCol[1] * fresnel * 0.18);
-              projectedRgb[p3 + 2] = Math.min(255, tmp[2] * shade + specFlash + sideCol[2] * fresnel * 0.18);
-              drewFront = true;
-            } else if (lumSum > 4) {
-              const glowShade = 0.55 + 0.45 * faceDot;
-              projectedRgb[p3] = tmp[0] * glowShade;
-              projectedRgb[p3 + 1] = tmp[1] * glowShade;
-              projectedRgb[p3 + 2] = tmp[2] * glowShade;
-            }
+        // Face 0: z = -S (Front, normal 0,0,-1 -> visible if Dz > 0 and Oz < -S)
+        if (Dz > 1e-5 && Oz < -S) {
+          const t = (-S - Oz) / Dz;
+          const hx = Ox + t * Dx;
+          const hy = (Oy + t * Dy) / yScale;
+          if (t > 0 && t < bestT && Math.abs(hx) <= S && Math.abs(hy) <= S) {
+            bestT = t;
+            hitFace = 0;
+            hitU = hx / S;
+            hitV = hy / S;
+            shade = 0.65 + 0.35 * Math.max(0, cp * cy);
           }
         }
 
-        if (!drewFront) {
-          for (let s = 1; s < numSlices; s++) {
-            const zOff = frontZ + (backZ - frontZ) * (s / numSlices);
-            const sh = intersectRotatedQuad(rx, ry, rz, cY, sY, cX, sX, zOff, halfW, halfH);
-            if (!sh) continue;
-            const u = cY >= 0 ? sh.u : 1.0 - sh.u;
-            if (sampleBilinear(activeBake.flatRgb, W, H, u, sh.v, tmp)) {
-              const lum = tmp[0] + tmp[1] + tmp[2];
-              if (hasBox || lum > 165) {
-                const depthFade = 0.28 + 0.26 * (1 - s / numSlices);
-                projectedRgb[p3] = Math.max(projectedRgb[p3], tmp[0] * depthFade + sideCol[0] * 0.22);
-                projectedRgb[p3 + 1] = Math.max(projectedRgb[p3 + 1], tmp[1] * depthFade + sideCol[1] * 0.22);
-                projectedRgb[p3 + 2] = Math.max(projectedRgb[p3 + 2], tmp[2] * depthFade + sideCol[2] * 0.22);
-                break;
-              }
-            }
+        // Face 2: z = +S (Back, normal 0,0,+1 -> visible if Dz < 0 and Oz > S)
+        if (Dz < -1e-5 && Oz > S) {
+          const t = (S - Oz) / Dz;
+          const hx = Ox + t * Dx;
+          const hy = (Oy + t * Dy) / yScale;
+          if (t > 0 && t < bestT && Math.abs(hx) <= S && Math.abs(hy) <= S) {
+            bestT = t;
+            hitFace = 2;
+            hitU = -hx / S;
+            hitV = hy / S;
+            shade = 0.65 + 0.35 * Math.max(0, -cp * cy);
+          }
+        }
+
+        // Face 1: x = +S (Right, normal +1,0,0 -> visible if Dx < 0 and Ox > S)
+        if (Dx < -1e-5 && Ox > S) {
+          const t = (S - Ox) / Dx;
+          const hz = Oz + t * Dz;
+          const hy = (Oy + t * Dy) / yScale;
+          if (t > 0 && t < bestT && Math.abs(hz) <= S && Math.abs(hy) <= S) {
+            bestT = t;
+            hitFace = 1;
+            hitU = hz / S;
+            hitV = hy / S;
+            shade = 0.65 + 0.35 * Math.max(0, -Ex2);
+          }
+        }
+
+        // Face 3: x = -S (Left, normal -1,0,0 -> visible if Dx > 0 and Ox < -S)
+        if (Dx > 1e-5 && Ox < -S) {
+          const t = (-S - Ox) / Dx;
+          const hz = Oz + t * Dz;
+          const hy = (Oy + t * Dy) / yScale;
+          if (t > 0 && t < bestT && Math.abs(hz) <= S && Math.abs(hy) <= S) {
+            bestT = t;
+            hitFace = 3;
+            hitU = -hz / S;
+            hitV = hy / S;
+            shade = 0.65 + 0.35 * Math.max(0, Ex2);
+          }
+        }
+
+        // Top rooftop cap: y = -S * yScale
+        const topY = -S * yScale;
+        if (Dy > 1e-5 && Oy < topY) {
+          const t = (topY - Oy) / Dy;
+          const hx = Ox + t * Dx;
+          const hz = Oz + t * Dz;
+          if (t > 0 && t < bestT && Math.abs(hx) <= S && Math.abs(hz) <= S) {
+            bestT = t;
+            hitFace = 99;
+            hitU = hx / S;
+            hitV = hz / S;
+          }
+        }
+
+        if (hitFace >= 0) {
+          const i3 = (py * W + px) * 3;
+          if (hitFace === 99) {
+            const edge = Math.max(Math.abs(hitU), Math.abs(hitV));
+            const rim = edge > 0.90 ? (edge - 0.90) * 10.0 : 0.0;
+            projectedRgb[i3] = Math.min(255, 14 + rim * 40);
+            projectedRgb[i3 + 1] = Math.min(255, 18 + rim * 165);
+            projectedRgb[i3 + 2] = Math.min(255, 28 + rim * 255);
+          } else {
+            const fb = faces[hitFace % faces.length] || activeBake;
+            sampleBilinearNorm(fb.flatRgb, fb.W, fb.H, hitU, hitV, samp);
+            const borderEdge = Math.max(Math.abs(hitU), Math.abs(hitV));
+            const frameRim = borderEdge > 0.94 ? 38 : 0;
+            projectedRgb[i3] = Math.min(255, samp[0] * shade + frameRim * 0.5);
+            projectedRgb[i3 + 1] = Math.min(255, samp[1] * shade + frameRim * 0.8);
+            projectedRgb[i3 + 2] = Math.min(255, samp[2] * shade + frameRim * 1.2);
           }
         }
       }
@@ -159,93 +199,82 @@ export function project3DFrame(activeBake, cubeBakes, projectedRgb, nowSec, para
     return;
   }
 
-  if (mode === 'cube4') {
-    const halfS = Math.min(aspect * 0.66, 0.88);
-    const halfH = 0.82;
-    const camZ = -3.15;
+  // -------------------------------------------------------------------------
+  // MODE: 360° EXTRUDED DOUBLE-SIDED SUSPENDED SIGN (`spin360`) & 3D GIMBAL
+  // -------------------------------------------------------------------------
+  const depthScale = Number(params.depth3d ?? 1.25);
+  const halfThick = 0.095 * depthScale;
+  const frontVisible = Oz < 0;
+  const faceZ = frontVisible ? -halfThick : halfThick;
+  const specDot = Math.max(0, Math.abs(Ez2) * 0.88 + 0.12);
+  const specFlash = Math.pow(Math.max(0, 1.0 - Math.abs(Math.abs(Ez2) - 0.90) * 4.5), 2.5) * 42;
+  const hasBox = Boolean(activeBake.recipe.bgBox);
+  const rimRgb = activeBake.recipe.bgBox
+    ? parseHexRgb(activeBake.recipe.bgBox.neonRim || activeBake.recipe.bgBox.border)
+    : parseHexRgb(activeBake.recipe.neonColor || '#00b4ff');
 
-    for (let py = 0; py < H; py++) {
-      const sy = ((py + 0.5) / H - 0.5) * 2.0 * fovScale;
-      for (let px = 0; px < W; px++) {
-        const sx = ((px + 0.5) / W - 0.5) * 2.0 * aspect * fovScale;
-        const invLen = 1.0 / Math.hypot(sx, sy, 2.7);
-        const wx = sx * invLen, wy = sy * invLen, wz = 2.7 * invLen;
+  for (let py = 0; py < H; py++) {
+    const syScreen = (((py + 0.5) / H) * 2 - 1) * 1.06;
+    for (let px = 0; px < W; px++) {
+      const sxScreen = (((px + 0.5) / W) * 2 - 1) * 1.06;
+      const Dx = sxScreen * Ex0 + syScreen * Ex1 + camDist * Ex2;
+      const Dy = sxScreen * Ey0 + syScreen * Ey1 + camDist * Ey2;
+      const Dz = sxScreen * Ez0 + syScreen * Ez1 + camDist * Ez2;
+      if (Math.abs(Dz) < 1e-5) continue;
 
-        const ry1 = wy * cX + wz * sX;
-        const rz1 = -wy * sX + wz * cX;
-        const dx = wx * cY + rz1 * sY;
-        const dy = ry1;
-        const dz = -wx * sY + rz1 * cY;
-
-        const oy1 = camZ * sX;
-        const oz1 = camZ * cX;
-        const ox = oz1 * sY;
-        const oy = oy1;
-        const oz = oz1 * cY;
-
-        let bestT = 1e9;
-        let hitFace = -1;
-        let hitU = 0, hitV = 0, lambert = 1.0;
-
-        for (let f = 0; f < 4; f++) {
-          let t = -1, u = 0, v = 0, ndot = 0;
-          if (f === 0 && dz < -1e-5) {
-            t = (-halfS - oz) / dz;
-            const hx = ox + t * dx, hy = oy + t * dy;
-            if (Math.abs(hx) <= halfS && Math.abs(hy) <= halfH) {
-              u = (hx / halfS) * 0.5 + 0.5; v = (hy / halfH) * 0.5 + 0.5; ndot = -dz;
-            } else t = -1;
-          } else if (f === 1 && dx < -1e-5) {
-            t = (halfS - ox) / dx;
-            const hz = oz + t * dz, hy = oy + t * dy;
-            if (Math.abs(hz) <= halfS && Math.abs(hy) <= halfH) {
-              u = (hz / halfS) * 0.5 + 0.5; v = (hy / halfH) * 0.5 + 0.5; ndot = -dx;
-            } else t = -1;
-          } else if (f === 2 && dz > 1e-5) {
-            t = (halfS - oz) / dz;
-            const hx = ox + t * dx, hy = oy + t * dy;
-            if (Math.abs(hx) <= halfS && Math.abs(hy) <= halfH) {
-              u = (-hx / halfS) * 0.5 + 0.5; v = (hy / halfH) * 0.5 + 0.5; ndot = dz;
-            } else t = -1;
-          } else if (f === 3 && dx > 1e-5) {
-            t = (-halfS - ox) / dx;
-            const hz = oz + t * dz, hy = oy + t * dy;
-            if (Math.abs(hz) <= halfS && Math.abs(hy) <= halfH) {
-              u = (-hz / halfS) * 0.5 + 0.5; v = (hy / halfH) * 0.5 + 0.5; ndot = dx;
-            } else t = -1;
-          }
-
-          if (t > 0.1 && t < bestT) {
-            bestT = t; hitFace = f; hitU = u; hitV = v; lambert = 0.55 + 0.45 * ndot;
+      const i3 = (py * W + px) * 3;
+      const tFace = (faceZ - Oz) / Dz;
+      if (tFace > 0) {
+        const uRaw = Ox + tFace * Dx;
+        const vRaw = Oy + tFace * Dy;
+        // Double-sided sign: flip horizontal U on rear face so typography is never mirrored!
+        const uTex = frontVisible ? uRaw : -uRaw;
+        if (Math.abs(uTex) <= 1.0 && Math.abs(vRaw) <= 1.0) {
+          sampleBilinearNorm(activeBake.flatRgb, W, H, uTex, vRaw, samp);
+          const lumSum = samp[0] + samp[1] + samp[2];
+          if (hasBox || lumSum > 165) {
+            const glint = hasBox ? specFlash : specFlash * Math.min(1.0, (lumSum - 150) / 220);
+            projectedRgb[i3] = Math.min(255, samp[0] * specDot + glint);
+            projectedRgb[i3 + 1] = Math.min(255, samp[1] * specDot + glint);
+            projectedRgb[i3 + 2] = Math.min(255, samp[2] * specDot + glint * 1.08);
+            continue;
+          } else if (lumSum > 4) {
+            projectedRgb[i3] = samp[0] * specDot;
+            projectedRgb[i3 + 1] = samp[1] * specDot;
+            projectedRgb[i3 + 2] = samp[2] * specDot;
           }
         }
+      }
 
-        if (Math.abs(dy) > 1e-5) {
-          const capY = dy > 0 ? -halfH : halfH;
-          const tCap = (capY - oy) / dy;
-          if (tCap > 0.1 && tCap < bestT) {
-            const hx = ox + tCap * dx, hz = oz + tCap * dz;
-            if (Math.abs(hx) <= halfS && Math.abs(hz) <= halfS) {
-              bestT = tCap; hitFace = 4;
-              hitU = Math.max(Math.abs(hx), Math.abs(hz)) / halfS;
-            }
-          }
-        }
-
-        if (hitFace >= 0) {
-          const p3 = (py * W + px) * 3;
-          if (hitFace === 4) {
-            const rim = hitU > 0.88 ? 85 : 18;
-            projectedRgb[p3] = rim * 0.5;
-            projectedRgb[p3 + 1] = rim * 0.7;
-            projectedRgb[p3 + 2] = rim * 1.1;
-          } else {
-            const faceBake = cubeBakes[hitFace % cubeBakes.length] || activeBake;
-            sampleBilinear(faceBake.flatRgb, W, H, hitU, hitV, tmp);
-            const edgeFrame = hitU < 0.03 || hitU > 0.97 || hitV < 0.04 || hitV > 0.96 ? 28 : 0;
-            projectedRgb[p3] = Math.min(255, (tmp[0] + 10) * lambert + edgeFrame);
-            projectedRgb[p3 + 1] = Math.min(255, (tmp[1] + 12) * lambert + edgeFrame);
-            projectedRgb[p3 + 2] = Math.min(255, (tmp[2] + 18) * lambert + edgeFrame * 1.3);
+      // Extruded 3D Side Depth Slices (-halfThick .. +halfThick)
+      const SLABS = 7;
+      for (let s = 1; s <= SLABS; s++) {
+        const frac = s / (SLABS + 1);
+        const zSlice = frontVisible
+          ? -halfThick + frac * 2 * halfThick
+          : halfThick - frac * 2 * halfThick;
+        const tS = (zSlice - Oz) / Dz;
+        if (tS <= 0) continue;
+        const uS = (frontVisible ? 1 : -1) * (Ox + tS * Dx);
+        const vS = Oy + tS * Dy;
+        if (Math.abs(uS) <= 1.0 && Math.abs(vS) <= 1.0) {
+          sampleBilinearNorm(activeBake.flatRgb, W, H, uS, vS, samp);
+          if (hasBox || samp[0] + samp[1] + samp[2] > 165) {
+            const sideShade = 0.34 + 0.26 * (1 - frac);
+            const neonBand = Math.abs(frac - 0.5) < 0.18 ? 0.48 : 0.16;
+            projectedRgb[i3] = Math.max(
+              projectedRgb[i3],
+              Math.min(255, samp[0] * sideShade + rimRgb[0] * neonBand)
+            );
+            projectedRgb[i3 + 1] = Math.max(
+              projectedRgb[i3 + 1],
+              Math.min(255, samp[1] * sideShade + rimRgb[1] * neonBand)
+            );
+            projectedRgb[i3 + 2] = Math.max(
+              projectedRgb[i3 + 2],
+              Math.min(255, samp[2] * sideShade + rimRgb[2] * neonBand)
+            );
+            break;
           }
         }
       }

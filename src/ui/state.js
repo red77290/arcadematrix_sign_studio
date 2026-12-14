@@ -57,6 +57,7 @@ export const studioState = {
 
   manualYaw: 0,
   manualPitch: 0,
+  useManualAngle: false,
   isDragging3d: false,
 };
 
@@ -84,7 +85,10 @@ export function rebakeAll() {
   if (decodedVsg) {
     studioState.activeBake = bakeDecodedVsg(decodedVsg, W, H, 1.0);
   }
-  studioState.cubeBakes = cubeDecoded.map(d => bakeDecodedVsg(d, W, H, 1.0));
+  const extraBakes = cubeDecoded.slice(0, 3).map(d => bakeDecodedVsg(d, W, H, 1.0));
+  studioState.cubeBakes = studioState.activeBake
+    ? [studioState.activeBake, ...extraBakes]
+    : extraBakes;
   notifyState('bake');
 }
 
@@ -102,6 +106,7 @@ export function loadActiveVsgBytes(vsgBytes, meta = {}, applyDefault3d = true) {
   };
   if (applyDefault3d && decoded.recipe.default3d) {
     studioState.mode3d = decoded.recipe.default3d;
+    studioState.useManualAngle = false;
   }
   studioState.ignitionStartMs = performance.now();
   rebakeAll();

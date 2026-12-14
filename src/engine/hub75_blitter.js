@@ -1,8 +1,8 @@
 /**
  * @file src/engine/hub75_blitter.js
  * @brief Physical SMD2121 HUB75 RGB565 LED Matrix simulator & zero-GC `ImageData` blitter.
- *        Simulates RGB565 quantization, black epoxy pitch mask, circular diode aperture,
- *        hot LED die core, and 4-neighbor optical bleeding.
+ *        Matches the high-contrast SMD2121 circular diode aperture, dark epoxy cavity,
+ *        hot die core boost, and 4-neighbor optical LED bloom of the reference simulator.
  */
 
 export class Hub75Blitter {
@@ -14,11 +14,11 @@ export class Hub75Blitter {
     this.ctx = canvas.getContext('2d', { alpha: false });
     this.W = 0;
     this.H = 0;
-    this.pitch = 8;
+    this.pitch = 7;
     this.imgData = null;
     this.bloomRgb = null;
-    this.cellGainLut = null;
-    this.cellHotLut = null;
+    this.smdWeightLut = null;
+    this.smdCoreLut = null;
   }
 
   /**
@@ -27,7 +27,7 @@ export class Hub75Blitter {
    * @param {number} H
    */
   resize(W, H) {
-    const pitch = W >= 256 ? 5 : W >= 128 ? 7 : H >= 128 ? 5 : 10;
+    const pitch = W >= 256 ? 5 : W >= 128 || H >= 128 ? 7 : 10;
     if (this.W === W && this.H === H && this.pitch === pitch && this.imgData) {
       return;
     }
@@ -42,21 +42,18 @@ export class Hub75Blitter {
     this.imgData = this.ctx.createImageData(cw, ch);
     this.bloomRgb = new Float32Array(W * H * 3);
 
-    this.cellGainLut = new Float32Array(pitch * pitch);
-    this.cellHotLut = new Float32Array(pitch * pitch);
-    const center = (pitch - 1) * 0.5;
-    const radius = pitch * 0.43;
+    this.smdWeightLut = new Float32Array(pitch * pitch);
+    this.smdCoreLut = new Float32Array(pitch * pitch);
+    const c = (pitch - 1) * 0.5;
+    const rMax = pitch * 0.44;
 
     for (let dy = 0; dy < pitch; dy++) {
       for (let dx = 0; dx < pitch; dx++) {
-        const dist = Math.hypot(dx - center, dy - center);
-        if (dist <= radius) {
-          this.cellGainLut[dy * pitch + dx] = Math.max(0.18, 1.0 - Math.pow(dist / radius, 2.2) * 0.68);
-          this.cellHotLut[dy * pitch + dx] = dist <= radius * 0.42 ? 1.0 : 0.0;
-        } else {
-          this.cellGainLut[dy * pitch + dx] = 0.04;
-          this.cellHotLut[dy * pitch + dx] = 0.0;
-        }
+        const dist = Math.hypot(dx - c, dy - c);
+        this.smdWeightLut[dy * pitch + dx] = dist <= rMax
+          ? 1.0
+          : Math.max(0, Math.exp(-Math.pow((dist - rMax) / (pitch * 0.16), 1.8)) * 0.42);
+        this.smdCoreLut[dy * pitch + dx] = dist <= pitch * 0.19 ? 0.55 : 0.0;
       }
     }
   }
@@ -83,32 +80,50 @@ export class Hub75Blitter {
    * @param {boolean} [physicalMask=true]
    */
   blit(rgbBuffer, physicalMask = true) {
-    const { W, H, pitch, bloomRgb, imgData, cellGainLut, cellHotLut } = this;
+    const { W, H, pitch, bloomRgb, imgData, smdWeightLut, smdCoreLut } = this;
     const cw = W * pitch;
     const out = imgData.data;
 
+    if (!physicalMask) {
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const i3 = (y * W + x) * 3;
+          const r5 = Math.min(255, Math.max(0, rgbBuffer[i3] | 0)) & 0xF8;
+          const g6 = Math.min(255, Math.max(0, rgbBuffer[i3 + 1] | 0)) & 0xFC;
+          const b5 = Math.min(255, Math.max(0, rgbBuffer[i3 + 2] | 0)) & 0xF8;
+          for (let dy = 0; dy < pitch; dy++) {
+            let pOff = ((y * pitch + dy) * cw + x * pitch) * 4;
+            for (let dx = 0; dx < pitch; dx++) {
+              out[pOff] = r5;
+              out[pOff + 1] = g6;
+              out[pOff + 2] = b5;
+              out[pOff + 3] = 255;
+              pOff += 4;
+            }
+          }
+        }
+      }
+      this.ctx.putImageData(imgData, 0, 0);
+      return;
+    }
+
+    const bleed = 0.065;
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
         const i3 = (y * W + x) * 3;
-        let r = rgbBuffer[i3];
-        let g = rgbBuffer[i3 + 1];
-        let b = rgbBuffer[i3 + 2];
+        let sr = 0, sg = 0, sb = 0;
+        if (x > 0) { sr += rgbBuffer[i3 - 3]; sg += rgbBuffer[i3 - 2]; sb += rgbBuffer[i3 - 1]; }
+        if (x < W - 1) { sr += rgbBuffer[i3 + 3]; sg += rgbBuffer[i3 + 4]; sb += rgbBuffer[i3 + 5]; }
+        if (y > 0) { const u = i3 - W * 3; sr += rgbBuffer[u]; sg += rgbBuffer[u + 1]; sb += rgbBuffer[u + 2]; }
+        if (y < H - 1) { const d = i3 + W * 3; sr += rgbBuffer[d]; sg += rgbBuffer[d + 1]; sb += rgbBuffer[d + 2]; }
 
-        if (x > 0) { const n = i3 - 3; r += rgbBuffer[n] * 0.05; g += rgbBuffer[n + 1] * 0.05; b += rgbBuffer[n + 2] * 0.05; }
-        if (x < W - 1) { const n = i3 + 3; r += rgbBuffer[n] * 0.05; g += rgbBuffer[n + 1] * 0.05; b += rgbBuffer[n + 2] * 0.05; }
-        if (y > 0) { const n = i3 - W * 3; r += rgbBuffer[n] * 0.05; g += rgbBuffer[n + 1] * 0.05; b += rgbBuffer[n + 2] * 0.05; }
-        if (y < H - 1) { const n = i3 + W * 3; r += rgbBuffer[n] * 0.05; g += rgbBuffer[n + 1] * 0.05; b += rgbBuffer[n + 2] * 0.05; }
-
-        // Hardware RGB565 quantization (5-6-5 bits) identical to HUB75 DMA framebuffer
-        const r8 = (Math.min(255, Math.max(0, r | 0)) >> 3) << 3;
-        const g8 = (Math.min(255, Math.max(0, g | 0)) >> 2) << 2;
-        const b8 = (Math.min(255, Math.max(0, b | 0)) >> 3) << 3;
-        bloomRgb[i3] = r8;
-        bloomRgb[i3 + 1] = g8;
-        bloomRgb[i3 + 2] = b8;
+        bloomRgb[i3] = (Math.min(255, Math.max(0, (rgbBuffer[i3] + sr * bleed) | 0)) >> 3) << 3;
+        bloomRgb[i3 + 1] = (Math.min(255, Math.max(0, (rgbBuffer[i3 + 1] + sg * bleed) | 0)) >> 2) << 2;
+        bloomRgb[i3 + 2] = (Math.min(255, Math.max(0, (rgbBuffer[i3 + 2] + sb * bleed) | 0)) >> 3) << 3;
       }
     }
 
+    const centerIdx = Math.floor(pitch * 0.5) * pitch + Math.floor(pitch * 0.5);
     for (let y = 0; y < H; y++) {
       const basePy = y * pitch;
       for (let x = 0; x < W; x++) {
@@ -116,25 +131,27 @@ export class Hub75Blitter {
         const r = bloomRgb[i3];
         const g = bloomRgb[i3 + 1];
         const b = bloomRgb[i3 + 2];
-        const lum = (r + g + b) * 0.3333;
-        const hotBoost = lum > 175 ? (lum - 175) * 0.48 : 0;
+        const hot = r > 218 || g > 218 || b > 218;
+        const unlit = r + g + b < 8;
         const basePx = x * pitch;
 
         for (let dy = 0; dy < pitch; dy++) {
           let pOff = ((basePy + dy) * cw + basePx) * 4;
           const lutRow = dy * pitch;
           for (let dx = 0; dx < pitch; dx++) {
-            if (!physicalMask) {
-              out[pOff] = r;
-              out[pOff + 1] = g;
-              out[pOff + 2] = b;
+            const k = lutRow + dx;
+            if (unlit) {
+              const cav = k === centerIdx ? 14 : 5;
+              out[pOff] = cav;
+              out[pOff + 1] = cav + 1;
+              out[pOff + 2] = cav + 4;
               out[pOff + 3] = 255;
             } else {
-              const gain = cellGainLut[lutRow + dx];
-              const hot = cellHotLut[lutRow + dx] * hotBoost;
-              out[pOff] = Math.min(255, 6 + r * gain + hot);
-              out[pOff + 1] = Math.min(255, 7 + g * gain + hot);
-              out[pOff + 2] = Math.min(255, 9 + b * gain + hot);
+              const w = smdWeightLut[k];
+              const boost = hot ? smdCoreLut[k] * 135 : 0;
+              out[pOff] = Math.min(255, 4 + r * w + boost);
+              out[pOff + 1] = Math.min(255, 5 + g * w + boost);
+              out[pOff + 2] = Math.min(255, 8 + b * w + boost);
               out[pOff + 3] = 255;
             }
             pOff += 4;

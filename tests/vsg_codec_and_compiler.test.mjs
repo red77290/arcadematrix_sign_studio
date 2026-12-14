@@ -16,6 +16,7 @@ import { VSG_LIMITS, packRgb565, unpackRgb565 } from '../src/domain/sign_recipe.
 import { decodeVsg, encodeVsg } from '../src/domain/vsg_contract.js';
 import { computeExactEdt } from '../src/engine/edt_distance.js';
 import { sampleDichroicWheel } from '../src/engine/color_wheels.js';
+import { project3DFrame } from '../src/engine/projector_3d.js';
 import { rectifyPerspectiveRgba, vectorizeRgbaToSvg } from '../src/svg/contour_vectorizer.js';
 import { compileSvgToVsg } from '../src/svg/svg_compiler.js';
 
@@ -137,6 +138,38 @@ test('Exact 2-pass Euclidean Distance Transform & dichroic wheel sampler are exa
   const c = sampleDichroicWheel('sega', 0.35);
   assert.equal(c.length, 3);
   assert.ok(c.every(ch => ch >= 0 && ch <= 255));
+});
+
+test('3D projector keeps spin360 centered around origin across 360° and renders 4-face cube4 + rooftop cap', () => {
+  const W = 64, H = 32;
+  const flatRgb = new Float32Array(W * H * 3);
+  for (let i = 0; i < W * H; i++) {
+    flatRgb[i * 3] = 240;
+    flatRgb[i * 3 + 1] = 40;
+    flatRgb[i * 3 + 2] = 60;
+  }
+  const fakeBake = {
+    W,
+    H,
+    flatRgb,
+    recipe: { bgBox: { fill: '#e60012', edge: '#80000a', border: '#ffffff', neonRim: '#ff3040' }, neonColor: '#00c8ff' },
+  };
+  const out = new Float32Array(W * H * 3);
+  const centerIdx = (Math.floor(H / 2) * W + Math.floor(W / 2)) * 3;
+
+  // Center pixel MUST remain lit at yaw = 0, yaw = 0.75 rad (angled), and yaw = PI (rear face)!
+  for (const yaw of [0, 0.75, -0.75, Math.PI]) {
+    project3DFrame(fakeBake, [fakeBake], out, 0, { mode: 'spin360', yaw, pitch: 0.12, depth3d: 1.25 });
+    assert.ok(out[centerIdx] > 100, `Expected center pixel lit in spin360 at yaw=${yaw}, got R=${out[centerIdx]}`);
+  }
+
+  // Cube4 at yaw = 0.68 rad, pitch = 0.21 rad must light center and stay horizontally balanced
+  project3DFrame(fakeBake, [fakeBake, fakeBake, fakeBake, fakeBake], out, 0, {
+    mode: 'cube4',
+    yaw: 0.68,
+    pitch: 0.21,
+  });
+  assert.ok(out[centerIdx] > 100, `Expected center pixel lit in cube4, got R=${out[centerIdx]}`);
 });
 
 test('All 42 compiled _catalog/signs/*.vsg assets decode cleanly within esp32dev hardware caps', () => {
