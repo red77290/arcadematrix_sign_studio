@@ -30,8 +30,8 @@ flowchart LR
     S4["src/svg/contour_vectorizer.js"]
   end
 
-  subgraph Engine60["Moteur de Simulation HUB75 60 FPS"]
-    E1["src/engine/edt_distance.js"]
+  subgraph Engine60["Moteur HUB75 Vectoriel Temps Réel 60 FPS"]
+    E1["src/engine/vector_scanline.js"]
     E2["src/engine/vsg_rasterizer.js"]
     E3["src/engine/color_wheels.js"]
     E4["src/engine/light_shaders.js"]

@@ -6,7 +6,6 @@
  */
 
 import { Hub75Blitter } from '../engine/hub75_blitter.js';
-import { shadeFlatSign } from '../engine/light_shaders.js';
 import { project3DFrame } from '../engine/projector_3d.js';
 import { ensureCubeFacesLoaded, initCatalogPanel } from './catalog_panel.js';
 import { initExporterAndDeviceSync } from './exporter_and_device_sync.js';
@@ -210,6 +209,16 @@ async function bootstrap() {
   try {
     await initCatalogPanel();
     const q = new URLSearchParams(window.location.search);
+    const qRes = q.get('res');
+    if (qRes && /^\d+x\d+$/.test(qRes)) {
+      const [rw, rh] = qRes.split('x').map(Number);
+      studioState.W = rw;
+      studioState.H = rh;
+      const selR = document.getElementById('sel-resolution');
+      if (selR) selR.value = qRes;
+      blitter.resize(rw, rh);
+      rebakeAll();
+    }
     const qSign = q.get('sign');
     if (qSign && studioState.catalog.some(s => s.id === qSign)) {
       const { selectCatalogSign } = await import('./catalog_panel.js');
@@ -226,6 +235,7 @@ async function bootstrap() {
       studioState.useManualAngle = true;
       studioState.manualYaw = Number(q.get('yaw') || 0);
       studioState.manualPitch = Number(q.get('pitch') || 0);
+      studioState.ignitionStartMs = -5000;
     }
   } catch (err) {
     setStatusMessage(`Catalog load error: ${err.message}`);
@@ -246,11 +256,6 @@ async function bootstrap() {
         fiberSpeed: studioState.fiberSpeed,
         wheelOverride: studioState.wheelOverride,
       };
-
-      const uniqueBakes = new Set(mode3d === 'cube4' && cubeBakes.length ? cubeBakes : [activeBake]);
-      for (const bk of uniqueBakes) {
-        shadeFlatSign(bk, nowMs, nowSec, layerFlags, shaderParams);
-      }
 
       let yaw = 0;
       let pitch = 0;
@@ -274,6 +279,9 @@ async function bootstrap() {
         pitch,
         useManualAngle: studioState.useManualAngle,
         depth3d: 1.25,
+        nowMs,
+        layerFlags,
+        shaderParams,
       });
 
       blitter.blit(studioState.projectedRgb, studioState.physicalMask);

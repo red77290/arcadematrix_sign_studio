@@ -20,6 +20,7 @@ export const FR_MESSAGES = Object.freeze({
   res_128x32: '128×32 (Marquee Large)',
   res_128x64: '128×64 (Arcade HD)',
   res_256x64: '256×64 (Super Marquee)',
+  res_256x128: '256×128 (Ultra-HD Vectoriel)',
   res_64x64: '64×64 (Cube Carré)',
   res_64x128: '64×128 (Vertical TATE)',
 

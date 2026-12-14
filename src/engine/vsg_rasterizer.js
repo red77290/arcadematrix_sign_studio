@@ -1,22 +1,17 @@
 /**
  * @file src/engine/vsg_rasterizer.js
- * @brief Resolution-independent `VSG1` vector sign rasterizer and pre-baker.
- *        Bakes decoded `VSG1` normalized `[0..4096]` layers directly into supersampled
- *        body masks, thermoformed lightbox acrylic backgrounds, exact EDT neon fields,
- *        and deterministic / custom fiber-optic emitter points.
+ * @brief Pure vector geometry preparer for `VSG1` signs.
+ *        Stores ZERO pre-rendered bitmap images: converts `[0..4096]` `VSG1` vector rings
+ *        and fiber-optic emitters into isotropic 3D vector coordinates so every 60 FPS frame
+ *        is drawn dynamically in real time at any HUB75 resolution (`64x32` up to `384x192`).
  */
 
-import { VARIANT_MASKS, VSG_COORD_MAX, parseHexRgb } from '../domain/sign_recipe.js';
-import { computeExactEdt } from './edt_distance.js';
+import { VARIANT_MASKS, VSG_COORD_MAX } from '../domain/sign_recipe.js';
+import { createScanlineSurface } from './vector_scanline.js';
 
 /**
- * Computes the destination framing box `{ ox, oy, drawW, drawH, padX, padY, activeVariantBit }`
- * mapping `[0..4096] x [0..4096]` into an `(W, H)` HUB75 LED matrix while preserving aspect ratio.
- *
- * @param {object} decodedVsg
- * @param {number} W
- * @param {number} H
- * @returns {object}
+ * Computes the destination framing box `{ ox, oy, drawW, drawH, signHalfW, signHalfH, viewHalfW, activeVariantBit }`
+ * mapping `[0..4096] x [0..4096]` into an `(W, H)` HUB75 panel while preserving aspect ratio.
  */
 export function computeSignBoxTransform(decodedVsg, W, H) {
   const panelRatio = W / H;
@@ -25,8 +20,8 @@ export function computeSignBoxTransform(decodedVsg, W, H) {
   else if (panelRatio < 0.85) activeVariantBit = VARIANT_MASKS.tate;
   else if (panelRatio <= 1.25) activeVariantBit = VARIANT_MASKS.compact;
 
-  const padFracX = decodedVsg.recipe.bgBox ? 0.055 : 0.075;
-  const padFracY = decodedVsg.recipe.bgBox ? 0.09 : 0.12;
+  const padFracX = decodedVsg.recipe.bgBox ? 0.065 : 0.08;
+  const padFracY = decodedVsg.recipe.bgBox ? 0.10 : 0.125;
   const availW = W * (1 - 2 * padFracX);
   const availH = H * (1 - 2 * padFracY);
   const signAspect = Math.max(0.2, Number(decodedVsg.aspect) || 2.2);
@@ -40,7 +35,20 @@ export function computeSignBoxTransform(decodedVsg, W, H) {
 
   const ox = (W - drawW) * 0.5;
   const oy = (H - drawH) * 0.5;
-  return { ox, oy, drawW, drawH, activeVariantBit };
+  const halfH = H * 0.5;
+
+  return {
+    ox,
+    oy,
+    drawW,
+    drawH,
+    viewHalfW: panelRatio,
+    signHalfW: (drawW * 0.5) / halfH,
+    signHalfH: (drawH * 0.5) / halfH,
+    boxHalfW: panelRatio * 0.92,
+    boxHalfH: 0.86,
+    activeVariantBit,
+  };
 }
 
 /**
@@ -62,292 +70,174 @@ export function vsgCoordToPixel(vx, vy, box) {
   };
 }
 
-function drawDecodedLayerToContext(ctx, layer, box, SS) {
-  ctx.beginPath();
-  for (const ring of layer.rings) {
-    const pts = ring.points;
-    if (!pts || pts.length < 2) continue;
-    for (let i = 0; i < pts.length; i++) {
-      const sx = (box.ox + (pts[i][0] / VSG_COORD_MAX) * box.drawW) * SS;
-      const sy = (box.oy + (pts[i][1] / VSG_COORD_MAX) * box.drawH) * SS;
-      if (i === 0) ctx.moveTo(sx, sy);
-      else ctx.lineTo(sx, sy);
-    }
-    if (ring.closed) ctx.closePath();
-  }
-
-  if (layer.strokeOnly) {
-    const scale = Math.max(box.drawW, box.drawH) / VSG_COORD_MAX;
-    ctx.strokeStyle = layer.color;
-    ctx.lineWidth = Math.max(1.15 * SS, layer.strokeWidth * scale * SS);
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    ctx.stroke();
-  } else {
-    ctx.fillStyle = layer.color;
-    ctx.fill(layer.fillRule || 'nonzero');
-  }
-}
-
-function buildFiberPoints(decodedVsg, W, H, box, alphaCov, dist) {
-  const N = W * H;
-  const fiberPoints = [];
+/**
+ * Extracts resolution-independent vector-space fiber-optic emitters `(lx, ly, phase, kind)`
+ * directly along the mathematical vector contours, polar rays, or custom vector coordinates.
+ */
+function buildVectorFiberEmitters(decodedVsg, vectorLayers, box, W, H) {
+  const emitters = [];
   const fStyle = decodedVsg.recipe.fiberStyle;
+  const { viewHalfW, boxHalfW, boxHalfH, signHalfW, signHalfH } = box;
 
   if (fStyle === 'contour') {
-    const candidates = [];
-    for (let y = 1; y < H - 1; y++) {
-      for (let x = 1; x < W - 1; x++) {
-        const idx = y * W + x;
-        if (alphaCov[idx] > 0.36 && dist[idx] <= 1.25) {
-          const isEdge =
-            alphaCov[idx - 1] < 0.35 ||
-            alphaCov[idx + 1] < 0.35 ||
-            alphaCov[idx - W] < 0.35 ||
-            alphaCov[idx + W] < 0.35;
-          if (isEdge) candidates.push({ x, y, idx, ang: Math.atan2(y - H * 0.5, x - W * 0.5) });
+    // Walk directly along the mathematical vector segments at uniform arc-length!
+    let totalPerim = 0;
+    for (const ly of vectorLayers) {
+      for (const ring of ly.rings) {
+        const pts = ring.pts;
+        const n = pts.length;
+        const segs = ring.closed ? n : n - 1;
+        for (let i = 0; i < segs; i++) {
+          const a = pts[i], b = pts[(i + 1) % n];
+          totalPerim += Math.hypot(b[0] - a[0], b[1] - a[1]);
         }
       }
     }
-    const stride = W >= 128 ? 2 : 2;
-    for (let i = 0; i < candidates.length; i += stride) {
-      const c = candidates[i];
-      fiberPoints.push({
-        x: c.x,
-        y: c.y,
-        idx: c.idx,
-        phase: (c.ang / (Math.PI * 2) + 0.5 + i * 0.013) % 1.0,
-        kind: 'contour',
-      });
+    const targetDots = Math.max(36, Math.min(180, Math.round(Math.max(W, H) * 0.95)));
+    const stepLen = Math.max(0.035, totalPerim / targetDots);
+    let carry = 0;
+    let seq = 0;
+
+    for (const ly of vectorLayers) {
+      for (const ring of ly.rings) {
+        const pts = ring.pts;
+        const n = pts.length;
+        const segs = ring.closed ? n : n - 1;
+        for (let i = 0; i < segs; i++) {
+          const ax = pts[i][0], ay = pts[i][1];
+          const bx = pts[(i + 1) % n][0], by = pts[(i + 1) % n][1];
+          const segLen = Math.hypot(bx - ax, by - ay);
+          if (segLen < 1e-5) continue;
+          let d = carry;
+          while (d <= segLen) {
+            const t = d / segLen;
+            const lx = ax + (bx - ax) * t;
+            const lyPos = ay + (by - ay) * t;
+            const ang = Math.atan2(lyPos, lx);
+            emitters.push({
+              lx,
+              ly: lyPos,
+              phase: (ang / (Math.PI * 2) + 0.5 + seq * 0.011) % 1.0,
+              kind: 'contour',
+            });
+            seq++;
+            d += stepLen;
+          }
+          carry = d - segLen;
+        }
+      }
     }
   } else if (fStyle === 'starburst') {
-    const cx = W * 0.5;
-    const cy = H * 0.5;
-    const numRays = W >= 128 ? 30 : 20;
-    const dotsPerRay = W >= 128 ? 9 : 5;
-    const maxR = Math.hypot(W * 0.49, H * 0.49);
+    const numRays = W >= 128 ? 28 : 20;
+    const dotsPerRay = W >= 128 ? 8 : 5;
+    const maxR = Math.hypot(viewHalfW * 0.96, 0.96);
+    const minR = Math.min(signHalfW, signHalfH) * 0.52;
     for (let r = 0; r < numRays; r++) {
       const a = (r / numRays) * Math.PI * 2;
+      const ca = Math.cos(a), sa = Math.sin(a);
       for (let d = 1; d <= dotsPerRay; d++) {
-        const rad = (d / dotsPerRay) * maxR;
-        const px = Math.round(cx + Math.cos(a) * rad);
-        const py = Math.round(cy + Math.sin(a) * rad);
-        if (px >= 1 && px < W - 1 && py >= 1 && py < H - 1) {
-          const idx = py * W + px;
-          if (alphaCov[idx] < 0.25 && dist[idx] > 1.4) {
-            fiberPoints.push({ x: px, y: py, idx, phase: (d / dotsPerRay) - (r * 0.03), kind: 'burst' });
-          }
+        const rad = minR + ((d / dotsPerRay) * (maxR - minR));
+        const lx = ca * rad;
+        const ly = sa * rad;
+        if (Math.abs(lx) <= viewHalfW * 0.96 && Math.abs(ly) <= 0.95) {
+          emitters.push({ lx, ly, phase: (d / dotsPerRay) - r * 0.03, kind: 'burst' });
         }
       }
     }
   } else if (fStyle === 'stars') {
-    const count = Math.round((W * H) / 72);
+    const count = Math.max(24, Math.min(120, Math.round((W * H) / 80)));
     for (let k = 0; k < count; k++) {
-      const px = 1 + (Math.floor(((k + 1) * 0.75487766) % 1 * (W - 2)));
-      const py = 1 + (Math.floor((((k + 1) * 0.56984029 + 0.13) % 1) * (H - 2)));
-      const idx = py * W + px;
-      if (alphaCov[idx] < 0.15 && dist[idx] > 2.2) {
-        fiberPoints.push({ x: px, y: py, idx, phase: (k * 0.19) % 1.0, kind: 'star' });
-      }
+      const u = (((k + 1) * 0.75487766) % 1) * 2 - 1;
+      const v = ((((k + 1) * 0.56984029 + 0.13) % 1)) * 2 - 1;
+      emitters.push({
+        lx: u * viewHalfW * 0.94,
+        ly: v * 0.92,
+        phase: (k * 0.19) % 1.0,
+        kind: 'star',
+      });
     }
   } else if (fStyle === 'bulbs') {
-    const step = W >= 128 ? 4 : 3;
+    const bw = boxHalfW * 1.02;
+    const bh = boxHalfH * 1.04;
+    const nx = Math.max(8, Math.round(W / 5));
+    const ny = Math.max(4, Math.round(H / 5));
     let seq = 0;
-    const mx = Math.max(1, Math.round(W * 0.02));
-    const my = Math.max(1, Math.round(H * 0.04));
-    for (let x = mx; x < W - mx; x += step) {
-      fiberPoints.push({ x, y: my, idx: my * W + x, phase: seq++ * 0.125, kind: 'bulb' });
+    for (let i = 0; i < nx; i++) {
+      emitters.push({ lx: -bw + (2 * bw * i) / nx, ly: -bh, phase: seq++ * 0.125, kind: 'bulb' });
     }
-    for (let y = my + step; y < H - my; y += step) {
-      fiberPoints.push({ x: W - 1 - mx, y, idx: y * W + (W - 1 - mx), phase: seq++ * 0.125, kind: 'bulb' });
+    for (let i = 0; i < ny; i++) {
+      emitters.push({ lx: bw, ly: -bh + (2 * bh * i) / ny, phase: seq++ * 0.125, kind: 'bulb' });
     }
-    for (let x = W - 1 - mx; x >= mx; x -= step) {
-      fiberPoints.push({ x, y: H - 1 - my, idx: (H - 1 - my) * W + x, phase: seq++ * 0.125, kind: 'bulb' });
+    for (let i = 0; i < nx; i++) {
+      emitters.push({ lx: bw - (2 * bw * i) / nx, ly: bh, phase: seq++ * 0.125, kind: 'bulb' });
     }
-    for (let y = H - 1 - my - step; y > my; y -= step) {
-      fiberPoints.push({ x: mx, y, idx: y * W + mx, phase: seq++ * 0.125, kind: 'bulb' });
+    for (let i = 0; i < ny; i++) {
+      emitters.push({ lx: -bw, ly: bh - (2 * bh * i) / ny, phase: seq++ * 0.125, kind: 'bulb' });
     }
   }
 
   if (Array.isArray(decodedVsg.customFibers)) {
     for (let i = 0; i < decodedVsg.customFibers.length; i++) {
       const fp = decodedVsg.customFibers[i];
-      const pt = vsgCoordToPixel(fp.x, fp.y, box);
-      if (pt.x >= 0 && pt.x < W && pt.y >= 0 && pt.y < H) {
-        const idx = pt.y * W + pt.x;
-        if (idx >= 0 && idx < N) {
-          fiberPoints.push({
-            x: pt.x,
-            y: pt.y,
-            idx,
-            phase: Number(fp.phase || (i * 0.09) % 1),
-            kind: 'custom',
-            customIndex: i,
-          });
-        }
-      }
+      emitters.push({
+        lx: ((fp.x / VSG_COORD_MAX) * 2 - 1) * signHalfW,
+        ly: ((fp.y / VSG_COORD_MAX) * 2 - 1) * signHalfH,
+        phase: Number(fp.phase || (i * 0.09) % 1),
+        kind: 'custom',
+      });
     }
   }
 
-  return fiberPoints;
+  return emitters;
 }
 
 /**
- * Pre-bakes a decoded `VSG1` vector sign at target HUB75 logical resolution `(W, H)`.
- *
- * @param {object} decodedVsg Result of `decodeVsg(vsgBytes)`
- * @param {number} W Logical HUB75 width (e.g., 64, 128, 256)
- * @param {number} H Logical HUB75 height (e.g., 32, 64, 128)
- * @param {number} [neonGlowScale=1.0]
- * @returns {object} Pre-baked buffers ready for 60 FPS `shadeFlatSign()` and `project3DFrame()`
+ * Prepares isotropic 3D vector geometry and zero-GC working buffers for real-time 60 FPS
+ * vector rendering at target HUB75 resolution `(W, H)`. Zero bitmap image is stored.
  */
-export function bakeDecodedVsg(decodedVsg, W, H, neonGlowScale = 1.0) {
-  const SS = W >= 256 ? 2 : 4;
-  const sw = W * SS;
-  const sh = H * SS;
+export function bakeDecodedVsg(decodedVsg, W, H) {
   const N = W * H;
-
-  const offCanvas = document.createElement('canvas');
-  offCanvas.width = sw;
-  offCanvas.height = sh;
-  const octx = offCanvas.getContext('2d', { willReadFrequently: true });
-
-  const grpCanvas = document.createElement('canvas');
-  grpCanvas.width = W;
-  grpCanvas.height = H;
-  const gctx = grpCanvas.getContext('2d', { willReadFrequently: true });
-
   const box = computeSignBoxTransform(decodedVsg, W, H);
-  const boxTransform = { ox: 0, oy: 0, drawW: W, drawH: H, activeVariantBit: box.activeVariantBit };
+  const { signHalfW, signHalfH, activeVariantBit } = box;
 
-  octx.clearRect(0, 0, sw, sh);
-  gctx.clearRect(0, 0, W, H);
-
+  const vectorLayers = [];
   for (const ly of decodedVsg.layers) {
-    if (ly.variantMask !== 0 && !(ly.variantMask & box.activeVariantBit)) {
-      continue;
+    if (ly.variantMask !== 0 && !(ly.variantMask & activeVariantBit)) continue;
+    const rings = [];
+    for (const r of ly.rings) {
+      if (!r.points || r.points.length < 2) continue;
+      const pts = r.points.map(([vx, vy]) => [
+        ((vx / VSG_COORD_MAX) * 2 - 1) * signHalfW,
+        ((vy / VSG_COORD_MAX) * 2 - 1) * signHalfH,
+      ]);
+      rings.push({ closed: r.closed !== false, pts });
     }
-    drawDecodedLayerToContext(octx, ly, box, SS);
-    const grpLayer = {
-      ...ly,
-      color: `rgb(${((ly.group & 3) + 1) * 50}, 0, 0)`,
-    };
-    drawDecodedLayerToContext(gctx, grpLayer, box, 1);
-  }
-
-  const hiData = octx.getImageData(0, 0, sw, sh).data;
-  const grpData = gctx.getImageData(0, 0, W, H).data;
-
-  const bodyRgb = new Float32Array(N * 3);
-  const alphaCov = new Float32Array(N);
-  const seedMask = new Uint8Array(N);
-  const groupId = new Uint8Array(N);
-  const invSS2 = 1 / (SS * SS);
-
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      let rSum = 0, gSum = 0, bSum = 0, aSum = 0;
-      for (let dy = 0; dy < SS; dy++) {
-        const row = ((y * SS + dy) * sw + x * SS) * 4;
-        for (let dx = 0; dx < SS; dx++) {
-          const p = row + dx * 4;
-          const a = hiData[p + 3] / 255;
-          rSum += hiData[p] * a;
-          gSum += hiData[p + 1] * a;
-          bSum += hiData[p + 2] * a;
-          aSum += a;
-        }
-      }
-      const idx = y * W + x;
-      const cov = aSum * invSS2;
-      alphaCov[idx] = cov;
-      if (aSum > 0.001) {
-        bodyRgb[idx * 3] = rSum / aSum;
-        bodyRgb[idx * 3 + 1] = gSum / aSum;
-        bodyRgb[idx * 3 + 2] = bSum / aSum;
-      }
-      if (cov > 0.22) seedMask[idx] = 1;
-      const gVal = Math.round(grpData[idx * 4] / 50) - 1;
-      groupId[idx] = gVal >= 0 && gVal <= 3 ? gVal : 0;
+    if (rings.length > 0) {
+      vectorLayers.push({
+        group: ly.group & 3,
+        evenOdd: ly.fillRule === 'evenodd',
+        strokeOnly: Boolean(ly.strokeOnly),
+        strokeWidthIso: (ly.strokeWidth / VSG_COORD_MAX) * 2 * Math.max(signHalfW, signHalfH),
+        rgb: ly.rgb,
+        rings,
+      });
     }
   }
 
-  const bgRgb = new Float32Array(N * 3);
-  const bgBox = decodedVsg.recipe.bgBox;
-  if (bgBox) {
-    const cCenter = parseHexRgb(bgBox.fill);
-    const cEdge = parseHexRgb(bgBox.edge);
-    const cBorder = parseHexRgb(bgBox.border);
-    const mx = Math.max(1, Math.round(W * 0.03));
-    const my = Math.max(1, Math.round(H * 0.06));
-
-    for (let y = my; y < H - my; y++) {
-      const ny = (y - H * 0.5) / (H * 0.5 - my);
-      for (let x = mx; x < W - mx; x++) {
-        const nx = (x - W * 0.5) / (W * 0.5 - mx);
-        const idx = y * W + x;
-        const onBorder = x === mx || x === W - 1 - mx || y === my || y === H - 1 - my;
-        if (onBorder) {
-          bgRgb[idx * 3] = cBorder[0];
-          bgRgb[idx * 3 + 1] = cBorder[1];
-          bgRgb[idx * 3 + 2] = cBorder[2];
-          seedMask[idx] = 1;
-          if (alphaCov[idx] < 0.1) {
-            bodyRgb[idx * 3] = cBorder[0];
-            bodyRgb[idx * 3 + 1] = cBorder[1];
-            bodyRgb[idx * 3 + 2] = cBorder[2];
-          }
-        } else {
-          const r2 = Math.min(1.25, nx * nx * 0.72 + ny * ny * 0.92);
-          const t = Math.pow(r2 / 1.25, 0.85);
-          bgRgb[idx * 3] = cCenter[0] * (1 - t) + cEdge[0] * t;
-          bgRgb[idx * 3 + 1] = cCenter[1] * (1 - t) + cEdge[1] * t;
-          bgRgb[idx * 3 + 2] = cCenter[2] * (1 - t) + cEdge[2] * t;
-        }
-      }
-    }
-  }
-
-  const { dist, nearestIdx } = computeExactEdt(seedMask, W, H);
-  const haloRgb = new Float32Array(N * 3);
-  const haloSigma = Math.max(1.8, (Math.min(W, H) / 14.0) * neonGlowScale);
-  const rimCol = bgBox ? parseHexRgb(bgBox.neonRim) : null;
-
-  for (let i = 0; i < N; i++) {
-    const d = dist[i];
-    if (d > 0.0 && d < haloSigma * 3.1) {
-      const near = nearestIdx[i];
-      let nr = bodyRgb[near * 3];
-      let ng = bodyRgb[near * 3 + 1];
-      let nb = bodyRgb[near * 3 + 2];
-      if (rimCol && (nr + ng + nb) < 60) {
-        nr = rimCol[0];
-        ng = rimCol[1];
-        nb = rimCol[2];
-      }
-      const falloff = Math.exp(-d / (haloSigma * 0.55)) * 0.72 + Math.exp(-(d * d) / (2 * haloSigma * haloSigma)) * 0.28;
-      const boost = bgBox ? 0.34 : 0.72;
-      haloRgb[i * 3] = nr * falloff * boost;
-      haloRgb[i * 3 + 1] = ng * falloff * boost;
-      haloRgb[i * 3 + 2] = nb * falloff * boost;
-    }
-  }
-
-  const fiberPoints = buildFiberPoints(decodedVsg, W, H, box, alphaCov, dist);
+  const vectorFibers = buildVectorFiberEmitters(decodedVsg, vectorLayers, box, W, H);
 
   return {
     W,
     H,
     box,
-    boxTransform,
     recipe: decodedVsg.recipe,
-    bodyRgb,
-    alphaCov,
-    bgRgb,
-    haloRgb,
-    groupId,
-    dist,
-    fiberPoints,
+    vectorLayers,
+    vectorFibers,
+    scanSurf: createScanlineSurface(W, H),
+    bodyRgb: new Float32Array(N * 3),
+    alphaCov: new Float32Array(N),
+    haloRgb: new Float32Array(N * 3),
+    haloTmp: new Float32Array(N * 3),
     flatRgb: new Float32Array(N * 3),
   };
 }
