@@ -30,6 +30,38 @@
   width: auto;
 }
 
+.mode3d-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+.mode3d-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 11.8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.mode3d-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode3d-btn.is-active {
+  background: rgba(0, 200, 255, 0.18);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
 .sim-toolbar-btns {
   display: flex;
   flex-wrap: wrap;

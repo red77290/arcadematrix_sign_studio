@@ -47,13 +47,13 @@
           </div>
 
           <div class="ctrl-inline">
-            <label for="sel-mode3d" data-i18n="lbl_projection">3D Mode</label>
-            <select id="sel-mode3d">
-              <option value="2d" data-i18n="mode_2d">2D Front</option>
-              <option value="spin360" data-i18n="mode_spin360">3D 360° Spin</option>
-              <option value="gimbal" data-i18n="mode_gimbal">3D Gimbal</option>
-              <option value="cube4" data-i18n="mode_cube4">3D Akihabara Cube</option>
-            </select>
+            <span data-i18n="lbl_projection">3D Mode</span>
+            <div id="mode3d-group" class="mode3d-group" role="group" aria-label="3D Mode">
+              <button type="button" class="mode3d-btn is-active" data-mode3d="2d" data-i18n="mode_2d">2D Front</button>
+              <button type="button" class="mode3d-btn" data-mode3d="spin360" data-i18n="mode_spin360">3D 360° Spin</button>
+              <button type="button" class="mode3d-btn" data-mode3d="gimbal" data-i18n="mode_gimbal">3D Gimbal</button>
+              <button type="button" class="mode3d-btn" data-mode3d="cube4" data-i18n="mode_cube4">3D Akihabara Cube</button>
+            </div>
           </div>
 
           <div class="sim-toolbar-btns">

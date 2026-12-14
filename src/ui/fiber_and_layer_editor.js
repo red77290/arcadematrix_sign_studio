@@ -9,6 +9,7 @@ import { pixelToVsgCoord } from '../engine/vsg_rasterizer.js';
 import { t } from './i18n/index.js';
 import {
   mutateDecodedVsgAndReencode,
+  setMode3d,
   setStatusMessage,
   studioState,
   subscribeState,
@@ -76,9 +77,7 @@ export function applyFiberBrushAtLogicalPixel(px, py) {
     return;
   }
   if (studioState.mode3d !== '2d') {
-    studioState.mode3d = '2d';
-    const sel = document.getElementById('sel-mode3d');
-    if (sel) sel.value = '2d';
+    setMode3d('2d');
   }
 
   const { x: vx, y: vy } = pixelToVsgCoord(px, py, studioState.activeBake.box);

@@ -51,7 +51,7 @@ export async function ensureCubeFacesLoaded() {
   rebakeAll();
 }
 
-export async function selectCatalogSign(slug, applyDefault3d = true) {
+export async function selectCatalogSign(slug, applyDefault3d = false) {
   const item = studioState.catalog.find(s => s.id === slug);
   if (!item) return;
   studioState.selectedCatalogId = item.id;
@@ -101,7 +101,7 @@ export function renderCatalogGrid() {
 
     btn.append(nameSpan, metaSpan);
     btn.addEventListener('click', () => {
-      selectCatalogSign(item.id, true).catch(err => setStatusMessage(`Error: ${err.message}`));
+      selectCatalogSign(item.id, false).catch(err => setStatusMessage(`Error: ${err.message}`));
     });
     grid.appendChild(btn);
   }

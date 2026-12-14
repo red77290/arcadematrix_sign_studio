@@ -55,9 +55,11 @@ export const studioState = {
   wheelOverride: 'auto',
   ignitionStartMs: 0,
 
-  manualYaw: 0,
-  manualPitch: 0,
-  useManualAngle: false,
+  yawOffset: 0,
+  pitchOffset: 0,
+  liveYaw: 0,
+  livePitch: 0,
+  activePointerId: null,
   isDragging3d: false,
 };
 
@@ -77,6 +79,26 @@ export function setStatusMessage(text) {
   if (el) el.textContent = text;
 }
 
+export function syncMode3dButtonsDom() {
+  if (typeof document === 'undefined') return;
+  for (const btn of document.querySelectorAll('.mode3d-btn')) {
+    const active = btn.dataset.mode3d === studioState.mode3d;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
+}
+
+export function setMode3d(mode) {
+  if (!['2d', 'spin360', 'gimbal', 'cube4'].includes(mode)) return;
+  studioState.mode3d = mode;
+  studioState.isDragging3d = false;
+  studioState.activePointerId = null;
+  studioState.yawOffset = 0;
+  studioState.pitchOffset = 0;
+  syncMode3dButtonsDom();
+  notifyState('mode3d');
+}
+
 export function rebakeAll() {
   const { W, H, decodedVsg, cubeDecoded } = studioState;
   if (studioState.projectedRgb.length !== W * H * 3) {
@@ -94,9 +116,10 @@ export function rebakeAll() {
 
 /**
  * Loads a raw `VSG1` `Uint8Array` as the active sign, validates CRC-32 via `decodeVsg`,
- * pre-bakes exact EDT + supersampled buffers, and triggers starter ballast ignition.
+ * prepares real-time vector geometry, and triggers starter ballast ignition.
+ * Preserves the user's currently selected 2D/3D mode unless `applyDefault3d` is explicitly requested.
  */
-export function loadActiveVsgBytes(vsgBytes, meta = {}, applyDefault3d = true) {
+export function loadActiveVsgBytes(vsgBytes, meta = {}, applyDefault3d = false) {
   const decoded = decodeVsg(vsgBytes);
   studioState.activeVsgBytes = vsgBytes;
   studioState.decodedVsg = decoded;
@@ -104,10 +127,14 @@ export function loadActiveVsgBytes(vsgBytes, meta = {}, applyDefault3d = true) {
     ...studioState.activeMeta,
     ...meta,
   };
+  studioState.isDragging3d = false;
+  studioState.activePointerId = null;
   if (applyDefault3d && decoded.recipe.default3d) {
     studioState.mode3d = decoded.recipe.default3d;
-    studioState.useManualAngle = false;
+    studioState.yawOffset = 0;
+    studioState.pitchOffset = 0;
   }
+  syncMode3dButtonsDom();
   studioState.ignitionStartMs = performance.now();
   rebakeAll();
   notifyState('sign');

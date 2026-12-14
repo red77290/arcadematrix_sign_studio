@@ -1,13 +1,13 @@
 /**
  * @file src/ui/app.js
  * @brief Main ES Module entry point for ArcadeMatrix Sign Studio.
- *        Coordinates topbar i18n, 60 FPS HUB75 LED simulation loop, 3D pointer orbit,
- *        and Creator Studio tabs.
+ *        Coordinates topbar i18n, immortal 60 FPS HUB75 LED simulation loop,
+ *        resilient 3D pointer orbit, and Creator Studio tabs.
  */
 
 import { Hub75Blitter } from '../engine/hub75_blitter.js';
 import { project3DFrame } from '../engine/projector_3d.js';
-import { ensureCubeFacesLoaded, initCatalogPanel } from './catalog_panel.js';
+import { ensureCubeFacesLoaded, initCatalogPanel, selectCatalogSign } from './catalog_panel.js';
 import { initExporterAndDeviceSync } from './exporter_and_device_sync.js';
 import {
   applyFiberBrushAtLogicalPixel,
@@ -19,9 +19,11 @@ import { initPhotoVectorizer } from './photo_vectorizer_modal.js';
 import {
   notifyState,
   rebakeAll,
+  setMode3d,
   setStatusMessage,
   studioState,
   subscribeState,
+  syncMode3dButtonsDom,
 } from './state.js';
 import { initSvgDropImporter } from './svg_drop_importer.js';
 
@@ -29,7 +31,6 @@ function syncSignHeaderMeta() {
   const lang = getLang();
   const titleEl = document.getElementById('active-sign-title');
   const techEl = document.getElementById('active-sign-tech');
-  const sel3d = document.getElementById('sel-mode3d');
 
   if (titleEl) {
     titleEl.textContent = studioState.activeMeta?.title?.[lang]
@@ -42,9 +43,7 @@ function syncSignHeaderMeta() {
       || studioState.activeMeta?.tech?.en
       || '';
   }
-  if (sel3d && sel3d.value !== studioState.mode3d) {
-    sel3d.value = studioState.mode3d;
-  }
+  syncMode3dButtonsDom();
 }
 
 function wireTopControls(blitter) {
@@ -76,12 +75,12 @@ function wireTopControls(blitter) {
     rebakeAll();
   });
 
-  document.getElementById('sel-mode3d')?.addEventListener('change', ev => {
-    studioState.mode3d = ev.target.value || '2d';
-    studioState.useManualAngle = false;
-    studioState.manualYaw = 0;
-    studioState.manualPitch = 0;
-    if (studioState.mode3d === 'cube4') {
+  document.getElementById('mode3d-group')?.addEventListener('click', ev => {
+    const btn = ev.target.closest('.mode3d-btn');
+    if (!btn) return;
+    const nextMode = btn.dataset.mode3d || '2d';
+    setMode3d(nextMode);
+    if (nextMode === 'cube4') {
       ensureCubeFacesLoaded().catch(() => {});
     }
   });
@@ -139,53 +138,85 @@ function wireTopControls(blitter) {
 }
 
 function wireCanvasInteractions(canvas, blitter) {
+  let downX = 0, downY = 0;
   let lastX = 0, lastY = 0;
+  let pointerArmed = false;
   let paintingFibers = false;
 
+  const endDrag = () => {
+    pointerArmed = false;
+    paintingFibers = false;
+    studioState.isDragging3d = false;
+    studioState.activePointerId = null;
+  };
+
   canvas.addEventListener('pointerdown', ev => {
-    canvas.setPointerCapture(ev.pointerId);
+    try {
+      canvas.setPointerCapture(ev.pointerId);
+    } catch {
+      // Ignore synthetic/non-capturable pointer events
+    }
+
     if (studioState.brushMode !== 'off') {
       paintingFibers = true;
       const { px, py } = blitter.clientToLogicalPixel(ev.clientX, ev.clientY);
       applyFiberBrushAtLogicalPixel(px, py);
       return;
     }
-    if (studioState.mode3d === '2d') {
-      studioState.mode3d = 'spin360';
-      const sel = document.getElementById('sel-mode3d');
-      if (sel) sel.value = 'spin360';
-    }
-    studioState.isDragging3d = true;
-    studioState.useManualAngle = true;
+
+    pointerArmed = true;
+    studioState.activePointerId = ev.pointerId;
+    downX = ev.clientX;
+    downY = ev.clientY;
     lastX = ev.clientX;
     lastY = ev.clientY;
   });
 
   canvas.addEventListener('pointermove', ev => {
+    if (ev.pointerType === 'mouse' && ev.buttons === 0) {
+      if (pointerArmed || studioState.isDragging3d || paintingFibers) endDrag();
+      return;
+    }
+
     if (paintingFibers && studioState.brushMode !== 'off') {
       const { px, py } = blitter.clientToLogicalPixel(ev.clientX, ev.clientY);
       applyFiberBrushAtLogicalPixel(px, py);
       return;
     }
-    if (!studioState.isDragging3d) return;
+
+    if (!pointerArmed) return;
+    if (studioState.activePointerId !== null && ev.pointerId !== studioState.activePointerId) {
+      return;
+    }
+
+    if (!studioState.isDragging3d) {
+      if (Math.hypot(ev.clientX - downX, ev.clientY - downY) < 4) return;
+      if (studioState.mode3d === '2d') {
+        setMode3d('spin360');
+      }
+      studioState.isDragging3d = true;
+      studioState.activePointerId = ev.pointerId;
+      lastX = ev.clientX;
+      lastY = ev.clientY;
+    }
+
     const dx = ev.clientX - lastX;
     const dy = ev.clientY - lastY;
     lastX = ev.clientX;
     lastY = ev.clientY;
-    studioState.manualYaw += dx * 0.014;
-    studioState.manualPitch = Math.max(-0.75, Math.min(0.75, studioState.manualPitch + dy * 0.012));
+    studioState.yawOffset += dx * 0.014;
+    studioState.pitchOffset = Math.max(-0.68, Math.min(0.68, studioState.pitchOffset + dy * 0.012));
   });
 
-  const endDrag = () => {
-    paintingFibers = false;
-    studioState.isDragging3d = false;
-  };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('lostpointercapture', endDrag);
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('blur', endDrag);
+
   canvas.addEventListener('dblclick', () => {
-    studioState.useManualAngle = false;
-    studioState.manualYaw = 0;
-    studioState.manualPitch = 0;
+    studioState.yawOffset = 0;
+    studioState.pitchOffset = 0;
   });
 }
 
@@ -195,8 +226,15 @@ async function bootstrap() {
   const blitter = new Hub75Blitter(canvas);
   blitter.resize(studioState.W, studioState.H);
 
+  let autoPhaseSec = 0;
+  let freezeAutoSpin = false;
+
   subscribeState(topic => {
     if (topic === 'sign') syncSignHeaderMeta();
+    if (topic === 'mode3d') {
+      autoPhaseSec = 0;
+      freezeAutoSpin = false;
+    }
   });
 
   wireTopControls(blitter);
@@ -221,20 +259,17 @@ async function bootstrap() {
     }
     const qSign = q.get('sign');
     if (qSign && studioState.catalog.some(s => s.id === qSign)) {
-      const { selectCatalogSign } = await import('./catalog_panel.js');
       await selectCatalogSign(qSign, false);
     }
     const qMode = q.get('mode3d');
     if (qMode && ['2d', 'spin360', 'gimbal', 'cube4'].includes(qMode)) {
-      studioState.mode3d = qMode;
-      const sel = document.getElementById('sel-mode3d');
-      if (sel) sel.value = qMode;
+      setMode3d(qMode);
       if (qMode === 'cube4') await ensureCubeFacesLoaded();
     }
     if (q.has('yaw') || q.has('pitch')) {
-      studioState.useManualAngle = true;
-      studioState.manualYaw = Number(q.get('yaw') || 0);
-      studioState.manualPitch = Number(q.get('pitch') || 0);
+      freezeAutoSpin = true;
+      studioState.yawOffset = Number(q.get('yaw') || 0);
+      studioState.pitchOffset = Number(q.get('pitch') || 0);
       studioState.ignitionStartMs = -5000;
     }
   } catch (err) {
@@ -243,48 +278,59 @@ async function bootstrap() {
 
   let frames = 0;
   let fpsLastMs = performance.now();
+  let prevFrameMs = fpsLastMs;
   const fpsEl = document.getElementById('fps-badge');
 
   function frameLoop(nowMs) {
+    requestAnimationFrame(frameLoop);
+
+    const dtSec = Math.max(0, Math.min(0.1, (nowMs - prevFrameMs) * 0.001));
+    prevFrameMs = nowMs;
     const nowSec = nowMs * 0.001;
     const { activeBake, cubeBakes, layerFlags, mode3d } = studioState;
 
+    if (!studioState.isDragging3d && !freezeAutoSpin && mode3d !== '2d') {
+      autoPhaseSec += dtSec * studioState.speed3d;
+    }
+
     if (activeBake) {
-      const shaderParams = {
-        ignitionStartMs: studioState.ignitionStartMs,
-        neonGlow: studioState.neonGlow,
-        fiberSpeed: studioState.fiberSpeed,
-        wheelOverride: studioState.wheelOverride,
-      };
+      try {
+        const shaderParams = {
+          ignitionStartMs: studioState.ignitionStartMs,
+          neonGlow: studioState.neonGlow,
+          fiberSpeed: studioState.fiberSpeed,
+          wheelOverride: studioState.wheelOverride,
+        };
 
-      let yaw = 0;
-      let pitch = 0;
-      if (studioState.useManualAngle || studioState.isDragging3d) {
-        yaw = studioState.manualYaw;
-        pitch = studioState.manualPitch;
-      } else if (mode3d === 'spin360') {
-        yaw = nowSec * 1.05 * studioState.speed3d;
-        pitch = Math.sin(nowSec * 0.7 * studioState.speed3d) * 0.13;
-      } else if (mode3d === 'gimbal') {
-        yaw = Math.sin(nowSec * 1.25 * studioState.speed3d) * 0.58;
-        pitch = Math.cos(nowSec * 0.88 * studioState.speed3d) * 0.27;
-      } else if (mode3d === 'cube4') {
-        yaw = nowSec * 0.78 * studioState.speed3d;
-        pitch = -0.22;
+        let yaw = 0;
+        let pitch = 0;
+        if (mode3d === 'spin360') {
+          yaw = autoPhaseSec * 1.05 + studioState.yawOffset;
+          pitch = Math.sin(autoPhaseSec * 0.65) * 0.13 + studioState.pitchOffset;
+        } else if (mode3d === 'gimbal') {
+          yaw = Math.sin(autoPhaseSec * 1.25) * 0.58 + studioState.yawOffset;
+          pitch = Math.cos(autoPhaseSec * 0.88) * 0.27 + studioState.pitchOffset;
+        } else if (mode3d === 'cube4') {
+          yaw = autoPhaseSec * 0.78 + studioState.yawOffset;
+          pitch = -0.22 + studioState.pitchOffset;
+        }
+
+        studioState.liveYaw = yaw;
+        studioState.livePitch = pitch;
+
+        project3DFrame(activeBake, cubeBakes, studioState.projectedRgb, nowSec, {
+          mode: mode3d,
+          yaw,
+          pitch,
+          nowMs,
+          layerFlags,
+          shaderParams,
+        });
+
+        blitter.blit(studioState.projectedRgb, studioState.physicalMask);
+      } catch (err) {
+        console.error('Frame render error:', err);
       }
-
-      project3DFrame(activeBake, cubeBakes, studioState.projectedRgb, nowSec, {
-        mode: mode3d,
-        yaw,
-        pitch,
-        useManualAngle: studioState.useManualAngle,
-        depth3d: 1.25,
-        nowMs,
-        layerFlags,
-        shaderParams,
-      });
-
-      blitter.blit(studioState.projectedRgb, studioState.physicalMask);
     }
 
     frames++;
@@ -294,8 +340,6 @@ async function bootstrap() {
       frames = 0;
       fpsLastMs = nowMs;
     }
-
-    requestAnimationFrame(frameLoop);
   }
 
   requestAnimationFrame(frameLoop);
